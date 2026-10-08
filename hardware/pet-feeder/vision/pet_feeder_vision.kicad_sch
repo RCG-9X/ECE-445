@@ -1,0 +1,112 @@
+(kicad_sch (version 20250114) (generator eeschema)
+
+	(uuid "d3651dc2-392b-486b-8832-89afecda94f3")
+
+	(paper "A3")
+
+	(title_block
+		(title "Pet Feeder - Vision PCB")
+		(date "2026-10-06")
+		(rev "DRAFT-1")
+		(company "ECE445 Team 18")
+	)
+	(lib_symbols)
+
+	(text "SCHEMATIC ONLY - NO PCB LAYOUT / NOT RELEASED FOR FABRICATION"
+		(at 30 205 0)
+		(effects (font (size 1.5 1.5)) (justify left))
+		(uuid "5d3b0fd8-afca-4cd1-97b6-b71abaf569e3")
+	)
+	(text "Source: ECE_445_Design_Document.pdf (requested (1) filename absent; continued on user instruction)."
+		(at 30 218 0)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "eb9dd67c-6774-4bd7-ad66-b5e5770bcb08")
+	)
+	(text "Global labels explicitly connect sheets inside THIS project. Main and Vision are separate PCBs."
+		(at 30 228 0)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "9ec4fb48-3e6c-4960-84bd-5c02f4941a05")
+	)
+	(text "Excluded: custom weighing AFE/ADC and H-bridge/current-loop interiors. No HX711 or A4988 modules."
+		(at 30 238 0)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "d0bb7802-b0ad-4c04-a502-021086447442")
+	)
+	(text "See README, interface tables, pin allocation, BOM, test plan and source evidence before integration."
+		(at 30 248 0)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "bbd0752f-ac4d-41e9-af72-52c957cb90de")
+	)
+
+	(sheet (at 30 40) (size 95 25)
+		(stroke (width 0.254) (type default))
+		(fill (color 0 0 0 0))
+		(uuid "995e6801-42be-44fe-a4d5-0456dc76969e")
+		(property "Sheetname" "ESP32-S3 N8R8 Vision and reset" (at 30 38 0)
+			(effects (font (size 1 1)) (justify left))
+		)
+		(property "Sheetfile" "mcu.kicad_sch" (at 30 68 0)
+			(effects (font (size 1 1)) (justify left))
+		)
+		(instances
+			(project "pet_feeder_vision"
+				(path "/d3651dc2-392b-486b-8832-89afecda94f3" (page "2"))
+			)
+		)
+	)
+
+	(sheet (at 150 40) (size 95 25)
+		(stroke (width 0.254) (type default))
+		(fill (color 0 0 0 0))
+		(uuid "116c625d-ee25-43ed-9a85-9f0ea2e448cd")
+		(property "Sheetname" "Native USB, UART0 and JTAG" (at 150 38 0)
+			(effects (font (size 1 1)) (justify left))
+		)
+		(property "Sheetfile" "programming.kicad_sch" (at 150 68 0)
+			(effects (font (size 1 1)) (justify left))
+		)
+		(instances
+			(project "pet_feeder_vision"
+				(path "/d3651dc2-392b-486b-8832-89afecda94f3" (page "3"))
+			)
+		)
+	)
+
+	(sheet (at 270 40) (size 95 25)
+		(stroke (width 0.254) (type default))
+		(fill (color 0 0 0 0))
+		(uuid "144699ae-7cad-485e-9e60-29c9ff5b46d3")
+		(property "Sheetname" "Power input and UART from Main" (at 270 38 0)
+			(effects (font (size 1 1)) (justify left))
+		)
+		(property "Sheetfile" "interboard.kicad_sch" (at 270 68 0)
+			(effects (font (size 1 1)) (justify left))
+		)
+		(instances
+			(project "pet_feeder_vision"
+				(path "/d3651dc2-392b-486b-8832-89afecda94f3" (page "4"))
+			)
+		)
+	)
+
+	(sheet (at 30 80) (size 95 25)
+		(stroke (width 0.254) (type default))
+		(fill (color 0 0 0 0))
+		(uuid "b22172bc-e673-4817-a373-25d914279e54")
+		(property "Sheetname" "OV2640 regulated module - provisional DVP header" (at 30 78 0)
+			(effects (font (size 1 1)) (justify left))
+		)
+		(property "Sheetfile" "camera.kicad_sch" (at 30 108 0)
+			(effects (font (size 1 1)) (justify left))
+		)
+		(instances
+			(project "pet_feeder_vision"
+				(path "/d3651dc2-392b-486b-8832-89afecda94f3" (page "5"))
+			)
+		)
+	)
+
+	(sheet_instances
+		(path "/" (page "1"))
+	)
+)

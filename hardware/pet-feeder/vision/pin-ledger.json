@@ -1,0 +1,1406 @@
+[
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "3",
+    "pin_name": "EN",
+    "type": "input",
+    "net": "V_EN",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "27",
+    "pin_name": "IO0",
+    "type": "bidirectional",
+    "net": "V_BOOT_N",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "39",
+    "pin_name": "IO1",
+    "type": "bidirectional",
+    "net": "CAM_SDA",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "38",
+    "pin_name": "IO2",
+    "type": "bidirectional",
+    "net": "CAM_SCL",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "15",
+    "pin_name": "IO3",
+    "type": "bidirectional",
+    "net": null,
+    "nc_reason": "Unused GPIO; not required by present peripheral allocation; GPIO3 retains strap default"
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "4",
+    "pin_name": "IO4",
+    "type": "bidirectional",
+    "net": "CAM_D0",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "5",
+    "pin_name": "IO5",
+    "type": "bidirectional",
+    "net": "CAM_D1",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "6",
+    "pin_name": "IO6",
+    "type": "bidirectional",
+    "net": "CAM_D2",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "7",
+    "pin_name": "IO7",
+    "type": "bidirectional",
+    "net": "CAM_D3",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "12",
+    "pin_name": "IO8",
+    "type": "bidirectional",
+    "net": "CAM_D4",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "17",
+    "pin_name": "IO9",
+    "type": "bidirectional",
+    "net": "CAM_D5",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "18",
+    "pin_name": "IO10",
+    "type": "bidirectional",
+    "net": "CAM_D6",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "19",
+    "pin_name": "IO11",
+    "type": "bidirectional",
+    "net": "CAM_D7",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "20",
+    "pin_name": "IO12",
+    "type": "bidirectional",
+    "net": "CAM_PCLK",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "21",
+    "pin_name": "IO13",
+    "type": "bidirectional",
+    "net": "CAM_VSYNC",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "22",
+    "pin_name": "IO14",
+    "type": "bidirectional",
+    "net": "CAM_HREF",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "8",
+    "pin_name": "IO15",
+    "type": "bidirectional",
+    "net": "CAM_XCLK_SRC",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "9",
+    "pin_name": "IO16",
+    "type": "bidirectional",
+    "net": "CAM_PWDN",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "2",
+    "pin_name": "3V3",
+    "type": "power_in",
+    "net": "3V3_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "1",
+    "pin_name": "GND",
+    "type": "power_in",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "40",
+    "pin_name": "GND",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "41",
+    "pin_name": "GND",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "37",
+    "pin_name": "TXD0",
+    "type": "bidirectional",
+    "net": "V_TXD0",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "36",
+    "pin_name": "RXD0",
+    "type": "bidirectional",
+    "net": "V_RXD0",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "10",
+    "pin_name": "IO17",
+    "type": "bidirectional",
+    "net": "V_TX_SRC",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "11",
+    "pin_name": "IO18",
+    "type": "bidirectional",
+    "net": "V_RX",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "13",
+    "pin_name": "USB_D-",
+    "type": "bidirectional",
+    "net": "V_USB_DM",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "14",
+    "pin_name": "USB_D+",
+    "type": "bidirectional",
+    "net": "V_USB_DP",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "23",
+    "pin_name": "IO21",
+    "type": "bidirectional",
+    "net": "CAM_RESET_N",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "28",
+    "pin_name": "IO35",
+    "type": "bidirectional",
+    "net": null,
+    "nc_reason": "Unavailable: internal octal PSRAM"
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "29",
+    "pin_name": "IO36",
+    "type": "bidirectional",
+    "net": null,
+    "nc_reason": "Unavailable: internal octal PSRAM"
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "30",
+    "pin_name": "IO37",
+    "type": "bidirectional",
+    "net": null,
+    "nc_reason": "Unavailable: internal octal PSRAM"
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "31",
+    "pin_name": "IO38",
+    "type": "bidirectional",
+    "net": null,
+    "nc_reason": "Intentionally unused GPIO / reserve for later design"
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "32",
+    "pin_name": "IO39",
+    "type": "bidirectional",
+    "net": "V_JTAG_TCK",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "33",
+    "pin_name": "IO40",
+    "type": "bidirectional",
+    "net": "V_JTAG_TDO",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "34",
+    "pin_name": "IO41",
+    "type": "bidirectional",
+    "net": "V_JTAG_TDI",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "35",
+    "pin_name": "IO42",
+    "type": "bidirectional",
+    "net": "V_JTAG_TMS",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "26",
+    "pin_name": "IO45",
+    "type": "bidirectional",
+    "net": "V_STRAP45",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "16",
+    "pin_name": "IO46",
+    "type": "bidirectional",
+    "net": "V_STRAP46",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "24",
+    "pin_name": "IO47",
+    "type": "bidirectional",
+    "net": null,
+    "nc_reason": "Intentionally unused GPIO / reserve for later design"
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "U1",
+    "pin": "25",
+    "pin_name": "IO48",
+    "type": "bidirectional",
+    "net": null,
+    "nc_reason": "Intentionally unused GPIO / reserve for later design"
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "R1",
+    "pin": "1",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "3V3_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "R1",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "V_EN",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "C1",
+    "pin": "1",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "V_EN",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "C1",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "SW1",
+    "pin": "1",
+    "pin_name": "1",
+    "type": "passive",
+    "net": "V_EN",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "SW1",
+    "pin": "2",
+    "pin_name": "2",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "R2",
+    "pin": "1",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "3V3_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "R2",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "V_BOOT_N",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "SW2",
+    "pin": "1",
+    "pin_name": "1",
+    "type": "passive",
+    "net": "V_BOOT_N",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "SW2",
+    "pin": "2",
+    "pin_name": "2",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "R3",
+    "pin": "1",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "V_STRAP45",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "R3",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "R4",
+    "pin": "1",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "V_STRAP46",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "R4",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "C2",
+    "pin": "1",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "3V3_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "C2",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "C3",
+    "pin": "1",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "3V3_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "C3",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "C4",
+    "pin": "1",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "3V3_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "mcu.kicad_sch",
+    "reference": "C4",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "J1",
+    "pin": "6",
+    "pin_name": "Shield",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "J1",
+    "pin": "5",
+    "pin_name": "GND",
+    "type": "power_out",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "J1",
+    "pin": "1",
+    "pin_name": "VBUS",
+    "type": "power_out",
+    "net": "V_USB_VBUS",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "J1",
+    "pin": "3",
+    "pin_name": "D+",
+    "type": "bidirectional",
+    "net": "V_CON_DP",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "J1",
+    "pin": "2",
+    "pin_name": "D-",
+    "type": "bidirectional",
+    "net": "V_CON_DM",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "J1",
+    "pin": "4",
+    "pin_name": "ID",
+    "type": "passive",
+    "net": null,
+    "nc_reason": "Micro-B peripheral ID not used"
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "U2",
+    "pin": "1",
+    "pin_name": "I/O1",
+    "type": "passive",
+    "net": "V_CON_DP",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "U2",
+    "pin": "3",
+    "pin_name": "I/O2",
+    "type": "passive",
+    "net": "V_CON_DM",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "U2",
+    "pin": "5",
+    "pin_name": "VBUS",
+    "type": "passive",
+    "net": "V_USB_VBUS",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "U2",
+    "pin": "2",
+    "pin_name": "GND",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "U2",
+    "pin": "6",
+    "pin_name": "I/O1",
+    "type": "passive",
+    "net": "V_CON_DP",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "U2",
+    "pin": "4",
+    "pin_name": "I/O2",
+    "type": "passive",
+    "net": "V_CON_DM",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "R5",
+    "pin": "1",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "V_CON_DM",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "R5",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "V_USB_DM",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "R6",
+    "pin": "1",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "V_CON_DP",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "R6",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "V_USB_DP",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "C5",
+    "pin": "1",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "V_USB_VBUS",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "C5",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "J2",
+    "pin": "1",
+    "pin_name": "Pin_1",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "J2",
+    "pin": "2",
+    "pin_name": "Pin_2",
+    "type": "passive",
+    "net": "V_PROG_TX",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "J2",
+    "pin": "3",
+    "pin_name": "Pin_3",
+    "type": "passive",
+    "net": "V_TXD0",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "J2",
+    "pin": "4",
+    "pin_name": "Pin_4",
+    "type": "passive",
+    "net": "V_EN",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "J2",
+    "pin": "5",
+    "pin_name": "Pin_5",
+    "type": "passive",
+    "net": "V_BOOT_N",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "J2",
+    "pin": "6",
+    "pin_name": "Pin_6",
+    "type": "passive",
+    "net": "3V3_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "U3",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "input",
+    "net": "V_PROG_TX",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "U3",
+    "pin": "1",
+    "pin_name": "NC",
+    "type": "no_connect",
+    "net": null,
+    "nc_reason": "Manufacturer NC pin"
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "U3",
+    "pin": "5",
+    "pin_name": "VCC",
+    "type": "power_in",
+    "net": "3V3_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "U3",
+    "pin": "3",
+    "pin_name": "GND",
+    "type": "power_in",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "U3",
+    "pin": "4",
+    "pin_name": "~",
+    "type": "output",
+    "net": "V_RXD0",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "R7",
+    "pin": "1",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "3V3_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "R7",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "V_PROG_TX",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "C6",
+    "pin": "1",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "3V3_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "C6",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "J3",
+    "pin": "1",
+    "pin_name": "Pin_1",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "J3",
+    "pin": "2",
+    "pin_name": "Pin_2",
+    "type": "passive",
+    "net": "3V3_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "J3",
+    "pin": "3",
+    "pin_name": "Pin_3",
+    "type": "passive",
+    "net": "V_JTAG_TCK",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "J3",
+    "pin": "4",
+    "pin_name": "Pin_4",
+    "type": "passive",
+    "net": "V_JTAG_TDO",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "J3",
+    "pin": "5",
+    "pin_name": "Pin_5",
+    "type": "passive",
+    "net": "V_JTAG_TDI",
+    "nc_reason": null
+  },
+  {
+    "sheet": "programming.kicad_sch",
+    "reference": "J3",
+    "pin": "6",
+    "pin_name": "Pin_6",
+    "type": "passive",
+    "net": "V_JTAG_TMS",
+    "nc_reason": null
+  },
+  {
+    "sheet": "interboard.kicad_sch",
+    "reference": "U4",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "input",
+    "net": "M_TO_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "interboard.kicad_sch",
+    "reference": "U4",
+    "pin": "1",
+    "pin_name": "NC",
+    "type": "no_connect",
+    "net": null,
+    "nc_reason": "Manufacturer NC pin"
+  },
+  {
+    "sheet": "interboard.kicad_sch",
+    "reference": "U4",
+    "pin": "5",
+    "pin_name": "VCC",
+    "type": "power_in",
+    "net": "3V3_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "interboard.kicad_sch",
+    "reference": "U4",
+    "pin": "3",
+    "pin_name": "GND",
+    "type": "power_in",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "interboard.kicad_sch",
+    "reference": "U4",
+    "pin": "4",
+    "pin_name": "~",
+    "type": "output",
+    "net": "V_RX",
+    "nc_reason": null
+  },
+  {
+    "sheet": "interboard.kicad_sch",
+    "reference": "R8",
+    "pin": "1",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "3V3_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "interboard.kicad_sch",
+    "reference": "R8",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "M_TO_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "interboard.kicad_sch",
+    "reference": "C7",
+    "pin": "1",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "3V3_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "interboard.kicad_sch",
+    "reference": "C7",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "interboard.kicad_sch",
+    "reference": "R9",
+    "pin": "1",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "V_TX_SRC",
+    "nc_reason": null
+  },
+  {
+    "sheet": "interboard.kicad_sch",
+    "reference": "R9",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "V_TO_M",
+    "nc_reason": null
+  },
+  {
+    "sheet": "interboard.kicad_sch",
+    "reference": "J4",
+    "pin": "1",
+    "pin_name": "Pin_1",
+    "type": "passive",
+    "net": "3V3_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "interboard.kicad_sch",
+    "reference": "J4",
+    "pin": "2",
+    "pin_name": "Pin_2",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "interboard.kicad_sch",
+    "reference": "J4",
+    "pin": "3",
+    "pin_name": "Pin_3",
+    "type": "passive",
+    "net": "M_TO_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "interboard.kicad_sch",
+    "reference": "J4",
+    "pin": "4",
+    "pin_name": "Pin_4",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "interboard.kicad_sch",
+    "reference": "J4",
+    "pin": "5",
+    "pin_name": "Pin_5",
+    "type": "passive",
+    "net": "V_TO_M",
+    "nc_reason": null
+  },
+  {
+    "sheet": "interboard.kicad_sch",
+    "reference": "J4",
+    "pin": "6",
+    "pin_name": "Pin_6",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "interboard.kicad_sch",
+    "reference": "#FLG1",
+    "pin": "1",
+    "pin_name": "~",
+    "type": "power_out",
+    "net": "3V3_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "interboard.kicad_sch",
+    "reference": "C8",
+    "pin": "1",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "3V3_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "interboard.kicad_sch",
+    "reference": "C8",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "J5",
+    "pin": "1",
+    "pin_name": "Pin_1",
+    "type": "passive",
+    "net": "3V3_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "J5",
+    "pin": "2",
+    "pin_name": "Pin_2",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "J5",
+    "pin": "3",
+    "pin_name": "Pin_3",
+    "type": "passive",
+    "net": "CAM_D0",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "J5",
+    "pin": "4",
+    "pin_name": "Pin_4",
+    "type": "passive",
+    "net": "CAM_D1",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "J5",
+    "pin": "5",
+    "pin_name": "Pin_5",
+    "type": "passive",
+    "net": "CAM_D2",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "J5",
+    "pin": "6",
+    "pin_name": "Pin_6",
+    "type": "passive",
+    "net": "CAM_D3",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "J5",
+    "pin": "7",
+    "pin_name": "Pin_7",
+    "type": "passive",
+    "net": "CAM_D4",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "J5",
+    "pin": "8",
+    "pin_name": "Pin_8",
+    "type": "passive",
+    "net": "CAM_D5",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "J5",
+    "pin": "9",
+    "pin_name": "Pin_9",
+    "type": "passive",
+    "net": "CAM_D6",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "J5",
+    "pin": "10",
+    "pin_name": "Pin_10",
+    "type": "passive",
+    "net": "CAM_D7",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "J5",
+    "pin": "11",
+    "pin_name": "Pin_11",
+    "type": "passive",
+    "net": "CAM_PCLK",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "J5",
+    "pin": "12",
+    "pin_name": "Pin_12",
+    "type": "passive",
+    "net": "CAM_VSYNC",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "J5",
+    "pin": "13",
+    "pin_name": "Pin_13",
+    "type": "passive",
+    "net": "CAM_HREF",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "J5",
+    "pin": "14",
+    "pin_name": "Pin_14",
+    "type": "passive",
+    "net": "CAM_XCLK",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "J5",
+    "pin": "15",
+    "pin_name": "Pin_15",
+    "type": "passive",
+    "net": "CAM_SDA",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "J5",
+    "pin": "16",
+    "pin_name": "Pin_16",
+    "type": "passive",
+    "net": "CAM_SCL",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "J5",
+    "pin": "17",
+    "pin_name": "Pin_17",
+    "type": "passive",
+    "net": "CAM_PWDN",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "J5",
+    "pin": "18",
+    "pin_name": "Pin_18",
+    "type": "passive",
+    "net": "CAM_RESET_N",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "J5",
+    "pin": "19",
+    "pin_name": "Pin_19",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "J5",
+    "pin": "20",
+    "pin_name": "Pin_20",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "R10",
+    "pin": "1",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "CAM_XCLK_SRC",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "R10",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "CAM_XCLK",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "R11",
+    "pin": "1",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "3V3_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "R11",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "CAM_SDA",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "R12",
+    "pin": "1",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "3V3_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "R12",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "CAM_SCL",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "R13",
+    "pin": "1",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "3V3_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "R13",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "CAM_PWDN",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "R14",
+    "pin": "1",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "CAM_RESET_N",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "R14",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "C9",
+    "pin": "1",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "3V3_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "C9",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "C10",
+    "pin": "1",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "3V3_V",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "C10",
+    "pin": "2",
+    "pin_name": "~",
+    "type": "passive",
+    "net": "GND",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "TP1",
+    "pin": "1",
+    "pin_name": "1",
+    "type": "passive",
+    "net": "CAM_XCLK",
+    "nc_reason": null
+  },
+  {
+    "sheet": "camera.kicad_sch",
+    "reference": "TP2",
+    "pin": "1",
+    "pin_name": "1",
+    "type": "passive",
+    "net": "CAM_PCLK",
+    "nc_reason": null
+  }
+]

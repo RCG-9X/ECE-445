@@ -1,0 +1,2878 @@
+{
+  "name": "pet_feeder_main",
+  "title": "Pet Feeder - Main Control PCB",
+  "paper": "A3",
+  "date": "2026-10-06",
+  "revision": "DRAFT-1",
+  "sheets": [
+    {
+      "file": "input_power.kicad_sch",
+      "title": "12V input and protection",
+      "symbols": [
+        {
+          "ref": "J1",
+          "id": "Connector_Generic:Conn_01x02",
+          "at": [
+            45,
+            95
+          ],
+          "nets": {
+            "1": "VIN_12",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              3,
+              -8
+            ],
+            "Value": [
+              3,
+              -5
+            ]
+          },
+          "properties": {
+            "MPN": "TBD locking connector >=4A",
+            "Status": "Footprint TBD"
+          },
+          "value": "12V INPUT / >=4A TBD",
+          "footprint": ""
+        },
+        {
+          "ref": "F1",
+          "id": "Device:Fuse",
+          "at": [
+            105,
+            95
+          ],
+          "nets": {
+            "1": "VIN_12",
+            "2": "VIN_FUSED"
+          },
+          "rotation": 0,
+          "properties": {
+            "MPN": "TBD fuse + holder",
+            "Status": "Verify time/current curve, I2t and adapter coordination"
+          },
+          "value": "4A time-delay TBD",
+          "footprint": ""
+        },
+        {
+          "ref": "U1",
+          "id": "Transistor_FET:IRF4905",
+          "at": [
+            175,
+            95
+          ],
+          "nets": {
+            "1": "RP_GATE",
+            "2": "VIN_FUSED",
+            "3": "VM_12"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              -8,
+              -16
+            ],
+            "Value": [
+              -8,
+              -12
+            ]
+          },
+          "properties": {
+            "MPN": "IRF4905PbF"
+          },
+          "value": "IRF4905PbF",
+          "footprint": "Package_TO_SOT_THT:TO-220-3_Vertical",
+          "datasheet": "https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf4905-datasheet-en.pdf"
+        },
+        {
+          "ref": "R1",
+          "id": "Device:R",
+          "at": [
+            105,
+            165
+          ],
+          "nets": {
+            "1": "RP_GATE",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "100k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "D1",
+          "id": "Device:D_Zener",
+          "at": [
+            175,
+            165
+          ],
+          "nets": {
+            "1": "VM_12",
+            "2": "RP_GATE"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              -10,
+              -9
+            ],
+            "Value": [
+              -10,
+              -6
+            ]
+          },
+          "properties": {
+            "MPN": "BZT52C12"
+          },
+          "value": "BZT52C12 (12V gate clamp)",
+          "footprint": "Diode_SMD:D_SOD-123",
+          "datasheet": "https://www.diodes.com/assets/Datasheets/ds18004.pdf"
+        },
+        {
+          "ref": "D2",
+          "id": "Device:D_Zener",
+          "at": [
+            255,
+            95
+          ],
+          "nets": {
+            "1": "VM_12",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              -8,
+              -9
+            ],
+            "Value": [
+              -8,
+              -6
+            ]
+          },
+          "properties": {
+            "MPN": "SMBJ15A",
+            "Manufacturer": "Littelfuse"
+          },
+          "value": "SMBJ15A TVS",
+          "footprint": "Diode_SMD:D_SMB",
+          "datasheet": "https://www.littelfuse.com/assetdocs/littelfuse_tvs_diode_smbj_datasheet.pdf"
+        },
+        {
+          "ref": "C1",
+          "id": "Device:C_Polarized",
+          "at": [
+            320,
+            95
+          ],
+          "nets": {
+            "1": "VM_12",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "properties": {
+            "MPN": "TBD 220uF >=35V; verify diameter/pitch",
+            "Status": "Footprint candidate"
+          },
+          "value": "220uF 35V low ESR",
+          "footprint": "Capacitor_THT:CP_Radial_D10.0mm_P5.00mm"
+        },
+        {
+          "ref": "C2",
+          "id": "Device:C",
+          "at": [
+            370,
+            95
+          ],
+          "nets": {
+            "1": "VM_12",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "100nF 50V",
+          "footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        {
+          "ref": "#FLG1",
+          "id": "power:PWR_FLAG",
+          "at": [
+            45,
+            165
+          ],
+          "nets": {
+            "1": "VIN_12"
+          },
+          "rotation": 0,
+          "hide_fields": [
+            "Reference",
+            "Value"
+          ],
+          "in_bom": false,
+          "on_board": false
+        },
+        {
+          "ref": "#FLG2",
+          "id": "power:PWR_FLAG",
+          "at": [
+            255,
+            165
+          ],
+          "nets": {
+            "1": "VM_12"
+          },
+          "rotation": 0,
+          "hide_fields": [
+            "Reference",
+            "Value"
+          ],
+          "in_bom": false,
+          "on_board": false
+        },
+        {
+          "ref": "#FLG3",
+          "id": "power:PWR_FLAG",
+          "at": [
+            320,
+            165
+          ],
+          "nets": {
+            "1": "GND"
+          },
+          "rotation": 0,
+          "hide_fields": [
+            "Reference",
+            "Value"
+          ],
+          "in_bom": false,
+          "on_board": false
+        },
+        {
+          "ref": "TP1",
+          "id": "Connector:TestPoint",
+          "at": [
+            320,
+            225
+          ],
+          "nets": {
+            "1": "VM_12"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              4,
+              -3
+            ],
+            "Value": [
+              4,
+              0
+            ]
+          },
+          "value": "VM_12",
+          "footprint": "TestPoint:TestPoint_Pad_D1.5mm"
+        },
+        {
+          "ref": "TP2",
+          "id": "Connector:TestPoint",
+          "at": [
+            370,
+            225
+          ],
+          "nets": {
+            "1": "GND"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              4,
+              -3
+            ],
+            "Value": [
+              4,
+              0
+            ]
+          },
+          "value": "GND",
+          "footprint": "TestPoint:TestPoint_Pad_D1.5mm"
+        }
+      ],
+      "notes": [
+        {
+          "text": "12V / 4A regulated external adapter. Input acceptance 11.4V to 12.6V.",
+          "at": [
+            30,
+            22
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Fuse rating/curve and TVS coordination are provisional: verify adapter current limit, inrush and I2t.",
+          "at": [
+            30,
+            32
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "TVS is transient overvoltage clamping; it is not a sustained wrong-adapter cutoff.",
+          "at": [
+            30,
+            42
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Reverse MOSFET: drain = fused input, source = protected rail, gate held low; body diode precharges source.",
+          "at": [
+            30,
+            250
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Gate zener cathode to source; TVS cathode to VM_12. No motor H-bridge devices appear on this sheet.",
+          "at": [
+            30,
+            260
+          ],
+          "size": 1.27
+        }
+      ]
+    },
+    {
+      "file": "buck_3v3_m.kicad_sch",
+      "title": "3V3_M independent buck",
+      "symbols": [
+        {
+          "ref": "U2",
+          "id": "Regulator_Switching:AP63203WU",
+          "at": [
+            150,
+            110
+          ],
+          "nets": {
+            "1": "3V3_M",
+            "2": "VM_12",
+            "3": "VM_12",
+            "4": "GND",
+            "5": "3V3_M_SW",
+            "6": "3V3_M_BST"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              -8,
+              -16
+            ],
+            "Value": [
+              -8,
+              -12
+            ]
+          },
+          "properties": {
+            "MPN": "AP63203WU-7",
+            "Manufacturer": "Diodes Inc."
+          },
+          "value": "AP63203WU-7",
+          "footprint": "Package_TO_SOT_SMD:TSOT-23-6",
+          "datasheet": "https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf"
+        },
+        {
+          "ref": "L1",
+          "id": "Device:L",
+          "at": [
+            235,
+            85
+          ],
+          "nets": {
+            "1": "3V3_M_SW",
+            "2": "3V3_M"
+          },
+          "rotation": 0,
+          "properties": {
+            "MPN": "TBD; Isat >=5A candidate",
+            "Status": "Select DCR, saturation and verified footprint before PCB"
+          },
+          "value": "6.8uH",
+          "footprint": ""
+        },
+        {
+          "ref": "C3",
+          "id": "Device:C",
+          "at": [
+            235,
+            155
+          ],
+          "nets": {
+            "1": "3V3_M_BST",
+            "2": "3V3_M_SW"
+          },
+          "rotation": 0,
+          "value": "100nF 50V",
+          "footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        {
+          "ref": "C4",
+          "id": "Device:C",
+          "at": [
+            45,
+            100
+          ],
+          "nets": {
+            "1": "VM_12",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "10uF 50V",
+          "footprint": "Capacitor_SMD:C_1210_3225Metric"
+        },
+        {
+          "ref": "C5",
+          "id": "Device:C",
+          "at": [
+            90,
+            165
+          ],
+          "nets": {
+            "1": "VM_12",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "10uF 50V",
+          "footprint": "Capacitor_SMD:C_1210_3225Metric"
+        },
+        {
+          "ref": "C6",
+          "id": "Device:C",
+          "at": [
+            290,
+            100
+          ],
+          "nets": {
+            "1": "3V3_M",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "22uF 25V",
+          "footprint": "Capacitor_SMD:C_1206_3216Metric"
+        },
+        {
+          "ref": "C7",
+          "id": "Device:C",
+          "at": [
+            332,
+            100
+          ],
+          "nets": {
+            "1": "3V3_M",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "22uF 25V",
+          "footprint": "Capacitor_SMD:C_1206_3216Metric"
+        },
+        {
+          "ref": "C8",
+          "id": "Device:C",
+          "at": [
+            374,
+            100
+          ],
+          "nets": {
+            "1": "3V3_M",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "22uF 25V",
+          "footprint": "Capacitor_SMD:C_1206_3216Metric"
+        },
+        {
+          "ref": "TP3",
+          "id": "Connector:TestPoint",
+          "at": [
+            290,
+            200
+          ],
+          "nets": {
+            "1": "3V3_M"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              4,
+              -3
+            ],
+            "Value": [
+              4,
+              0
+            ]
+          },
+          "value": "3V3_M",
+          "footprint": "TestPoint:TestPoint_Pad_D1.5mm"
+        },
+        {
+          "ref": "TP4",
+          "id": "Connector:TestPoint",
+          "at": [
+            355,
+            200
+          ],
+          "nets": {
+            "1": "GND"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              4,
+              -3
+            ],
+            "Value": [
+              4,
+              0
+            ]
+          },
+          "value": "GND",
+          "footprint": "TestPoint:TestPoint_Pad_D1.5mm"
+        }
+      ],
+      "notes": [
+        {
+          "text": "3V3_M: independent AP6320x fixed-output buck; FB connects to output, not to SW.",
+          "at": [
+            30,
+            22
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "BST capacitor = 100nF to SW. EN tied to VIN. Use short hot loop and local input capacitors.",
+          "at": [
+            30,
+            32
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Capacitance shown is nominal. Verify effective CIN >=10uF and COUT >=44uF under DC bias.",
+          "at": [
+            30,
+            42
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Allocation: 1A continuous load target; validate thermal, ripple and load-step behavior.",
+          "at": [
+            30,
+            240
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "No guarantee of 85% efficiency from nominal ratings; measure at actual operating load.",
+          "at": [
+            30,
+            250
+          ],
+          "size": 1.27
+        }
+      ]
+    },
+    {
+      "file": "buck_3v3_v.kicad_sch",
+      "title": "3V3_V independent buck",
+      "symbols": [
+        {
+          "ref": "U3",
+          "id": "Regulator_Switching:AP63203WU",
+          "at": [
+            150,
+            110
+          ],
+          "nets": {
+            "1": "3V3_V",
+            "2": "VM_12",
+            "3": "VM_12",
+            "4": "GND",
+            "5": "3V3_V_SW",
+            "6": "3V3_V_BST"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              -8,
+              -16
+            ],
+            "Value": [
+              -8,
+              -12
+            ]
+          },
+          "properties": {
+            "MPN": "AP63203WU-7",
+            "Manufacturer": "Diodes Inc."
+          },
+          "value": "AP63203WU-7",
+          "footprint": "Package_TO_SOT_SMD:TSOT-23-6",
+          "datasheet": "https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf"
+        },
+        {
+          "ref": "L2",
+          "id": "Device:L",
+          "at": [
+            235,
+            85
+          ],
+          "nets": {
+            "1": "3V3_V_SW",
+            "2": "3V3_V"
+          },
+          "rotation": 0,
+          "properties": {
+            "MPN": "TBD; Isat >=5A candidate",
+            "Status": "Select DCR, saturation and verified footprint before PCB"
+          },
+          "value": "6.8uH",
+          "footprint": ""
+        },
+        {
+          "ref": "C9",
+          "id": "Device:C",
+          "at": [
+            235,
+            155
+          ],
+          "nets": {
+            "1": "3V3_V_BST",
+            "2": "3V3_V_SW"
+          },
+          "rotation": 0,
+          "value": "100nF 50V",
+          "footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        {
+          "ref": "C10",
+          "id": "Device:C",
+          "at": [
+            45,
+            100
+          ],
+          "nets": {
+            "1": "VM_12",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "10uF 50V",
+          "footprint": "Capacitor_SMD:C_1210_3225Metric"
+        },
+        {
+          "ref": "C11",
+          "id": "Device:C",
+          "at": [
+            90,
+            165
+          ],
+          "nets": {
+            "1": "VM_12",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "10uF 50V",
+          "footprint": "Capacitor_SMD:C_1210_3225Metric"
+        },
+        {
+          "ref": "C12",
+          "id": "Device:C",
+          "at": [
+            290,
+            100
+          ],
+          "nets": {
+            "1": "3V3_V",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "22uF 25V",
+          "footprint": "Capacitor_SMD:C_1206_3216Metric"
+        },
+        {
+          "ref": "C13",
+          "id": "Device:C",
+          "at": [
+            332,
+            100
+          ],
+          "nets": {
+            "1": "3V3_V",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "22uF 25V",
+          "footprint": "Capacitor_SMD:C_1206_3216Metric"
+        },
+        {
+          "ref": "C14",
+          "id": "Device:C",
+          "at": [
+            374,
+            100
+          ],
+          "nets": {
+            "1": "3V3_V",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "22uF 25V",
+          "footprint": "Capacitor_SMD:C_1206_3216Metric"
+        },
+        {
+          "ref": "TP5",
+          "id": "Connector:TestPoint",
+          "at": [
+            290,
+            200
+          ],
+          "nets": {
+            "1": "3V3_V"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              4,
+              -3
+            ],
+            "Value": [
+              4,
+              0
+            ]
+          },
+          "value": "3V3_V",
+          "footprint": "TestPoint:TestPoint_Pad_D1.5mm"
+        },
+        {
+          "ref": "TP6",
+          "id": "Connector:TestPoint",
+          "at": [
+            355,
+            200
+          ],
+          "nets": {
+            "1": "GND"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              4,
+              -3
+            ],
+            "Value": [
+              4,
+              0
+            ]
+          },
+          "value": "GND",
+          "footprint": "TestPoint:TestPoint_Pad_D1.5mm"
+        }
+      ],
+      "notes": [
+        {
+          "text": "3V3_V: independent AP6320x fixed-output buck; FB connects to output, not to SW.",
+          "at": [
+            30,
+            22
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "BST capacitor = 100nF to SW. EN tied to VIN. Use short hot loop and local input capacitors.",
+          "at": [
+            30,
+            32
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Capacitance shown is nominal. Verify effective CIN >=10uF and COUT >=44uF under DC bias.",
+          "at": [
+            30,
+            42
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Allocation: 1A continuous load target; validate thermal, ripple and load-step behavior.",
+          "at": [
+            30,
+            240
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "No guarantee of 85% efficiency from nominal ratings; measure at actual operating load.",
+          "at": [
+            30,
+            250
+          ],
+          "size": 1.27
+        }
+      ]
+    },
+    {
+      "file": "buck_aux_5v.kicad_sch",
+      "title": "AUX_5V independent buck",
+      "symbols": [
+        {
+          "ref": "U4",
+          "id": "Regulator_Switching:AP63205WU",
+          "at": [
+            150,
+            110
+          ],
+          "nets": {
+            "1": "AUX_5V",
+            "2": "VM_12",
+            "3": "VM_12",
+            "4": "GND",
+            "5": "AUX_5V_SW",
+            "6": "AUX_5V_BST"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              -8,
+              -16
+            ],
+            "Value": [
+              -8,
+              -12
+            ]
+          },
+          "properties": {
+            "MPN": "AP63205WU-7",
+            "Manufacturer": "Diodes Inc."
+          },
+          "value": "AP63205WU-7",
+          "footprint": "Package_TO_SOT_SMD:TSOT-23-6",
+          "datasheet": "https://www.diodes.com/assets/Datasheets/AP63200-AP63201-AP63203-AP63205.pdf"
+        },
+        {
+          "ref": "L3",
+          "id": "Device:L",
+          "at": [
+            235,
+            85
+          ],
+          "nets": {
+            "1": "AUX_5V_SW",
+            "2": "AUX_5V"
+          },
+          "rotation": 0,
+          "properties": {
+            "MPN": "TBD; Isat >=5A candidate",
+            "Status": "Select DCR, saturation and verified footprint before PCB"
+          },
+          "value": "4.7uH",
+          "footprint": ""
+        },
+        {
+          "ref": "C15",
+          "id": "Device:C",
+          "at": [
+            235,
+            155
+          ],
+          "nets": {
+            "1": "AUX_5V_BST",
+            "2": "AUX_5V_SW"
+          },
+          "rotation": 0,
+          "value": "100nF 50V",
+          "footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        {
+          "ref": "C16",
+          "id": "Device:C",
+          "at": [
+            45,
+            100
+          ],
+          "nets": {
+            "1": "VM_12",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "10uF 50V",
+          "footprint": "Capacitor_SMD:C_1210_3225Metric"
+        },
+        {
+          "ref": "C17",
+          "id": "Device:C",
+          "at": [
+            90,
+            165
+          ],
+          "nets": {
+            "1": "VM_12",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "10uF 50V",
+          "footprint": "Capacitor_SMD:C_1210_3225Metric"
+        },
+        {
+          "ref": "C18",
+          "id": "Device:C",
+          "at": [
+            290,
+            100
+          ],
+          "nets": {
+            "1": "AUX_5V",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "22uF 25V",
+          "footprint": "Capacitor_SMD:C_1206_3216Metric"
+        },
+        {
+          "ref": "C19",
+          "id": "Device:C",
+          "at": [
+            332,
+            100
+          ],
+          "nets": {
+            "1": "AUX_5V",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "22uF 25V",
+          "footprint": "Capacitor_SMD:C_1206_3216Metric"
+        },
+        {
+          "ref": "C20",
+          "id": "Device:C",
+          "at": [
+            374,
+            100
+          ],
+          "nets": {
+            "1": "AUX_5V",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "22uF 25V",
+          "footprint": "Capacitor_SMD:C_1206_3216Metric"
+        },
+        {
+          "ref": "TP7",
+          "id": "Connector:TestPoint",
+          "at": [
+            290,
+            200
+          ],
+          "nets": {
+            "1": "AUX_5V"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              4,
+              -3
+            ],
+            "Value": [
+              4,
+              0
+            ]
+          },
+          "value": "AUX_5V",
+          "footprint": "TestPoint:TestPoint_Pad_D1.5mm"
+        },
+        {
+          "ref": "TP8",
+          "id": "Connector:TestPoint",
+          "at": [
+            355,
+            200
+          ],
+          "nets": {
+            "1": "GND"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              4,
+              -3
+            ],
+            "Value": [
+              4,
+              0
+            ]
+          },
+          "value": "GND",
+          "footprint": "TestPoint:TestPoint_Pad_D1.5mm"
+        }
+      ],
+      "notes": [
+        {
+          "text": "AUX_5V: independent AP6320x fixed-output buck; FB connects to output, not to SW.",
+          "at": [
+            30,
+            22
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "BST capacitor = 100nF to SW. EN tied to VIN. Use short hot loop and local input capacitors.",
+          "at": [
+            30,
+            32
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Capacitance shown is nominal. Verify effective CIN >=10uF and COUT >=44uF under DC bias.",
+          "at": [
+            30,
+            42
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Allocation: 0.1A auxiliary branch (includes LDO quiescent + minimum-load bleed).",
+          "at": [
+            30,
+            240
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "No guarantee of 85% efficiency from nominal ratings; measure at actual operating load.",
+          "at": [
+            30,
+            250
+          ],
+          "size": 1.27
+        }
+      ]
+    },
+    {
+      "file": "analog_power.kicad_sch",
+      "title": "Quiet 3.3V analog supply",
+      "symbols": [
+        {
+          "ref": "U5",
+          "id": "Feeder:TPS7A8300RGW",
+          "at": [
+            155,
+            130
+          ],
+          "nets": {
+            "15": "AUX_5V",
+            "16": "AUX_5V",
+            "17": "AUX_5V",
+            "14": "AUX_5V",
+            "13": "AN_NR",
+            "1": "A3V3",
+            "19": "A3V3",
+            "20": "A3V3",
+            "2": "A3V3",
+            "3": "AN_FB",
+            "6": "GND",
+            "10": "GND",
+            "11": "GND",
+            "8": "GND",
+            "18": "GND",
+            "21": "GND"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              -10,
+              -41
+            ],
+            "Value": [
+              -10,
+              -37
+            ]
+          },
+          "properties": {
+            "MPN": "TPS7A8300RGWR",
+            "Manufacturer": "Texas Instruments"
+          },
+          "value": "TPS7A8300RGWR",
+          "datasheet": "https://www.ti.com/lit/ds/symlink/tps7a8300.pdf",
+          "no_connect": {
+            "12": "No BIAS required at 5V input; datasheet p24 permits open",
+            "4": "PG not used; optional feedforward cap can affect PG",
+            "5": "ANY-OUT unused; must float",
+            "7": "ANY-OUT unused; must float",
+            "9": "ANY-OUT unused; must float"
+          },
+          "footprint": "Package_DFN_QFN:Texas_RGW0020A_VQFN-20-1EP_5x5mm_P0.65mm_EP3.15x3.15mm"
+        },
+        {
+          "ref": "C21",
+          "id": "Device:C",
+          "at": [
+            55,
+            100
+          ],
+          "nets": {
+            "1": "AUX_5V",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "10uF 10V",
+          "footprint": "Capacitor_SMD:C_1206_3216Metric"
+        },
+        {
+          "ref": "C22",
+          "id": "Device:C",
+          "at": [
+            55,
+            165
+          ],
+          "nets": {
+            "1": "AN_NR",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "10nF 10V",
+          "footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        {
+          "ref": "C23",
+          "id": "Device:C",
+          "at": [
+            285,
+            90
+          ],
+          "nets": {
+            "1": "AN_FB",
+            "2": "A3V3"
+          },
+          "rotation": 0,
+          "value": "10nF 10V",
+          "footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        {
+          "ref": "C24",
+          "id": "Device:C",
+          "at": [
+            285,
+            150
+          ],
+          "nets": {
+            "1": "A3V3",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "47uF 10V",
+          "footprint": "Capacitor_SMD:C_1206_3216Metric"
+        },
+        {
+          "ref": "C25",
+          "id": "Device:C",
+          "at": [
+            345,
+            150
+          ],
+          "nets": {
+            "1": "A3V3",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "47uF 10V",
+          "footprint": "Capacitor_SMD:C_1206_3216Metric"
+        },
+        {
+          "ref": "R2",
+          "id": "Device:R",
+          "at": [
+            285,
+            210
+          ],
+          "nets": {
+            "1": "A3V3",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "620R 1%",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "TP9",
+          "id": "Connector:TestPoint",
+          "at": [
+            350,
+            210
+          ],
+          "nets": {
+            "1": "A3V3"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              4,
+              -3
+            ],
+            "Value": [
+              4,
+              0
+            ]
+          },
+          "value": "A3V3",
+          "footprint": "TestPoint:TestPoint_Pad_D1.5mm"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Dedicated analog LDO from AUX_5V. Does not power radios or camera. No AFE/ADC circuitry here.",
+          "at": [
+            30,
+            22
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "ANY-OUT: 0.8 + 0.1 + 0.8 + 1.6 = 3.3V. Ground pins 6,10,11; float 5,7,9 per datasheet.",
+          "at": [
+            30,
+            32
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "TPS7A8300 datasheet accuracy +/-1% at specified conditions leaves no additional worst-case ripple margin.",
+          "at": [
+            30,
+            42
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "P1 +/-1% including ripple is an acceptance target, not a proven result. Bench verification remains required.",
+          "at": [
+            30,
+            52
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "620R load gives >5mA at 3.3V -1% and R +1%, covering the regulator accuracy minimum load.",
+          "at": [
+            30,
+            250
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Keep A3V3 routing quiet; common GND with separate motor return path, not an isolated analog ground.",
+          "at": [
+            30,
+            260
+          ],
+          "size": 1.27
+        }
+      ]
+    },
+    {
+      "file": "mcu.kicad_sch",
+      "title": "ESP32-S3 N8R2 Main and reset",
+      "symbols": [
+        {
+          "ref": "U6",
+          "id": "RF_Module:ESP32-S3-WROOM-1",
+          "at": [
+            150,
+            130
+          ],
+          "nets": {
+            "1": "GND",
+            "2": "3V3_M",
+            "3": "M_EN",
+            "40": "GND",
+            "41": "GND",
+            "4": "M_A_DIR",
+            "5": "M_B_DIR",
+            "6": "M_A_EN",
+            "7": "M_B_EN",
+            "8": "ADC_DRDY_N",
+            "9": "M_USB_PRESENT",
+            "10": "M_TX_SRC",
+            "11": "M_RX",
+            "12": "M_DRIVE_EN",
+            "13": "M_USB_DM",
+            "14": "M_USB_DP",
+            "16": "M_STRAP46",
+            "17": "M_CHOP_CLK",
+            "18": "M_FAULT_N_TBD",
+            "19": "ADC_MOSI",
+            "20": "ADC_SCLK",
+            "21": "ADC_MISO",
+            "22": "ADC_CS_N",
+            "23": "RTC_IRQ_N",
+            "26": "M_STRAP45",
+            "27": "M_BOOT_N",
+            "32": "M_JTAG_TCK",
+            "33": "M_JTAG_TDO",
+            "34": "M_JTAG_TDI",
+            "35": "M_JTAG_TMS",
+            "36": "M_RXD0",
+            "37": "M_TXD0",
+            "38": "RTC_SCL",
+            "39": "RTC_SDA"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              -10,
+              -55
+            ],
+            "Value": [
+              -10,
+              -51
+            ]
+          },
+          "properties": {
+            "MPN": "ESP32-S3-WROOM-1-N8R2",
+            "Manufacturer": "Espressif"
+          },
+          "value": "ESP32-S3-WROOM-1-N8R2",
+          "footprint": "RF_Module:ESP32-S3-WROOM-1",
+          "datasheet": "https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+          "no_connect": {
+            "15": "Unused GPIO; not required by present peripheral allocation; GPIO3 retains strap default",
+            "24": "Intentionally unused GPIO / reserve for later design",
+            "25": "Intentionally unused GPIO / reserve for later design",
+            "28": "Intentionally unused GPIO / reserve for later design",
+            "29": "Intentionally unused GPIO / reserve for later design",
+            "30": "Intentionally unused GPIO / reserve for later design",
+            "31": "Intentionally unused GPIO / reserve for later design"
+          }
+        },
+        {
+          "ref": "R3",
+          "id": "Device:R",
+          "at": [
+            280,
+            75
+          ],
+          "nets": {
+            "1": "3V3_M",
+            "2": "M_EN"
+          },
+          "rotation": 0,
+          "value": "10k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "C26",
+          "id": "Device:C",
+          "at": [
+            320,
+            75
+          ],
+          "nets": {
+            "1": "M_EN",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "1uF 10V",
+          "footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        {
+          "ref": "SW1",
+          "id": "Switch:SW_Push",
+          "at": [
+            365,
+            75
+          ],
+          "nets": {
+            "1": "M_EN",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              -8,
+              -7
+            ],
+            "Value": [
+              -8,
+              -4
+            ]
+          },
+          "value": "RESET",
+          "footprint": "Button_Switch_THT:SW_TH_Tactile_Omron_B3F-10xx"
+        },
+        {
+          "ref": "R4",
+          "id": "Device:R",
+          "at": [
+            280,
+            120
+          ],
+          "nets": {
+            "1": "3V3_M",
+            "2": "M_BOOT_N"
+          },
+          "rotation": 0,
+          "value": "10k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "SW2",
+          "id": "Switch:SW_Push",
+          "at": [
+            340,
+            120
+          ],
+          "nets": {
+            "1": "M_BOOT_N",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              -8,
+              -7
+            ],
+            "Value": [
+              -8,
+              -4
+            ]
+          },
+          "value": "BOOT",
+          "footprint": "Button_Switch_THT:SW_TH_Tactile_Omron_B3F-10xx"
+        },
+        {
+          "ref": "R5",
+          "id": "Device:R",
+          "at": [
+            280,
+            165
+          ],
+          "nets": {
+            "1": "M_STRAP45",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "10k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "R6",
+          "id": "Device:R",
+          "at": [
+            335,
+            165
+          ],
+          "nets": {
+            "1": "M_STRAP46",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "10k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "C27",
+          "id": "Device:C",
+          "at": [
+            55,
+            220
+          ],
+          "nets": {
+            "1": "3V3_M",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "10uF 10V",
+          "footprint": "Capacitor_SMD:C_1206_3216Metric"
+        },
+        {
+          "ref": "C28",
+          "id": "Device:C",
+          "at": [
+            120,
+            220
+          ],
+          "nets": {
+            "1": "3V3_M",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "1uF 10V",
+          "footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        {
+          "ref": "C29",
+          "id": "Device:C",
+          "at": [
+            185,
+            220
+          ],
+          "nets": {
+            "1": "3V3_M",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "100nF 10V",
+          "footprint": "Capacitor_SMD:C_0603_1608Metric"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Module pins follow Espressif WROOM-1 v1.8 Table 3-1. No added flash, PSRAM, crystal or RF chip.",
+          "at": [
+            30,
+            22
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "GPIO0: BOOT; GPIO45/46: 10k low. GPIO3 intentionally unused (strap default). EN: 10k / 1uF.",
+          "at": [
+            30,
+            32
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "N8R8: GPIO35/36/37 unavailable (octal PSRAM). Neither board uses these for signals.",
+          "at": [
+            30,
+            42
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "NC marks denote intentionally unused pins, not omitted required connections; see pin-ledger.json.",
+          "at": [
+            30,
+            250
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Place C10uF / C1uF / C100nF adjacent to module VDD. Connect exposed pad 41 to GND.",
+          "at": [
+            30,
+            265
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "EN RC must be checked for slow supply ramps; add a supervisor only if reset timing fails.",
+          "at": [
+            225,
+            225
+          ],
+          "size": 1.27
+        }
+      ]
+    },
+    {
+      "file": "programming.kicad_sch",
+      "title": "Native USB, UART0 and JTAG",
+      "symbols": [
+        {
+          "ref": "J2",
+          "id": "Connector:USB_B_Micro",
+          "at": [
+            60,
+            95
+          ],
+          "nets": {
+            "1": "M_USB_VBUS",
+            "2": "M_CON_DM",
+            "3": "M_CON_DP",
+            "5": "GND",
+            "6": "GND"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              -12,
+              -15
+            ],
+            "Value": [
+              -12,
+              -11
+            ]
+          },
+          "properties": {
+            "MPN": "105017-0001 (candidate; verify purchased part)",
+            "Status": "Footprint candidate"
+          },
+          "value": "USB Micro-B (self-powered)",
+          "footprint": "Connector_USB:USB_Micro-B_Molex-105017-0001",
+          "no_connect": {
+            "4": "Micro-B peripheral ID not used"
+          }
+        },
+        {
+          "ref": "U7",
+          "id": "Power_Protection:USBLC6-2SC6",
+          "at": [
+            145,
+            100
+          ],
+          "nets": {
+            "1": "M_CON_DP",
+            "6": "M_CON_DP",
+            "3": "M_CON_DM",
+            "4": "M_CON_DM",
+            "5": "M_USB_VBUS",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              -10,
+              -13
+            ],
+            "Value": [
+              -10,
+              -10
+            ]
+          },
+          "properties": {
+            "MPN": "USBLC6-2SC6",
+            "Manufacturer": "STMicroelectronics"
+          },
+          "value": "USBLC6-2SC6",
+          "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+          "datasheet": "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
+        },
+        {
+          "ref": "R7",
+          "id": "Device:R",
+          "at": [
+            225,
+            85
+          ],
+          "nets": {
+            "1": "M_CON_DM",
+            "2": "M_USB_DM"
+          },
+          "rotation": 0,
+          "value": "22R",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "R8",
+          "id": "Device:R",
+          "at": [
+            290,
+            85
+          ],
+          "nets": {
+            "1": "M_CON_DP",
+            "2": "M_USB_DP"
+          },
+          "rotation": 0,
+          "value": "22R",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "C30",
+          "id": "Device:C",
+          "at": [
+            350,
+            85
+          ],
+          "nets": {
+            "1": "M_USB_VBUS",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "100nF 10V",
+          "footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        {
+          "ref": "J3",
+          "id": "Connector_Generic:Conn_01x06",
+          "at": [
+            65,
+            190
+          ],
+          "nets": {
+            "1": "GND",
+            "2": "M_PROG_TX",
+            "3": "M_TXD0",
+            "4": "M_EN",
+            "5": "M_BOOT_N",
+            "6": "3V3_M"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              3,
+              -8
+            ],
+            "Value": [
+              3,
+              -5
+            ]
+          },
+          "properties": {
+            "Status": "Pin6 sense ONLY; external programmer must not drive target VDD"
+          },
+          "value": "UART0 3.3V / EN / BOOT",
+          "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
+        },
+        {
+          "ref": "U8",
+          "id": "74xGxx:74LVC1G17",
+          "at": [
+            175,
+            185
+          ],
+          "nets": {
+            "2": "M_PROG_TX",
+            "3": "GND",
+            "4": "M_RXD0",
+            "5": "3V3_M"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              -10,
+              -15
+            ],
+            "Value": [
+              -10,
+              -12
+            ]
+          },
+          "properties": {
+            "MPN": "SN74LVC1G17DBVR"
+          },
+          "value": "SN74LVC1G17DBVR",
+          "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+          "datasheet": "https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf",
+          "no_connect": {
+            "1": "Manufacturer NC pin"
+          }
+        },
+        {
+          "ref": "R9",
+          "id": "Device:R",
+          "at": [
+            235,
+            185
+          ],
+          "nets": {
+            "1": "3V3_M",
+            "2": "M_PROG_TX"
+          },
+          "rotation": 0,
+          "value": "100k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "C31",
+          "id": "Device:C",
+          "at": [
+            290,
+            185
+          ],
+          "nets": {
+            "1": "3V3_M",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "100nF 10V",
+          "footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        {
+          "ref": "J4",
+          "id": "Connector_Generic:Conn_01x06",
+          "at": [
+            355,
+            190
+          ],
+          "nets": {
+            "1": "GND",
+            "2": "3V3_M",
+            "3": "M_JTAG_TCK",
+            "4": "M_JTAG_TDO",
+            "5": "M_JTAG_TDI",
+            "6": "M_JTAG_TMS"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              3,
+              -8
+            ],
+            "Value": [
+              3,
+              -5
+            ]
+          },
+          "value": "JTAG 3.3V sense",
+          "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Self-powered USB: VBUS does NOT power either 3.3V rail. Board supply required for programming.",
+          "at": [
+            30,
+            22
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Micro-B footprint candidate must be confirmed against purchased connector. ID intentionally unused.",
+          "at": [
+            30,
+            32
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "USB D-/D+ = GPIO19/20. 22R series resistors close to ESP32; ESD close to connector.",
+          "at": [
+            30,
+            42
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "UART0 programmer EN/BOOT must be open-drain or manual; pin6 is voltage sense, never a power input.",
+          "at": [
+            30,
+            245
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "EN/BOOT external driving while target is off is prohibited. Verify USB-only / adapter-only backfeed.",
+          "at": [
+            30,
+            255
+          ],
+          "size": 1.27
+        }
+      ]
+    },
+    {
+      "file": "usb_sense.kicad_sch",
+      "title": "USB VBUS detection",
+      "symbols": [
+        {
+          "ref": "U9",
+          "id": "74xGxx:74LVC1G17",
+          "at": [
+            140,
+            100
+          ],
+          "nets": {
+            "2": "M_USB_VBUS",
+            "3": "GND",
+            "4": "M_USB_PRESENT",
+            "5": "3V3_M"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              -10,
+              -15
+            ],
+            "Value": [
+              -10,
+              -12
+            ]
+          },
+          "properties": {
+            "MPN": "SN74LVC1G17DBVR"
+          },
+          "value": "SN74LVC1G17DBVR",
+          "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+          "datasheet": "https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf",
+          "no_connect": {
+            "1": "Manufacturer NC pin"
+          }
+        },
+        {
+          "ref": "R10",
+          "id": "Device:R",
+          "at": [
+            230,
+            100
+          ],
+          "nets": {
+            "1": "M_USB_VBUS",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "100k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "C32",
+          "id": "Device:C",
+          "at": [
+            300,
+            100
+          ],
+          "nets": {
+            "1": "3V3_M",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "100nF 10V",
+          "footprint": "Capacitor_SMD:C_0603_1608Metric"
+        }
+      ],
+      "notes": [
+        {
+          "text": "5V-tolerant Ioff input prevents USB VBUS from driving MCU supply through a GPIO.",
+          "at": [
+            30,
+            25
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Firmware enables native USB attachment only when M_USB_PRESENT is high. ROM behavior must be tested.",
+          "at": [
+            30,
+            37
+          ],
+          "size": 1.27
+        }
+      ]
+    },
+    {
+      "file": "rtc.kicad_sch",
+      "title": "DS3231M RTC with primary backup",
+      "symbols": [
+        {
+          "ref": "U10",
+          "id": "Timer_RTC:DS3231MZ",
+          "at": [
+            155,
+            110
+          ],
+          "nets": {
+            "2": "3V3_M",
+            "3": "RTC_IRQ_N",
+            "5": "GND",
+            "6": "RTC_BAT",
+            "7": "RTC_SDA",
+            "8": "RTC_SCL"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              -10,
+              -20
+            ],
+            "Value": [
+              -10,
+              -16
+            ]
+          },
+          "properties": {
+            "MPN": "DS3231MZ+",
+            "Manufacturer": "Analog Devices"
+          },
+          "value": "DS3231MZ+",
+          "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+          "datasheet": "https://www.analog.com/media/en/technical-documentation/data-sheets/DS3231M.pdf",
+          "no_connect": {
+            "1": "32k output unused; disable in firmware",
+            "4": "RTC RST output not used; internal pull-up only"
+          }
+        },
+        {
+          "ref": "C33",
+          "id": "Device:C",
+          "at": [
+            65,
+            110
+          ],
+          "nets": {
+            "1": "3V3_M",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "100nF 10V",
+          "footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        {
+          "ref": "BT1",
+          "id": "Device:Battery_Cell",
+          "at": [
+            65,
+            190
+          ],
+          "nets": {
+            "1": "RTC_BAT",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "properties": {
+            "MPN": "CR2032-VS1N candidate",
+            "Status": "Confirm battery lead variant/footprint before purchase"
+          },
+          "value": "CR2032 3V primary",
+          "footprint": "Battery:Battery_Panasonic_CR2032-VS1N_Vertical_CircularHoles"
+        },
+        {
+          "ref": "#FLG4",
+          "id": "power:PWR_FLAG",
+          "at": [
+            155,
+            190
+          ],
+          "nets": {
+            "1": "RTC_BAT"
+          },
+          "rotation": 0,
+          "hide_fields": [
+            "Reference",
+            "Value"
+          ],
+          "in_bom": false,
+          "on_board": false
+        },
+        {
+          "ref": "R11",
+          "id": "Device:R",
+          "at": [
+            245,
+            110
+          ],
+          "nets": {
+            "1": "3V3_M",
+            "2": "RTC_SDA"
+          },
+          "rotation": 0,
+          "value": "2.2k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "R12",
+          "id": "Device:R",
+          "at": [
+            295,
+            110
+          ],
+          "nets": {
+            "1": "3V3_M",
+            "2": "RTC_SCL"
+          },
+          "rotation": 0,
+          "value": "2.2k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "R13",
+          "id": "Device:R",
+          "at": [
+            345,
+            110
+          ],
+          "nets": {
+            "1": "3V3_M",
+            "2": "RTC_IRQ_N"
+          },
+          "rotation": 0,
+          "value": "10k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "TP10",
+          "id": "Connector:TestPoint",
+          "at": [
+            245,
+            190
+          ],
+          "nets": {
+            "1": "RTC_IRQ_N"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              4,
+              -3
+            ],
+            "Value": [
+              4,
+              0
+            ]
+          },
+          "value": "RTC_IRQ_N",
+          "footprint": "TestPoint:TestPoint_Pad_D1.5mm"
+        },
+        {
+          "ref": "TP11",
+          "id": "Connector:TestPoint",
+          "at": [
+            300,
+            190
+          ],
+          "nets": {
+            "1": "RTC_SDA"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              4,
+              -3
+            ],
+            "Value": [
+              4,
+              0
+            ]
+          },
+          "value": "RTC_SDA",
+          "footprint": "TestPoint:TestPoint_Pad_D1.5mm"
+        },
+        {
+          "ref": "TP12",
+          "id": "Connector:TestPoint",
+          "at": [
+            355,
+            190
+          ],
+          "nets": {
+            "1": "RTC_SCL"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              4,
+              -3
+            ],
+            "Value": [
+              4,
+              0
+            ]
+          },
+          "value": "RTC_SCL",
+          "footprint": "TestPoint:TestPoint_Pad_D1.5mm"
+        }
+      ],
+      "notes": [
+        {
+          "text": "DS3231MZ+ is the 8-pin SOIC variant; pin map checked against Rev7 p7.",
+          "at": [
+            30,
+            22
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "RST pin4 has an internal pull-up: do not add an external pull-up, and do not join MCU EN.",
+          "at": [
+            30,
+            32
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "3V primary CR2032: no charging circuit. Initialize oscillator/time on first powered setup.",
+          "at": [
+            30,
+            42
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "I2C <=400kHz. 2.2k at 100pF gives tr~186ns; measure bus capacitance/rise time and verify sink voltage.",
+          "at": [
+            30,
+            245
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "RTC IRQ to main GPIO21 (RTC-capable). Backup acceptance >=60s; firmware re-arms alarms without duplicate fill.",
+          "at": [
+            30,
+            255
+          ],
+          "size": 1.27
+        }
+      ]
+    },
+    {
+      "file": "interboard.kicad_sch",
+      "title": "Vision power and UART cable",
+      "symbols": [
+        {
+          "ref": "U11",
+          "id": "74xGxx:74LVC1G17",
+          "at": [
+            180,
+            100
+          ],
+          "nets": {
+            "2": "V_TO_M",
+            "3": "GND",
+            "4": "M_RX",
+            "5": "3V3_M"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              -10,
+              -15
+            ],
+            "Value": [
+              -10,
+              -12
+            ]
+          },
+          "properties": {
+            "MPN": "SN74LVC1G17DBVR"
+          },
+          "value": "SN74LVC1G17DBVR",
+          "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+          "datasheet": "https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf",
+          "no_connect": {
+            "1": "Manufacturer NC pin"
+          }
+        },
+        {
+          "ref": "R14",
+          "id": "Device:R",
+          "at": [
+            260,
+            100
+          ],
+          "nets": {
+            "1": "3V3_M",
+            "2": "V_TO_M"
+          },
+          "rotation": 0,
+          "value": "100k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "C34",
+          "id": "Device:C",
+          "at": [
+            325,
+            100
+          ],
+          "nets": {
+            "1": "3V3_M",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "100nF 10V",
+          "footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        {
+          "ref": "R15",
+          "id": "Device:R",
+          "at": [
+            180,
+            165
+          ],
+          "nets": {
+            "1": "M_TX_SRC",
+            "2": "M_TO_V"
+          },
+          "rotation": 0,
+          "value": "33R",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "J5",
+          "id": "Connector_Generic:Conn_01x06",
+          "at": [
+            65,
+            110
+          ],
+          "nets": {
+            "1": "3V3_V",
+            "2": "GND",
+            "3": "M_TO_V",
+            "4": "GND",
+            "5": "V_TO_M",
+            "6": "GND"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              3,
+              -8
+            ],
+            "Value": [
+              3,
+              -5
+            ]
+          },
+          "properties": {
+            "MPN": "B6B-XH-A",
+            "Manufacturer": "JST",
+            "Status": "Match same pin numbers at both cable ends; no mirrored cable"
+          },
+          "value": "MAIN <-> VISION / 115200 8N1",
+          "footprint": "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Cable pinout 1=3V3_V, 2=GND, 3=Main TX to Vision, 4=GND, 5=Vision TX to Main, 6=GND.",
+          "at": [
+            30,
+            220
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Receiver buffer is powered by receiving board rail; Ioff reduces power-off injection (not zero leakage).",
+          "at": [
+            30,
+            230
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Short internal cable, common GND, no hot plugging assumption. CRC/heartbeat implemented in firmware.",
+          "at": [
+            30,
+            240
+          ],
+          "size": 1.27
+        }
+      ]
+    },
+    {
+      "file": "future_interfaces.kicad_sch",
+      "title": "Reserved custom modules - no internal circuits",
+      "symbols": [
+        {
+          "ref": "J6",
+          "id": "Connector_Generic:Conn_01x10",
+          "at": [
+            75,
+            105
+          ],
+          "nets": {
+            "1": "A3V3",
+            "2": "GND",
+            "3": "3V3_M",
+            "4": "GND",
+            "5": "ADC_SCLK",
+            "6": "ADC_MOSI",
+            "7": "ADC_MISO",
+            "8": "ADC_CS_N",
+            "9": "ADC_DRDY_N",
+            "10": "GND"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              3,
+              -8
+            ],
+            "Value": [
+              3,
+              -5
+            ]
+          },
+          "properties": {
+            "MPN": "TBD locking connector",
+            "Status": "Pinout proposed; analog vs digital supply separation retained"
+          },
+          "value": "WEIGHING MODULE / SPI mode1 TBD",
+          "footprint": ""
+        },
+        {
+          "ref": "R16",
+          "id": "Device:R",
+          "at": [
+            175,
+            85
+          ],
+          "nets": {
+            "1": "3V3_M",
+            "2": "ADC_CS_N"
+          },
+          "rotation": 0,
+          "value": "10k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "J7",
+          "id": "Connector_Generic:Conn_01x10",
+          "at": [
+            290,
+            110
+          ],
+          "nets": {
+            "1": "3V3_M",
+            "2": "GND",
+            "3": "M_A_DIR",
+            "4": "M_A_EN",
+            "5": "M_B_DIR",
+            "6": "M_B_EN",
+            "7": "M_DRIVE_EN",
+            "8": "M_CHOP_CLK",
+            "9": "M_FAULT_N_TBD",
+            "10": "GND"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              3,
+              -8
+            ],
+            "Value": [
+              3,
+              -5
+            ]
+          },
+          "properties": {
+            "MPN": "TBD locking connector",
+            "Status": "Fault polarity/type, clear/reset semantics TBD"
+          },
+          "value": "MOTOR LOGIC / 3.3V contract TBD",
+          "footprint": ""
+        },
+        {
+          "ref": "J8",
+          "id": "Connector_Generic:Conn_01x02",
+          "at": [
+            75,
+            205
+          ],
+          "nets": {
+            "1": "VM_12",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              3,
+              -8
+            ],
+            "Value": [
+              3,
+              -5
+            ]
+          },
+          "properties": {
+            "MPN": "TBD rated >=4A",
+            "Status": "Separate high-current power connector"
+          },
+          "value": "MOTOR POWER / >=4A TBD",
+          "footprint": ""
+        },
+        {
+          "ref": "R17",
+          "id": "Device:R",
+          "at": [
+            170,
+            205
+          ],
+          "nets": {
+            "1": "M_DRIVE_EN",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "10k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "R18",
+          "id": "Device:R",
+          "at": [
+            225,
+            205
+          ],
+          "nets": {
+            "1": "M_A_EN",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "10k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "R19",
+          "id": "Device:R",
+          "at": [
+            280,
+            205
+          ],
+          "nets": {
+            "1": "M_B_EN",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "10k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "R20",
+          "id": "Device:R",
+          "at": [
+            335,
+            205
+          ],
+          "nets": {
+            "1": "M_CHOP_CLK",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "10k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "R21",
+          "id": "Device:R",
+          "at": [
+            175,
+            140
+          ],
+          "nets": {
+            "1": "3V3_M",
+            "2": "M_FAULT_N_TBD"
+          },
+          "rotation": 0,
+          "dnp": true,
+          "properties": {
+            "Status": "Populate only after active-low/open-drain fault contract is confirmed"
+          },
+          "value": "10k DNP",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Two future custom modules only: weighing AFE/ADC and protected two-phase motor driver.",
+          "at": [
+            30,
+            22
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Connector contracts are proposed main-board interfaces, NOT internal pinouts of unfinished modules.",
+          "at": [
+            30,
+            32
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "No ADS1220, HX711, A4988, op-amp weighing network or motor bridge has been instantiated.",
+          "at": [
+            30,
+            42
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Final driver must enforce reset/default-off and hardware fault shutdown independently of firmware.",
+          "at": [
+            30,
+            255
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Load cell: 4-wire E+/E-/S+/S- connector belongs to future AFE. Wire colors, polarity and connector TBD.",
+          "at": [
+            30,
+            265
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Stepper: A+/A-/B+/B- connector belongs to future driver. Coil pair identification and connector TBD.",
+          "at": [
+            30,
+            275
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Fault polarity/output type and fault-clear/reset semantics remain TBD. No extra GPIO contract is assumed.",
+          "at": [
+            30,
+            245
+          ],
+          "size": 1.27
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "at": [
+        30,
+        205
+      ],
+      "size": 1.5,
+      "text": "SCHEMATIC ONLY - NO PCB LAYOUT / NOT RELEASED FOR FABRICATION"
+    },
+    {
+      "at": [
+        30,
+        218
+      ],
+      "text": "Source: ECE_445_Design_Document.pdf (requested (1) filename absent; continued on user instruction)."
+    },
+    {
+      "at": [
+        30,
+        228
+      ],
+      "text": "Global labels explicitly connect sheets inside THIS project. Main and Vision are separate PCBs."
+    },
+    {
+      "at": [
+        30,
+        238
+      ],
+      "text": "Excluded: custom weighing AFE/ADC and H-bridge/current-loop interiors. No HX711 or A4988 modules."
+    },
+    {
+      "at": [
+        30,
+        248
+      ],
+      "text": "See README, interface tables, pin allocation, BOM, test plan and source evidence before integration."
+    }
+  ],
+  "custom_symbols": [
+    {
+      "id": "Feeder:TPS7A8300RGW",
+      "footprint": "Package_DFN_QFN:Texas_RGW0020A_VQFN-20-1EP_5x5mm_P0.65mm_EP3.15x3.15mm",
+      "datasheet": "https://www.ti.com/lit/ds/symlink/tps7a8300.pdf",
+      "description": "TPS7A8300, RGW, 20 pins plus EP; pin map checked against SBVS197F p4; NOT TPS7A4701",
+      "pins": [
+        {
+          "number": 15,
+          "name": "IN",
+          "type": "power_in",
+          "at": [
+            -15.24,
+            22.86,
+            0
+          ]
+        },
+        {
+          "number": 16,
+          "name": "IN",
+          "type": "passive",
+          "at": [
+            -15.24,
+            22.86,
+            0
+          ]
+        },
+        {
+          "number": 17,
+          "name": "IN",
+          "type": "passive",
+          "at": [
+            -15.24,
+            22.86,
+            0
+          ]
+        },
+        {
+          "number": 14,
+          "name": "EN",
+          "type": "input",
+          "at": [
+            -15.24,
+            17.78,
+            0
+          ]
+        },
+        {
+          "number": 12,
+          "name": "BIAS",
+          "type": "power_in",
+          "at": [
+            -15.24,
+            10.16,
+            0
+          ]
+        },
+        {
+          "number": 13,
+          "name": "NR/SS",
+          "type": "passive",
+          "at": [
+            -15.24,
+            2.54,
+            0
+          ]
+        },
+        {
+          "number": 1,
+          "name": "OUT",
+          "type": "power_out",
+          "at": [
+            15.24,
+            22.86,
+            180
+          ]
+        },
+        {
+          "number": 19,
+          "name": "OUT",
+          "type": "passive",
+          "at": [
+            15.24,
+            22.86,
+            180
+          ]
+        },
+        {
+          "number": 20,
+          "name": "OUT",
+          "type": "passive",
+          "at": [
+            15.24,
+            22.86,
+            180
+          ]
+        },
+        {
+          "number": 2,
+          "name": "SNS",
+          "type": "input",
+          "at": [
+            15.24,
+            17.78,
+            180
+          ]
+        },
+        {
+          "number": 3,
+          "name": "FB",
+          "type": "input",
+          "at": [
+            15.24,
+            10.16,
+            180
+          ]
+        },
+        {
+          "number": 4,
+          "name": "PG",
+          "type": "open_collector",
+          "at": [
+            15.24,
+            2.54,
+            180
+          ]
+        },
+        {
+          "number": 5,
+          "name": "50mV",
+          "type": "input",
+          "at": [
+            15.24,
+            -5.08,
+            180
+          ]
+        },
+        {
+          "number": 6,
+          "name": "100mV",
+          "type": "input",
+          "at": [
+            15.24,
+            -10.16,
+            180
+          ]
+        },
+        {
+          "number": 7,
+          "name": "200mV",
+          "type": "input",
+          "at": [
+            15.24,
+            -15.24,
+            180
+          ]
+        },
+        {
+          "number": 9,
+          "name": "400mV",
+          "type": "input",
+          "at": [
+            15.24,
+            -20.32,
+            180
+          ]
+        },
+        {
+          "number": 10,
+          "name": "800mV",
+          "type": "input",
+          "at": [
+            15.24,
+            -25.4,
+            180
+          ]
+        },
+        {
+          "number": 11,
+          "name": "1.6V",
+          "type": "input",
+          "at": [
+            15.24,
+            -30.48,
+            180
+          ]
+        },
+        {
+          "number": 8,
+          "name": "GND",
+          "type": "power_in",
+          "at": [
+            -15.24,
+            -15.24,
+            0
+          ]
+        },
+        {
+          "number": 18,
+          "name": "GND",
+          "type": "passive",
+          "at": [
+            -15.24,
+            -20.32,
+            0
+          ]
+        },
+        {
+          "number": 21,
+          "name": "EP",
+          "type": "passive",
+          "at": [
+            -15.24,
+            -25.4,
+            0
+          ]
+        }
+      ],
+      "body": [
+        12.7,
+        33.02
+      ]
+    }
+  ]
+}

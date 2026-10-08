@@ -1,0 +1,4 @@
+(sym_lib_table
+  (lib (name "Feeder")(type "KiCad")(uri "${KIPRJMOD}/Feeder.kicad_sym")(options "")(descr "Datasheet-reviewed project symbols"))
+  (lib (name "FeederMotor")(type "KiCad")(uri "${KIPRJMOD}/FeederMotor.kicad_sym")(options "")(descr "Datasheet-reviewed A4988 bare IC"))
+)

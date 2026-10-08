@@ -1,0 +1,5 @@
+﻿
+# KiCad local files
+*.kicad_prl
+*.lck
+*-backups/

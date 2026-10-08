@@ -1,0 +1,1583 @@
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper,margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{booktabs,tabularx,longtable,array,multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,shapes.geometric,calc,decorations.pathreplacing,decorations.pathmorphing}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\definecolor{illinoisblue}{HTML}{13294B}
+\definecolor{illinoisorange}{HTML}{FF5F05}
+\definecolor{lightblue}{HTML}{E8F1FA}
+\definecolor{lightorange}{HTML}{FFF0E6}
+\definecolor{lightgreen}{HTML}{E9F5EA}
+\definecolor{lightgray}{HTML}{F1F3F5}
+\definecolor{lightpurple}{HTML}{F0EAF7}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=illinoisblue,
+  citecolor=illinoisblue,
+  urlcolor=illinoisblue,
+  pdftitle={ECE 445 Design Final - Vision-Assisted Pet Feeder},
+  pdfauthor={Junwei Pan, Jiaao Zhang, and Ziteng Qian}
+}
+
+\setlist[itemize]{leftmargin=1.7em,itemsep=0.30em,topsep=0.35em}
+\setlist[enumerate]{leftmargin=2.0em,itemsep=0.30em,topsep=0.35em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.50em}
+\renewcommand{\arraystretch}{1.18}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\DeclareSIUnit{\sample}{sample}
+\DeclareSIUnit{\frame}{frame}
+\DeclareSIUnit{\byte}{byte}
+\DeclareSIUnit{\step}{step}
+\setlength{\headheight}{14pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{ECE 445 Design Document}
+\fancyhead[R]{Vision-Assisted Pet Feeder}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+  \vspace*{0.55in}
+
+{\Large ECE 445\par}
+  \vspace{0.12in}
+  {\large Senior Design Laboratory\par}
+
+  \vspace{0.65in}
+  {\color{illinoisblue}\rule{0.88\textwidth}{1.3pt}\par}
+  \vspace{0.25in}
+  {\huge\bfseries Vision-Assisted Pet Feeder\par}
+  \vspace{0.08in}
+  {\LARGE\bfseries with BLE Proximity and Consumption Monitoring\par}
+  \vspace{0.25in}
+  {\color{illinoisorange}\rule{0.88\textwidth}{1.3pt}\par}
+
+  \vspace{0.55in}
+  {\LARGE ECE 445 Design Final\par}
+  \vspace{0.12in}
+  {\large Parts 1 and 2: Introduction and Design\par}
+
+  \vfill
+  \begin{tabular}{@{}ll@{}}
+    \textbf{Team Number:} & \textbf{18} \\
+    \textbf{Team Members:} & Junwei Pan (junweip2) \\
+                            & Jiaao Zhang (jiaao2) \\
+                            & Ziteng Qian (zitengq2) \\
+    \textbf{Teaching Assistant:} & Pusong Li \\
+    \textbf{Date:} & October 6, 2026 \\
+  \end{tabular}
+  \vfill
+
+  \begin{minipage}{0.84\textwidth}
+    \small
+    \textbf{Scope.} This document covers the complete Introduction and Design portions of the
+    design review. The prototype serves one monitored pet and one bowl. BLE is a coarse
+    proximity cue, not a precision range sensor or multi-pet identity system.
+  \end{minipage}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\listoffigures
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+\section{Introduction}
+
+\subsection{Problem and Solution}
+
+Pet owners may be away from home when a scheduled meal is due. Conventional timer-based
+feeders can release food at a programmed time, but motor motion alone does not prove that the
+correct mass reached the bowl, that the pet approached the feeder, or that food was removed
+afterward. These outcomes require different responses: a jammed auger is a hardware fault, an
+untouched meal may mean that the pet missed or refused the meal, and an approach without a
+measurable decrease in bowl mass may justify an owner check. Nutritional management also
+requires an individualized feeding amount and frequency rather than an unverified open-loop
+dispense \cite{aaha2021}. The project therefore addresses the entire scheduled feeding event
+while reporting objective observations only; it is not a medical diagnostic system.
+
+The proposed solution is a single-pet, single-bowl feeder that combines RTC scheduling,
+closed-loop weight-controlled dispensing, BLE proximity sensing, local computer vision, and
+remote event reporting. At each stored meal time, a DS3231M RTC wakes the ESP32-S3 main
+controller. The feeder weighs any residual food and dispenses only
+\(m_{\mathrm{add}}=\max(0,m_0-m_1)\), where \(m_0\) is the configured target and \(m_1\) is the
+stable pre-meal bowl mass. During a nominal \SI{30}{\minute} observation window, a collar BLE
+beacon provides a low-computation near/far cue; BLE-near requests full-rate camera inference,
+while low-rate checks remain available during the window as a fallback. A dedicated ESP32-S3-N8R8 vision node reports
+pet presence in a fixed bowl region, and the ESP32 combines presence with bowl-mass history to
+classify the event. Outside a scheduled meal window, BLE scanning and active camera inference
+are disabled. This event-driven design improves on a conventional timer feeder by measuring the
+delivered mass, avoiding repeated top-ups, confirming feeding-zone presence, estimating food
+removal, and sending a timestamped Telegram notification or equivalent TLS-protected record to
+the owner.
+
+The revised hardware uses two ESP32-S3 nodes: an N8R2 main controller for BLE, Wi-Fi,
+scheduling, weighing, and motor control, and an N8R8 camera node for local INT8 inference.
+The N8R2 contains \SI{8}{\mega\byte} flash and \SI{2}{\mega\byte} PSRAM; the N8R8 retains
+\SI{8}{\mega\byte} flash and increases PSRAM to \SI{8}{\mega\byte} \cite{esp32module}.
+The Raspberry Pi and its CSI camera are replaced by the vision node and an OV2640 DVP camera.
+The motor stage now uses an A4988SETTR-T driver IC on the main PCB, with external current-sense
+resistors, a reference divider, charge-pump capacitors, decoupling and a default-off interface
+\cite{a4988}. Its internal translator, H bridges and current regulation replace the proposed
+discrete motor stage. The principal custom analog circuit is the external-op-amp, ratiometric
+weighing front end replacing HX711. The team designs its gain, filtering, grounding and
+calibration, together with power conversion, driver peripherals and system integration.
+The A4988 is a bare IC with a thermal pad, rather than a complete plug-in driver board.
+All numerical limits below are design and acceptance targets, not measured prototype results.
+The electrical calculations and subsystem verification follow the ECE 445 design-document
+guidance \cite{ece445design}.
+
+
+\subsection{Visual Aid}
+
+Figure~\ref{fig:visual-aid} redraws the supplied concept sketch using printed English labels.
+It is a use-context drawing rather than an internal block diagram: it shows the pet, the feeder,
+the camera field of view, the collar beacon, and the remote owner notification.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=0.83cm,y=0.83cm,>=Latex,font=\small]
+  \draw[rounded corners=8pt,very thick,fill=lightgray] (-0.5,-0.2) rectangle (12.3,7.1);
+  \node[anchor=north west,font=\bfseries] at (-0.20,6.85) {Home};
+  \draw[thick] (0,0.55) -- (11.9,0.55);
+
+  % Pet and collar beacon
+  \begin{scope}[shift={(1.45,1.30)}]
+    \draw[very thick,fill=lightorange] (0,0.65) ellipse (1.20 and 0.58);
+    \draw[very thick,fill=lightorange] (1.02,1.03) circle (0.50);
+    \draw[very thick,fill=lightorange] (0.70,1.40) -- (0.82,1.84) -- (1.05,1.50) -- cycle;
+    \draw[very thick,fill=lightorange] (1.08,1.50) -- (1.37,1.82) -- (1.40,1.34) -- cycle;
+    \draw[very thick] (-0.68,0.24) -- (-0.73,-0.38);
+    \draw[very thick] (0.32,0.22) -- (0.36,-0.38);
+    \draw[very thick] (-1.12,0.82) arc[start angle=190,end angle=75,radius=0.72];
+    \draw[line width=3pt,illinoisblue] (0.60,0.79) -- (0.86,0.64);
+  \end{scope}
+  \node[align=center,font=\bfseries] at (1.45,5.85) {monitored pet};
+  \node[align=center,font=\scriptsize] at (1.45,5.35) {collar BLE beacon};
+  \draw[illinoisblue,->,thick] (1.45,5.02) -- (2.24,2.15);
+
+  % Feeder
+  \draw[very thick,fill=lightblue] (5.15,6.15) ellipse (1.55 and 0.35);
+  \draw[very thick,fill=lightblue] (3.60,6.15) -- (4.05,4.55) -- (6.25,4.55) -- (6.70,6.15);
+  \draw[very thick] (3.60,6.15) arc[start angle=180,end angle=360,x radius=1.55,y radius=0.35];
+  \node[font=\bfseries] at (5.15,5.40) {food hopper};
+  \draw[very thick,fill=white] (4.65,4.55) rectangle (5.65,2.65);
+  \node[rotate=90,font=\scriptsize] at (5.15,3.60) {transparent chute};
+
+  \draw[very thick,rounded corners=3pt,fill=lightpurple] (3.85,0.88) rectangle (6.45,2.50);
+  \node[align=center,font=\scriptsize] at (5.15,1.69)
+    {electronics enclosure\\dual ESP32-S3 / RTC\\A4988 / custom weighing PCB};
+
+  % Camera and bowl
+  \draw[very thick,fill=white] (5.78,4.00) rectangle (6.48,4.52);
+  \draw[very thick,fill=white] (6.48,4.10) -- (6.80,4.26) -- (6.48,4.42) -- cycle;
+  \fill[illinoisorange,opacity=0.12] (6.78,4.26) -- (10.30,2.55) -- (9.92,1.18) -- cycle;
+  \draw[illinoisorange,densely dashed,thick] (6.78,4.26) -- (10.30,2.55);
+  \draw[illinoisorange,densely dashed,thick] (6.78,4.26) -- (9.92,1.18);
+  \node[illinoisorange,align=center,font=\scriptsize] at (8.58,3.38)
+    {feeding-zone\\camera view};
+
+  \draw[very thick,fill=lightgreen] (7.65,1.24) arc[start angle=180,end angle=360,x radius=1.35,y radius=0.36]
+    -- (10.35,1.56) arc[start angle=0,end angle=-180,x radius=1.35,y radius=0.36] -- cycle;
+  \draw[very thick,fill=white] (7.97,0.70) rectangle (10.03,0.94);
+  \node[align=center,font=\scriptsize] at (9.00,0.24) {food bowl on isolated load cell};
+  \draw[very thick,->] (5.62,2.76) to[bend left=25] (7.70,1.63);
+
+  % Wireless and timing relationships
+  \draw[illinoisblue,densely dashed,->,line width=1.1pt] (2.35,2.15) to[bend left=24] (3.86,2.25);
+
+  \draw[very thick,fill=white] (10.65,5.90) circle (0.48);
+  \draw[thick] (10.65,5.90) -- (10.65,6.20);
+  \draw[thick] (10.65,5.90) -- (10.90,5.73);
+  \node[align=center,font=\scriptsize] at (10.35,5.20) {scheduled RTC meal};
+  \draw[->,thick] (9.67,5.24) -- (6.52,5.42);
+
+  % Remote owner phone
+  \draw[very thick,rounded corners=5pt,fill=white] (13.10,1.80) rectangle (15.30,5.10);
+  \draw[thick,fill=lightblue] (13.37,2.32) rectangle (15.03,4.62);
+  \draw[thick] (14.02,2.05) -- (14.38,2.05);
+  \node[align=center,font=\scriptsize] at (14.20,3.62)
+    {Telegram\\meal record\\or alert};
+  \node[font=\bfseries] at (14.20,1.33) {owner's phone};
+  \draw[illinoisorange,densely dashed,->,line width=1.1pt] (6.55,6.02) to[bend left=12]
+    node[above,font=\scriptsize,fill=white,inner sep=1pt] {Wi-Fi / Internet notification} (13.08,4.48);
+\end{tikzpicture}%
+}
+\caption{Use-context visual aid. At a stored meal time, the feeder measures and dispenses food,
+uses the collar BLE beacon to control camera workload, checks whether the pet enters the camera's
+feeding zone, and sends meal status to the owner through Telegram or an equivalent service.}
+\label{fig:visual-aid}
+\end{figure}
+
+\subsection{High-Level Requirements}
+
+The project is successful only if all of the following objective requirements are met.
+
+\begin{itemize}
+  \item[\textbf{HLR 1.}] For a configured \SI{20.0}{\gram} target and an initial residual-food
+  mass from \SI{0}{\gram} through \SI{10}{\gram}, the feeder shall finish with
+  \SI{20.0}{\gram} $\pm$ \SI{2.0}{\gram} in at least 9 of 10 trials and shall perform no more
+  than one dispense transaction for that scheduled meal.
+
+  \item[\textbf{HLR 2.}] During scheduled observation windows, the combined BLE, vision, and
+  weight pipeline shall correctly classify at least 27 of 30 controlled trials: 10 consumption
+  trials with at least \SI{5}{\gram} removed, 10 no-approach trials, and 10 approach-without-
+  consumption trials with less than \SI{5}{\gram} removed. A result shall be produced within
+  \SI{2}{\second} after the applicable threshold is met or the observation window ends.
+
+  \item[\textbf{HLR 3.}] Under normal Wi-Fi and Internet connectivity, a timestamped meal
+  record or abnormal-event alert shall appear on the owner's remote device within
+  \SI{10}{\second} of classification in at least 18 of 20 end-to-end trials. Loss of Internet
+  service shall not prevent the scheduled local dispense operation.
+
+  \item[\textbf{HLR 4.}] Outside a stored meal's nominal \SI{30}{\minute} observation window,
+  the controller shall execute no BLE scan windows and the vision coprocessor shall process no
+  active-inference frames during a \SI{10}{\minute} idle test. The controller shall begin the
+  corresponding meal state sequence within \SI{2}{\second} of the RTC alarm and shall return
+  both functions to idle after reporting.
+\end{itemize}
+
+\section{Design}
+
+\subsection{System Block Diagram}
+
+Figure~\ref{fig:block-diagram} formalizes every subsystem and information path from the supplied
+hand-drawn block diagram. The ESP32-S3 remains the authoritative orchestrator. The BLE sensing
+subsystem requests a vision workload change, but it never directly commands food dispensing.
+Likewise, the N8R8 vision node reports observations only; all motor decisions and safety limits stay
+on the main-control PCB.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Latex,
+  block/.style={draw,very thick,rounded corners=4pt,minimum width=3.45cm,
+    minimum height=1.50cm,align=center,font=\scriptsize,fill=white},
+  orchestrator/.style={block,fill=lightblue,minimum width=5.6cm,minimum height=1.70cm},
+  sense/.style={block,fill=lightgreen},
+  vision/.style={block,fill=lightorange},
+  mech/.style={block,fill=lightpurple},
+  comm/.style={block,fill=lightblue},
+  power/.style={block,fill=lightgray,minimum width=5.6cm},
+  wire/.style={->,very thick},
+  data/.style={<->,very thick},
+  wireless/.style={->,very thick,densely dashed,illinoisblue},
+  lab/.style={font=\scriptsize,align=center,fill=white,inner sep=1.5pt}
+]
+  \node[power] (power) at (0,5.8) {\textbf{General Power and Main PCB}\\
+    protected \SI{12}{\volt}; separate digital and analog \SI{3.3}{\volt} rails};
+  \node[orchestrator] (orch) at (0,3.65) {\textbf{Orchestrator and Clocking}\\
+    ESP32-S3-N8R2 state machine + DS3231M RTC\\
+    scheduled meal, one dispense transaction, \SI{30}{\minute} observation};
+
+  \draw[very thick] (-7.0,1.95) -- (7.0,1.95);
+  \node[lab] at (-4.75,2.25) {ESP32 commands and returned status};
+  \draw[data] (orch) -- (0,1.95);
+  \draw[wire] (power) -- node[lab,right]{regulated rails} (orch);
+
+  \node[sense] (ble) at (-6.0,0) {\textbf{BLE Proximity}\\
+    E8 beacon + ESP32 filter\\near/far with hysteresis};
+  \node[vision] (vision) at (-2.0,0) {\textbf{Vision}\\
+    OV2640 + ESP32-S3-N8R8\\feeding-zone presence};
+  \node[mech] (mech) at (2.0,0) {\textbf{Mechanics and Control}\\
+    load cell + custom op-amp AFE / ADC\\stepper auger + A4988 driver};
+  \node[comm] (comm) at (6.0,0) {\textbf{Communications}\\
+    ESP32 Wi-Fi + HTTPS/TLS\\meal record or alert};
+
+  \draw[data] (-6.0,1.95) -- (ble.north);
+  \draw[data] (-2.0,1.95) -- node[lab,right]{UART} (vision.north);
+  \draw[data] (2.0,1.95) -- node[lab,right]{mass / motor I/O} (mech.north);
+  \draw[data] (6.0,1.95) -- (comm.north);
+
+  \draw[wire,illinoisorange] (ble) -- node[lab,above]{workload cue} (vision);
+  \node[font=\scriptsize,illinoisorange] at (0,-1.17)
+    {event sequence: RTC \(\rightarrow\) pre-weigh / fill \(\rightarrow\) BLE + vision + mass observation \(\rightarrow\) record};
+
+  \node[block,fill=white,minimum height=0.85cm] (tag) at (-6.0,-2.25) {collar BLE beacon};
+  \node[block,fill=white,minimum height=0.85cm] (phone) at (6.0,-2.25) {owner's phone / Telegram};
+  \draw[wireless] (tag) -- node[lab,left]{fixed ID + RSSI} (ble);
+  \draw[wireless] (comm) -- node[lab,right]{Internet} (phone);
+\end{tikzpicture}%
+}
+\caption{System block diagram. The six modular subsystems preserve the supplied sketch's power,
+clocking, BLE sensing, vision, mechanical control, and remote communication functions while
+making the ESP32-S3 control authority and quantitative interfaces explicit.}
+\label{fig:block-diagram}
+\end{figure}
+
+\subsection{Physical Design}
+
+The feeder uses a vertical hopper above an enclosed auger and transparent delivery chute. The
+bowl is supported only by a mechanically isolated load-cell platform so hopper weight and frame
+forces do not enter the measurement. The camera is fixed to the feeder body and aimed downward
+so its field of view contains the entire bowl plus a user-defined surrounding feeding polygon.
+The main PCB and N8R8 vision daughterboard are enclosed away from the food path, with locking
+connectors for the motor, load cell, inter-controller UART, camera, and power. The sketch in Figure~\ref{fig:physical-design}
+defines the relative placement needed for assembly; final external dimensions follow the hopper
+and auger CAD and do not change the electrical interfaces specified in this document.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\small]
+  \draw[very thick,fill=lightblue] (0.8,6.3) ellipse (1.8 and 0.38);
+  \draw[very thick,fill=lightblue] (-1.0,6.3) -- (-0.45,4.4) -- (2.05,4.4) -- (2.6,6.3);
+  \draw[very thick] (-1.0,6.3) arc[start angle=180,end angle=360,x radius=1.8,y radius=0.38];
+  \node at (0.8,5.45) {hopper};
+
+  \draw[very thick,fill=white] (-0.35,4.4) rectangle (1.95,3.25);
+  \draw[very thick] (-0.10,3.83) -- (1.65,3.83);
+  \node[font=\scriptsize,anchor=east] at (-0.55,3.72) {enclosed auger};
+  \draw[->,thin] (-0.50,3.72) -- (-0.02,3.83);
+
+  \draw[very thick,fill=white] (1.95,4.05) -- (3.25,3.30) -- (3.25,2.95) -- (1.95,3.55) -- cycle;
+  \node[font=\scriptsize,anchor=west] at (3.62,3.78) {food chute};
+  \draw[->,thin] (3.56,3.75) -- (2.62,3.64);
+
+  \draw[very thick,rounded corners=3pt,fill=lightpurple] (-1.15,1.15) rectangle (1.55,3.15);
+  \node[align=center,font=\scriptsize] at (0.20,2.18)
+    {main-control PCB\\N8R2 / RTC\\op-amp AFE / A4988};
+
+  \draw[very thick,rounded corners=3pt,fill=lightorange] (-1.15,0.30) rectangle (1.55,1.00);
+  \node[font=\scriptsize] at (0.20,0.65) {N8R8 vision PCB};
+
+  \draw[very thick,fill=white] (2.25,5.10) rectangle (3.05,5.65);
+  \draw[very thick,fill=white] (3.05,5.20) -- (3.38,5.38) -- (3.05,5.55) -- cycle;
+  \node[font=\scriptsize,anchor=west] at (3.55,5.60) {fixed camera mount};
+  \draw[->,thin] (3.50,5.50) -- (3.00,5.42);
+  \fill[illinoisorange,opacity=0.12] (3.38,5.38) -- (7.15,2.55) -- (5.10,1.35) -- cycle;
+  \draw[illinoisorange,dashed,thick] (3.38,5.38) -- (7.15,2.55);
+  \draw[illinoisorange,dashed,thick] (3.38,5.38) -- (5.10,1.35);
+  \node[illinoisorange,align=center,font=\scriptsize] at (5.35,3.28)
+    {camera field\\feeding zone};
+
+  \draw[very thick,fill=lightgreen] (4.85,1.15) arc[start angle=180,end angle=360,x radius=1.45,y radius=0.40]
+    -- (7.75,1.52) arc[start angle=0,end angle=-180,x radius=1.45,y radius=0.40] -- cycle;
+  \draw[very thick,fill=white] (5.15,0.50) rectangle (7.45,0.78);
+  \node[align=center,font=\scriptsize] at (6.30,0.12) {removable bowl\\isolated load-cell platform};
+
+  \draw[very thick,->] (3.20,3.10) to[bend left=12]
+    node[above,font=\scriptsize] {food path} (5.10,1.55);
+  \draw[->,thick] (1.65,1.92) --
+    node[above,font=\scriptsize,sloped]{shielded load-cell cable} (4.92,0.80);
+\end{tikzpicture}
+\caption{Preliminary physical placement, not to scale. Critical relationships are the isolated
+bowl load path, enclosed food drive, fixed camera view, protected electronics, and separation of
+the low-level load-cell wiring from the motor path.}
+\label{fig:physical-design}
+\end{figure}
+
+\subsection{Operating Sequence and Quantitative Interfaces}
+
+The RTC alarm is the only normal entry from \textsc{Idle} into a meal event. The controller
+first commits a unique meal ID with status \texttt{STARTED} to nonvolatile storage; no motor
+enable is permitted before that write succeeds. In \textsc{Pre-Weigh}, the motor is disabled
+and the median of five new mass readings is accepted only when their range is at most
+\SI{0.8}{\gram}. If \(m_1\ge m_0\), dispensing is skipped. Otherwise, bounded coarse bursts
+are used while the measured deficit exceeds \SI{5}{\gram}, followed by fine bursts. Every
+burst is followed by motor disable, at least \SI{300}{\milli\second} settling, and five new
+readings; mass is never inferred from motor-on duration alone. The \texttt{COMPLETE} status
+and post-fill baseline are committed before \textsc{Observe}. A reset with an existing
+\texttt{STARTED} record disables the motor and reports an interrupted meal; it does not
+automatically restart the fill. Several bursts belong to one scheduled dispense transaction.
+Figure~\ref{fig:state-machine} shows the normal sequence; any actuator fault enters
+\textsc{Report} with A4988 output drive disabled.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,
+  state/.style={draw,very thick,rounded corners=4pt,minimum width=2.15cm,
+    minimum height=1.10cm,align=center,fill=lightblue,font=\scriptsize},
+  arrow/.style={->,very thick},
+  note/.style={font=\scriptsize,align=center}]
+  \node[state,fill=lightgray] (idle) at (0,1.65) {\textsc{Idle}\\BLE scan off\\CV inference off};
+  \node[state] (pre) at (3.35,1.65) {\textsc{Pre-Weigh}\\accept stable \(m_1\)};
+  \node[state,fill=lightorange] (disp) at (6.70,1.65) {\textsc{Dispense}\\fill \(m_0-m_1\)};
+  \node[state,fill=lightgreen] (obs) at (10.05,1.65) {\textsc{Observe}\\BLE + CV + mass\\\SI{30}{\minute} max};
+  \node[state] (class) at (10.05,-0.35) {\textsc{Classify}\\event rules};
+  \node[state,fill=lightpurple] (report) at (6.70,-0.35) {\textsc{Report}\\send or queue};
+
+  \draw[arrow] (idle) -- node[note,above]{alarm} (pre);
+  \draw[arrow] (pre) -- node[note,above]{\(m_1<m_0\)} (disp);
+  \draw[arrow] (pre.north) to[bend left=30] node[note,above]{\(m_1\ge m_0\): skip fill} (obs.north);
+  \draw[arrow] (disp) -- node[note,above]{done} (obs);
+  \draw[arrow] (obs) -- node[note,right]{threshold\\or timeout} (class);
+  \draw[arrow] (class) -- node[note,above]{result} (report);
+  \draw[arrow] (report.south) |- (3.35,-1.35) -| node[note,below,pos=0.58]
+    {disable BLE scan; stop camera / inference} (idle.south);
+\end{tikzpicture}
+\caption{ESP32 meal-event state machine. Pet proximity changes the camera workload only inside
+\textsc{Observe}; it never starts another dispense transaction.}
+\label{fig:state-machine}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Subsystem interface definitions.}
+\label{tab:interfaces}
+\small
+\begin{tabularx}{\textwidth}{@{}P{0.16\textwidth}P{0.17\textwidth}Y Y@{}}
+\toprule
+\textbf{Source} & \textbf{Destination} & \textbf{Interface} & \textbf{Contract} \\
+\midrule
+DS3231M & N8R2 main & \SI{3.3}{\volt} I$^2$C, at most \SI{400}{\kilo\hertz}; alarm interrupt & Meal entry within \SI{2}{\second}; RTC backup for at least \SI{60}{\second}. \\
+Minew E8 & N8R2 main & BLE advertisements, nominal \SI{250}{\milli\second} & Fixed ID, median of at least five RSSI samples, at least \SI{6}{\deci\bel} hysteresis. \\
+N8R2 main & N8R8 vision & \SI{3.3}{\volt} UART, 115200 baud, 8-N-1 & Sleep/low-duty/active command; \SI{12}{byte} CRC-protected replies; independent \SI{1}{\second} heartbeat while observing. \\
+OV2640 & N8R8 vision & 8-bit DVP, PCLK/VSYNC/HREF, XCLK, SCCB & Capture $640\times480$; resize to $224\times224$ INT8 detector input; target at least \SI{5}{frame\per\second} end to end in active mode. \\
+TAL220B & Custom AFE / ADC & Differential bridge, external gain 201, differential RC filter & Ratiometric \SI{3.3}{\volt} excitation/reference; 20-SPS conversion, paired into 10 new mass values per second. \\
+ADS1220 & N8R2 main & \SI{3.3}{\volt} SPI mode 1, DRDY; PGA bypassed, gain 1 & Stable calibrated peak error at most \SI{0.5}{\gram} over \SIrange{0}{100}{\gram}. \\
+N8R2 main & A4988 motor stage & 3.3-V STEP, DIR, M\_DRIVE\_EN and M\_WAKE & Full step; nominal \SI{1.047}{\ampere} maximum trip setting, about \SI{0.740}{\ampere} per phase in full step; measured peak at most \SI{1.2}{\ampere}; \SI{15}{\second} motor-on budget. \\
+N8R2 main & Owner service & 2.4-GHz Wi-Fi, HTTPS/TLS & Acknowledge metadata or retain locally; no image transfer. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Subsystem 1: Orchestration and Clocking}
+
+The ESP32-S3-WROOM-1-N8R2 on the main PCB owns the state machine, weighing ADC, phase
+sequencing, BLE receiver, and Wi-Fi connection. It is the only controller allowed to assert
+\texttt{DRIVE\_EN}. The existing N8R2 development board can validate firmware before its
+module and supporting circuits are integrated onto the custom PCB; a development board is not
+the final motor or weighing circuit. The DS3231M supplies timekeeping, alarm interrupt, and
+backup operation \cite{ds3231m}. Each meal is identified by its schedule entry and date.
+The \texttt{STARTED}/\texttt{COMPLETE}/\texttt{INTERRUPTED} persistent states enforce the
+power-loss behavior described above, including failure between the first motor burst and
+completion. A failed persistent write prevents dispensing.
+
+In \textsc{Idle}, BLE scanning is disabled and the main controller commands
+\texttt{CV\_SLEEP}; the vision node stops capture and inference and asserts camera power-down.
+This specifies zero active sensing, rather than promising an unmeasured deep-sleep current.
+Only after filling or skipping fill does the system enter \textsc{Observe} and enable BLE
+and the camera. BLE-near changes the camera workload but cannot authorize another fill.
+Vision inference has a separate processor so camera buffering cannot delay the main state
+machine. The A4988 regulates winding current and provides its internal thermal, undervoltage and
+short-circuit protection independently of either processor. It has no external FAULT output;
+the main controller detects insufficient flow, invalid mass and motor timeout. Hardware timers
+generate STEP pulses, and bounded ADC/network tasks keep HTTPS retries from blocking meal control.
+
+\begin{longtable}{@{}P{0.34\textwidth}P{0.60\textwidth}@{}}
+\caption{Orchestration and clocking requirements and verification.}\label{tab:rv-orchestrator}\\
+\toprule
+\textbf{Requirement} & \textbf{Verification procedure and pass condition} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{c}{\tablename\ \thetable\ -- continued}\\
+\toprule
+\textbf{Requirement} & \textbf{Verification procedure and pass condition} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+O1. A stored meal shall enter \textsc{Pre-Weigh} within \SI{2}{\second} of the RTC alarm in 20 of 20 trials. &
+Connect a two-channel logic analyzer to the DS3231M alarm pin and a debug GPIO asserted on entry to \textsc{Pre-Weigh}. Program alarms at least \SI{1}{\minute} apart and record the falling-edge-to-debug-edge delay for 20 trials. Pass if every delay is \SI{2}{\second} or less. \\
+\midrule
+O2. Time and the next alarm shall remain valid through at least \SI{60}{\second} of main-power loss. &
+Synchronize the RTC to a reference clock, remove the \SI{12}{\volt} input for \SI{60}{\second} while leaving the RTC backup source installed, restore power, and read the time and next alarm over I$^2$C. Repeat five times. Pass if time error is at most \SI{2}{\second} and the alarm entry from O1 still occurs exactly once in every trial. \\
+\midrule
+O3. One scheduled meal shall cause no more than one dispense transaction, including after a reset during and after dispensing. &
+Instrument the motor-enable signal with a logic analyzer. For ten meal IDs, reset the ESP32 at a randomized point before the STARTED write, after STARTED but before motion, during a burst, and after COMPLETE. Replay BLE-near five times after each restart. Pass if no committed meal is automatically dispensed again, interrupted meals are flagged, and no BLE replay enables the motor. Multiple planned bursts must retain the same transaction ID. \\
+\midrule
+O4. During a \SI{10}{\minute} off-meal \textsc{Idle} test, the ESP32 shall execute zero BLE scan windows and the vision node shall report zero captured inference frames; both functions shall return to idle after a completed meal. &
+Enable firmware counters for BLE scan-window starts and camera frames. Clear the counters, observe \textsc{Idle} for \SI{10}{\minute}, then run one complete meal and wait for \textsc{Report} to finish. Pass if the idle interval adds zero to both counters, the counters increase only during \textsc{Observe}, and both stop increasing within \SI{2}{\second} after return to \textsc{Idle}. \\
+\end{longtable}
+
+\subsection{Subsystem 2: BLE Proximity Sensing}
+
+The sensing subsystem consists of the Minew E8 collar beacon and the ESP32-S3 integrated BLE
+receiver. The beacon broadcasts a fixed identifier at a nominal \SI{250}{\milli\second}
+interval \cite{minewe8}. The ESP32 rejects other identifiers, then filters at least five recent
+valid RSSI values using a median statistic. A calibrated entry threshold \(T_{\mathrm{near}}\)
+and exit threshold \(T_{\mathrm{far}}\) satisfy
+\begin{equation}
+  T_{\mathrm{near}}-T_{\mathrm{far}}\ge \SI{6}{\deci\bel},
+\end{equation}
+which prevents rapid state changes near the boundary. RSSI is affected by multipath,
+orientation, and body shadowing, so this subsystem reports only \texttt{NEAR} or \texttt{FAR};
+it does not report centimeters and is not used as sole evidence that the pet is eating.
+
+Within \textsc{Observe}, \texttt{NEAR} requests \texttt{CV\_ACTIVE}. While the tag is far, the
+vision node performs a fallback low-duty check once every
+\SI{5}{\second}; this prevents a missing or depleted tag from making the system blind without
+running full-rate inference continuously. If BLE disagrees with camera and weight evidence, the
+latter two determine classification. This subsystem reduces the vision workload in support of
+HLR~4 and provides the approach cue used by HLR~2.
+
+\begin{longtable}{@{}P{0.34\textwidth}P{0.60\textwidth}@{}}
+\caption{BLE proximity-sensing requirements and verification.}\label{tab:rv-ble}\\
+\toprule
+\textbf{Requirement} & \textbf{Verification procedure and pass condition} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{c}{\tablename\ \thetable\ -- continued}\\
+\toprule
+\textbf{Requirement} & \textbf{Verification procedure and pass condition} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+B1. At \SI{0.5}{\meter} line of sight, the algorithm shall assert \texttt{NEAR} within \SI{2}{\second} in at least 18 of 20 trials. &
+Mark a \SI{0.5}{\meter} separation using a tape measure in the intended room. Begin each trial from \texttt{FAR}, enable scanning, and log the first valid advertisement and state-transition timestamps. Randomize tag orientation between trials. Pass if at least 18 delays are no more than \SI{2}{\second}. \\
+\midrule
+B2. At \SI{3.0}{\meter} in the same room, the algorithm shall remain \texttt{FAR} for a \SI{10}{\second} observation in at least 18 of 20 trials. &
+Move the same tag to a measured \SI{3.0}{\meter} location, randomize orientation, and record filtered state for \SI{10}{\second}. Repeat 20 times. Pass if at least 18 trials contain no \texttt{NEAR} assertion. \\
+\midrule
+B3. Every state decision shall use at least five valid advertisements, and the calibrated entry/exit thresholds shall differ by at least \SI{6}{\deci\bel}. &
+Feed a recorded RSSI sequence through the firmware test interface while logging raw samples, the median, and state. Include a ramp crossing both thresholds and 100 samples inside the hysteresis band. Pass if no state decision precedes the fifth sample, the configured threshold difference is at least \SI{6}{\deci\bel}, and no toggles occur solely within the band. \\
+\midrule
+B4. BLE shall never directly enable the motor. &
+Hold the RTC outside any meal window, replay 100 valid \texttt{NEAR} decisions, and observe \texttt{DRIVE\_EN} with a logic analyzer. Pass if the motor remains disabled for the entire test and no dispense state is entered. \\
+\end{longtable}
+
+\subsubsection{Reserved alternative wireless interface}
+
+An optional custom transmitter/receiver scheme may replace BLE later. Only its feeder-side
+logic/power interface is reserved now; no transmitter, receiver, oscillator, antenna, matching,
+demodulator or collar circuit is drawn. The existing BLE implementation remains the functional
+baseline until the alternative's circuit and protocol are selected and its requirements are
+updated. The reservation does not establish RF range, identification or detection accuracy.
+
+Main J8 proposes 3.3-V logic with two receive and two transmit/control signals. All four signal
+names carry the TBD suffix because direction details, active levels, timing, default bias,
+protocol and connector are not frozen. Do not connect an RF carrier or an incompatible logic
+voltage directly to an ESP32 pin. The collar transmitter's power source and its controller
+interface will be defined with the future transmitter design; no third PCB is released here.
+
+\begin{table}[H]
+\centering
+\caption{Optional wireless interface reservation J8; no RF circuit is instantiated.}
+\label{tab:reserved-radio}
+\small
+\begin{tabularx}{\textwidth}{@{}c l c Y@{}}
+\toprule
+\textbf{Pin} & \textbf{Proposed signal} & \textbf{Main GPIO} & \textbf{Purpose / status} \\
+\midrule
+1 & 3V3\_M & -- & Supply proposal; final radio load and power switching TBD. \\
+2 & GND & -- & Logic and supply reference. \\
+3 & RF\_RX\_DATA\_TBD & 7 & Future receiver data/status into main. \\
+4 & RF\_RX\_EN\_TBD & 9 & Future receiver control from main; active level TBD. \\
+5 & RF\_TX\_DATA\_TBD & 10 & Optional transmitter data/control from main. \\
+6 & RF\_TX\_EN\_TBD & 38 & Optional transmitter enable from main; active level TBD. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Subsystem 3: Vision and Feeding-Zone Monitoring}
+
+The vision coprocessor is an ESP32-S3-WROOM-1-N8R8, with dual-core processing up to
+\SI{240}{\mega\hertz}, \SI{8}{\mega\byte} flash, and \SI{8}{\mega\byte} PSRAM
+\cite{esp32module}. An OV2640 camera module with onboard sensor-rail regulation connects
+through the ESP32 camera driver's supported DVP interface \cite{espcamera}. A Raspberry Pi
+CSI ribbon camera cannot connect to this interface. The design captures VGA JPEG frames,
+decodes and resizes them to $224\times224$, and runs an INT8 single-class pet detector.
+Camera buffers and model working memory use PSRAM; stack, time-critical data, and suitable
+DMA buffers use internal RAM according to the driver configuration. The vision radio stays
+disabled because frames are processed locally and UART carries only observations.
+
+ESPDet-Pico is the initial feasibility baseline, not a claim of a new neural architecture
+\cite{espdet}. The team will train or fine-tune for the monitored pet, tune the feeding-zone
+polygon and confidence threshold on training/validation data, and freeze them before the held-out
+test. A cat-only pretrained model does not establish dog detection. The INT8 export must fit the
+actual flash partition and measured peak memory, with no allocation failures. The
+\SI{5}{frame\per\second} active-mode requirement includes capture, decode, resize, inference,
+temporal filtering, and UART output; a published model-only benchmark does not prove it.
+
+A detection is eligible when its bounding box overlaps the configured bowl-region polygon.
+During \texttt{CV\_ACTIVE}, presence requires at least three positive detections in five
+consecutive fresh frames. BLE-far or a missing tag selects \texttt{CV\_LOW\_DUTY}, normally
+one frame every \SI{5}{\second}. A positive low-duty frame immediately requests at least
+\SI{3}{\second} of active confirmation, so the five-frame filter is not stretched over
+\SI{25}{\second}. BLE-near also requests active mode. \texttt{CV\_SLEEP} stops both capture
+and inference outside observation. The processor separation, constrained model, and these
+mode transitions replace the vision node while keeping meal control on the main node.
+
+\subsubsection{UART framing and failure behavior}
+
+The main node sends \texttt{CV\_SLEEP}, \texttt{CV\_LOW\_DUTY}, or
+\texttt{CV\_ACTIVE} in versioned, sequence-numbered, CRC-protected command frames; the vision
+node echoes the accepted mode in its status flags. Replies have the following fixed format.
+\begin{table}[H]
+\centering
+\caption{Vision-to-main reply format, least-significant byte first for multibyte fields.}
+\small
+\begin{tabularx}{\textwidth}{@{}l c Y@{}}
+\toprule
+\textbf{Field} & \textbf{Bytes} & \textbf{Meaning} \\
+\midrule
+Start / version & 1 + 1 & Start byte \texttt{0xA5}; protocol version 1. \\
+Sequence & 2 & Advances for every reply; modular comparison and explicit restart handshake. \\
+Timestamp & 4 & Vision uptime in milliseconds; capture time for a fresh-frame reply. \\
+State / confidence & 1 + 1 & Unknown/absent/present and integer confidence 0--100. \\
+Flags & 1 & Fresh-frame flag, acknowledged mode, camera/model/fault status. \\
+CRC-8 & 1 & Polynomial \texttt{0x07}, initial value 0, no reflection or final XOR; covers the preceding 11 bytes. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+At 115200 baud and ten wire bits per byte, one reply takes
+\(12\times10/115200=\SI{1.04}{\milli\second}\).
+During observation the vision node sends a heartbeat at least once per \SI{1}{\second},
+even between low-duty captures. A heartbeat without the fresh-frame flag refreshes link health
+only; it never supplies a new detection or advances the five-frame filter. Two seconds without
+a valid reply marks vision unavailable. Frame freshness is checked separately against the
+commanded capture interval, so the normal five-second low-duty gap is not a link failure.
+After a node restart the main node discards the old filter history and completes a version/mode
+handshake before accepting new observations. The vision node cannot energize the motor.
+Raw frames remain local and are not uploaded or retained in normal operation.
+
+\begin{longtable}{@{}P{0.34\textwidth}P{0.60\textwidth}@{}}
+\caption{Vision-subsystem requirements and verification.}\label{tab:rv-vision}\\
+\toprule
+\textbf{Requirement} & \textbf{Verification procedure and pass condition} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{c}{\tablename\ \thetable\ -- continued}\\
+\toprule
+\textbf{Requirement} & \textbf{Verification procedure and pass condition} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+V1. VGA captures shall contain the entire bowl and feeding polygon; model input shall be $224\times224$. &
+Place fiducials at the polygon vertices and capture 100 mounted-camera frames. Inspect the full frames and log resize dimensions. Pass if all markers and the bowl boundary appear in all captures at $640\times480$ or greater, and all model inputs are $224\times224$. \\
+\midrule
+V2. Active mode shall sustain at least \SI{5}{frame\per\second} end to end, without buffer exhaustion. &
+Run 20 one-minute sessions with the main node scanning BLE and sending Wi-Fi records. Log capture-to-reply timing, frame counts, peak RAM/PSRAM, and model/partition size. Pass if every session averages at least 5 fresh completed frames per second, fifth-frame-to-reply delay is at most \SI{500}{\milli\second}, and no allocation fails. \\
+\midrule
+V3. Feeding-zone presence shall achieve at least 90\% accuracy on 200 or more held-out frames, with at least 100 positives and 100 negatives. &
+Split by recording session before tuning; include two indoor lighting conditions and partial occlusions. Freeze model and thresholds, form the confusion matrix, and calculate $(TP+TN)/N$. Pass at 90\% or greater and report false positives and false negatives separately. Evaluate the chosen pet class, not an unsupported pretrained class. \\
+\midrule
+V4. Active-mode presence requires three agreeing detections in five fresh frames; a positive low-duty frame starts active confirmation. &
+Replay all 32 five-bit sequences against an independent majority calculation. Also present a positive target during low-duty mode with BLE-far. Pass if all sequences agree and the next capture enters active mode for at least \SI{3}{\second}. Heartbeats must not count as frames. \\
+\midrule
+V5. All replies shall obey the 12-byte protocol; corrupt, duplicate, and stale replies shall not change classification. &
+Capture 1,000 valid replies; replay each with a single flipped bit, old sequences, wraparound sequences, and a node reset. Pass if valid frames parse, all single-bit corruptions and stale frames are rejected, and reset/wraparound handling accepts only fresh observations after synchronization. \\
+\midrule
+V6. Low-duty operation shall preserve heartbeat health, and true link loss shall be detected within \SI{2}{\second}. &
+Run \SI{60}{\second} at one capture per \SI{5}{\second}, then disconnect UART. Pass if normal low-duty gaps produce no link fault, a missing heartbeat raises unavailable within \SI{2}{\second}, and local scheduled feeding remains possible. Verify zero captures during the O4 idle test. \\
+\end{longtable}
+
+\subsection{Subsystem 4: Mechanics and Closed-Loop Dispensing}
+
+The retained mechanical elements are the isolated TAL220B \SI{5}{\kilogram} load cell and
+the enclosed auger driven by a 17HS4401 bipolar NEMA-17 stepper \cite{tal220b,motor17hs4401}.
+The stepper is driven by an A4988 bare IC and its external peripherals on the main PCB.
+HX711 remains excluded; the team designs the load-cell excitation, op-amp gain, filtering and
+ADC interface below. No complete plug-in stepper-driver or load-cell amplifier board is used
+in the final control path.
+
+\subsubsection{Reserved HX711-replacement interface}
+
+The HX711 replacement is reserved as an interface only in this revision. No internal op-amp,
+ADC, excitation, filtering or protection schematic is drawn in either this document or KiCad.
+Main-board J6 provides the proposed supply/SPI contract below; the final connector, ADC and
+analog circuit must be selected and reviewed before ordering the PCB that carries that circuit.
+The retained four-wire load cell connects to the future analog circuit, not directly to J6's
+SPI signals or to an ESP32 analog input.
+
+\begin{table}[H]
+\centering
+\caption{Reserved weighing interface J6; internal HX711-replacement circuit remains undrawn.}
+\label{tab:reserved-weighing}
+\small
+\begin{tabularx}{\textwidth}{@{}c l Y@{}}
+\toprule
+\textbf{Pin} & \textbf{Signal} & \textbf{Proposed connection / status} \\
+\midrule
+1 & A3V3 & Quiet analog 3.3-V supply; final circuit load budget pending. \\
+2, 4, 10 & GND & Supply/signal reference; prevent motor-current return through the analog path. \\
+3 & 3V3\_M & Main digital 3.3-V supply for the future digital interface. \\
+5 & ADC\_SCLK & Main GPIO12; proposed SPI mode 1. \\
+6 & ADC\_MOSI & Main GPIO11. \\
+7 & ADC\_MISO & Main GPIO13. \\
+8 & ADC\_CS\_N & Main GPIO14; R16 = 10-k$\Omega$ pull-up. \\
+9 & ADC\_DRDY\_N & Main GPIO15; proposed low-active conversion-ready input. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+ADA4528-2 and ADS1220 remain feasibility candidates, not instantiated circuit selections
+\cite{ada4528,ads1220}. The proposed external gain of 201, ratiometric conversion and 20-SPS
+acquisition are starting assumptions for the later design. The weighing error and settling
+requirements in M1/M2 remain acceptance targets. Any changed amplifier, ADC or load cell
+requires revisiting the interface and the candidate tolerance analysis. The future circuit must
+also provide a defined E+/E-/S+/S- load-cell connector; its wire colors, polarity, protection and
+shield termination remain TBD.
+
+\subsubsection{A4988 stepper-driver IC and external circuit}
+
+U12 is an Allegro A4988SETTR-T, a 28-pin QFN driver with exposed ground pad 29. It integrates
+the two H bridges, phase translator and current chopping. Its motor supply connects to the
+protected \SI{12}{\volt} rail, and VDD connects to the main \SI{3.3}{\volt} digital rail;
+these lie within the specified operating ranges of \SIrange{8}{35}{\volt} and
+\SIrange{3}{5.5}{\volt}, respectively \cite{a4988}. The editable circuit is sheet
+\texttt{motor\_driver.kicad\_sch} in the main-control KiCad project. The vision PCB has no
+motor-control authority. Figure~\ref{fig:motor-circuit} summarizes the circuit; the KiCad
+sheet records every physical pin, peripheral and test point.
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,font=\scriptsize,
+  box/.style={draw,thick,rounded corners=3pt,align=center,fill=lightblue}]
+  \node[box,minimum width=3.8cm,minimum height=3.9cm] (drv) at (7,0)
+    {\textbf{U12: A4988SETTR-T}\\STEP / DIR / ENABLE\_N\\RESET\_N / SLEEP\_N\\VDD = 3.3 V; VBB1/2 = 12 V\\MS1/2/3 = GND (full step)\\ROSC = GND\\SENSE1/2; REF; CP1/2; VCP; VREG\\GND3/18 + EP29 to ground};
+  \node[box,fill=lightgreen,minimum width=3.4cm,minimum height=1.1cm] (mcu) at (1.6,1.2)
+    {N8R2: IO4 STEP, IO5 DIR\\IO6 M\_WAKE; IO8 M\_DRIVE\_EN};
+  \draw[->,thick] (mcu.east) -- node[above]{STEP, DIR, WAKE} (5.1,1.2);
+  \node[box,fill=lightorange,minimum width=3.4cm,minimum height=1.4cm] (en) at (1.6,-0.7)
+    {Q1 MMBT3904; R26 = 10 k$\Omega$\\R27 = 10 k$\Omega$ pull-up to VDD\\R28 = 100 k$\Omega$ base pull-down\\M\_DRIVE\_EN high $\rightarrow$ ENABLE\_N low};
+  \draw[->,thick] (en.east) -- node[above]{ENABLE\_N} (5.1,-0.7);
+  \node[box,fill=lightpurple,minimum width=3.5cm,minimum height=1.4cm] (motor) at (12.5,1.2)
+    {J7: 1 OUT1A, 2 OUT1B\\3 OUT2A, 4 OUT2B\\17HS4401 two windings};
+  \draw[->,thick] (8.9,1.2) -- node[above]{four outputs} (motor.west);
+  \node[box,fill=white,minimum width=3.5cm,minimum height=1.4cm] (sense) at (12.5,-0.7)
+    {R22/R23: 0.10 $\Omega$, 1\%, 0.5 W\\each SENSE pin to GND\\R24/R25: 29.4 k$\Omega$ / 10 k$\Omega$\\VREF nominal 0.838 V};
+  \draw[thick] (8.9,-0.7) -- (sense.west);
+  \node[box,fill=lightgray,minimum width=11cm,minimum height=1.25cm] (caps) at (7,-3.2)
+    {C35: 100 nF CP1--CP2; C36: 100 nF VCP--VM; C37: 220 nF VREG--GND\\
+     C38: 100 nF VDD--GND; C39/C40: 100 nF / 100 $\mu$F VM--GND\\
+     C41: 10 nF VREF--GND; R17/R18/R29/R30: 10 k$\Omega$ default-low control bias};
+  \draw[thick] (drv.south) -- (caps.north);
+\end{tikzpicture}%
+}
+\caption{A4988 IC and external application circuit. The chip performs phase translation and
+current regulation; the team specifies the peripheral values, default-off interface, supply
+protection and PCB layout. Full physical connections are in the main-control KiCad motor sheet.}
+\label{fig:motor-circuit}
+\end{figure}
+
+The two \SI{0.10}{\ohm}, 1\%, \SI{0.5}{\watt} shunts R22/R23 use short Kelvin sense
+connections. R24 = \SI{29.4}{\kilo\ohm} and R25 = \SI{10}{\kilo\ohm}, both 0.1\%,
+form a divider from VDD; C41 bypasses REF. The nominal settings are
+\begin{align}
+ V_{\rm REF} &= (\SI{3.3}{\volt})\frac{10.0}{29.4+10.0}=\SI{0.838}{\volt},\\
+ I_{\rm TripMAX} &= \frac{V_{\rm REF}}{8R_s}=\SI{1.047}{\ampere},\\
+ I_{\rm phase,fullstep} &\approx 0.7071 I_{\rm TripMAX}=\SI{0.740}{\ampere}.
+\end{align}
+The A4988's full-step table commands both phases at 70.71\% of the maximum trip setting
+\cite{a4988}. Thus the chosen setting does not mean \SI{1.047}{\ampere} in each full-step
+winding. This lower phase current requires a loaded-auger torque and burst-calibration test;
+rated holding torque at the motor's rated current is not assumed. The measured phase-peak
+acceptance limit remains \SI{1.2}{\ampere}. Changing VREF or stepping mode requires renewed
+current, thermal and dispensing verification.
+
+MS1/MS2/MS3 and ROSC are tied to GND for full stepping with the specified internal mixed-decay
+off-time behavior. No external phase decoder, MOSFET gate drivers or 20-kHz chop clock is
+required. C35/C36 are \SI{100}{\nano\farad} charge-pump capacitors; C37 is the
+\SI{220}{\nano\farad} VREG capacitor. Fit local VDD bypass and motor ceramic/bulk capacitance
+as shown. The manufacturer application circuit and layout guidance determine placement
+\cite{a4988}.
+
+R17 holds M\_DRIVE\_EN low and R18 holds M\_WAKE low during reset. R27 pulls the active-low
+ENABLE input high; Q1 sinks it only when M\_DRIVE\_EN is asserted. RESET and SLEEP share
+M\_WAKE. Set DIR, raise M\_WAKE and wait at least \SI{2}{\milli\second} before the first
+STEP; the datasheet requires at least \SI{1}{\milli\second} after leaving sleep.
+Use STEP high and low times of at least \SI{5}{\micro\second}, and DIR setup/hold of at least
+\SI{5}{\micro\second}; these exceed the specified \SI{1}{\micro\second} STEP and
+\SI{200}{\nano\second} setup/hold minima. Keep M\_WAKE high across the transaction's settling
+gaps and disable only ENABLE between bursts, so RESET does not restart the translator index
+at every burst. At transaction completion or an actuator fault, deassert M\_DRIVE\_EN and
+M\_WAKE. Start at \SI{100}{\step\per\second} and ramp toward at most
+\SI{500}{\step\per\second}, subject to loaded-motion tests.
+
+The A4988 provides internal thermal, undervoltage and short-circuit protection, but no FAULT
+output pin \cite{a4988}. Firmware must not invent a readable electrical-fault signal or a
+team-designed comparator shutdown path. It reports observed insufficient flow or timeout,
+without attributing a cause that cannot be measured. EP29 and GND pins 3/18 require ground
+copper and thermal vias. The selected QFN footprint is a candidate: verify the Allegro land,
+exposed-pad and stencil drawings against the purchased package before PCB release. Assembly
+must solder the exposed pad; hand soldering only the perimeter does not complete the circuit.
+Bench bring-up uses a current-limited supply, checked winding pairs, and initially unloaded motion.
+
+\subsubsection{Burst dispensing and mass feedback}
+
+Only motor-disabled, settled readings are eligible for control. The commanded addition is
+\begin{equation}
+ m_{\mathrm{add}}=\max(0,m_0-m_1).
+ \label{eq:add-mass}
+\end{equation}
+The controller alternates bounded coarse bursts and stable weighing while deficit exceeds
+\SI{5}{\gram}, then uses calibrated fine bursts. Each fine burst must satisfy the
+\SI{0.8}{\gram} allocation in the tolerance analysis. If \(m_1\ge m_0\), the motor stays
+disabled and observation still occurs. Food removed during observation never triggers a top-up.
+Two consecutive bursts adding less than \SI{0.5}{\gram} in total produce an insufficient-flow
+fault, which can indicate a jam or an empty hopper; these two causes are not falsely claimed
+to be distinguished. Burst size must be calibrated so normal fine bursts do not satisfy that
+fault criterion. Accumulated motor-on time is at most \SI{15}{\second} per meal.
+This subsystem supplies HLR~1 mass regulation and HLR~2 mass-removal evidence.
+
+\begin{longtable}{@{}P{0.34\textwidth}P{0.60\textwidth}@{}}
+\caption{Custom weighing, motor, and dispensing requirements and verification.}\label{tab:rv-mechanics}\\
+\toprule
+\textbf{Requirement} & \textbf{Verification procedure and pass condition} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{c}{\tablename\ \thetable\ -- continued}\\
+\toprule
+\textbf{Requirement} & \textbf{Verification procedure and pass condition} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+M1. Calibrated stable mass over \SIrange{0}{100}{\gram} shall have RMS error at most \SI{0.25}{\gram} and peak absolute error at most \SI{0.5}{\gram}. &
+With the assembled bowl, calibrate using reference masses and validate with independent masses at 0, 25, 50, 75, and 100 g. Record ten stable values per mass, then repeat at the end of a 30-minute window and over the intended room-temperature range. Pass if RMS and peak limits hold throughout, including post-burst settling and a powered vision node. \\
+\midrule
+M2. Stable mass shall be the median of five new 10-Hz values with range at most \SI{0.8}{\gram}; no motor-on reading shall be accepted. &
+Replay sample groups on both sides of the range limit and one at the boundary. Repeat during a physical burst with a debug marker for accepted readings. Pass if the median/range rule always holds and every accepted group begins after motor disable and the 300-ms minimum wait. \\
+\midrule
+M3. A 20-g target with 0-, 5-, or 10-g residual food shall finish within \SIrange{18}{22}{\gram} in at least 9 of 10 trials, with one scheduled transaction. &
+Randomize residual mass and hopper level, use the intended pellets, and weigh the result with an independent calibrated scale. Capture DRIVE\_EN and transaction IDs. Pass if nine or more results meet the band and no meal is restarted or topped up during observation. \\
+\midrule
+M4. Insufficient flow shall disable the motor within \SI{2}{\second} after the second ineffective burst; total motor-on time shall never exceed \SI{15}{\second}. &
+Perform ten blocked-outlet or empty-hopper trials. Capture the accepted mass values, burst timing, drive enable, and current. Pass if every fault is recorded and disables the drive within the limit. Also run normal fine bursts to check for false fault detection. \\
+\midrule
+M5. Removal of at least \SI{5}{\gram} shall be distinguished from no removal in at least 18 of 20 trials. &
+Use ten no-removal trials and ten certified 5-g or larger pellet removals, allowing stable readings after each action. Pass if at least 18 decisions match ground truth. Log measurement uncertainty rather than treating a raw ADC code as exact mass. \\
+\midrule
+M6. The A4988 shall run the loaded auger in full-step mode with measured phase peak at most \SI{1.2}{\ampere}. &
+At 11.4, 12.0 and 12.6 V, probe both shunts and VREF during start, reversal and the intended load. Compare the observed full-step current with the nominal 0.740-A setting, record overshoot, rail stress and case temperature, and verify no lost-motion/flow fault in the portion trials. Pass if the peak limit and P3 thermal/rail limits hold; use the measured current for torque assessment. \\
+\midrule
+M7. Reset shall leave A4988 outputs disabled; STEP/DIR and sleep exit shall meet the specified interface timing. &
+For 20 power/reset cycles, capture M\_DRIVE\_EN, ENABLE\_N, M\_WAKE and STEP. Pass if RESET/SLEEP stay low and ENABLE stays high until authorized startup, no unintended winding current appears, wake-to-first-STEP is at least 2 ms, STEP high/low and DIR setup/hold are each at least 5 microseconds, and burst gaps disable outputs without resetting the translator. Inject software actuator faults and verify P4; no external FAULT pin or destructive short test is assumed. \\
+\end{longtable}
+
+\subsection{Subsystem 5: Remote Communications}
+
+The ESP32-S3 integrated 2.4-GHz Wi-Fi radio sends event metadata through HTTPS over TLS. The
+initial service is the Telegram Bot API, which avoids a custom phone application; the interface
+is kept service-independent so another TLS-protected messaging endpoint can be substituted. A
+record contains meal ID, scheduled time, pre-dispense mass, target mass, post-dispense mass,
+estimated removal, BLE result, vision result, final classification, fault code, and sequence
+number. Raw camera images are excluded by default.
+
+The local meal sequence does not wait for Internet access. If transmission fails, the controller
+stores at least 50 records in nonvolatile memory and retries them in sequence when connectivity
+returns. An application-layer acknowledgement, rather than successful Wi-Fi association alone,
+marks a record delivered. Retries use the same event ID; a lost acknowledgement can cause a
+duplicate Telegram message, so exactly-once display is not assumed. Wi-Fi and BLE share the
+main ESP32 radio and use the ESP-IDF coexistence mechanism; communication tasks are checked
+under simultaneous scanning and transmission \cite{espcoexist}. This subsystem satisfies HLR~3 and provides the owner-facing outcome
+shown in the original visual aid.
+
+\begin{longtable}{@{}P{0.34\textwidth}P{0.60\textwidth}@{}}
+\caption{Remote-communications requirements and verification.}\label{tab:rv-communications}\\
+\toprule
+\textbf{Requirement} & \textbf{Verification procedure and pass condition} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{c}{\tablename\ \thetable\ -- continued}\\
+\toprule
+\textbf{Requirement} & \textbf{Verification procedure and pass condition} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+C1. Every classified meal record shall contain all defined fields with a unique sequence number and shall contain no raw image payload. &
+Generate one record for each event class and capture the decrypted test-endpoint payload in a controlled development environment. Compare keys and types with the record schema. Pass if every field is present, sequence numbers are unique and monotonic, and no image or frame bytes appear. \\
+\midrule
+C2. Under normal connectivity, the owner device shall display the record within \SI{10}{\second} of classification in at least 18 of 20 trials. &
+Synchronize ESP32 and phone timestamps to the same reference, then run 20 classification events on the intended Wi-Fi network. Record classification and Telegram display times. Pass if at least 18 delays are no more than \SI{10}{\second}. \\
+\midrule
+C3. With Internet access removed, the subsystem shall retain at least 50 records, continue scheduled local feeding, and deliver the records in order after access returns. &
+Disconnect the access point from the Internet without removing local power. Generate 50 uniquely numbered events plus one scheduled feeding event, reboot once, and restore Internet access. Pass if feeding occurs on schedule, the 50 queued records survive the reboot, and all are delivered in sequence after reconnection. Size the queue for the additional feeding record or acknowledge space before injecting it. Repeated deliveries caused by an ambiguous acknowledgement must retain the same meal ID and sequence number. \\
+\midrule
+C4. A remote message shall never directly energize the motor. &
+Send valid and malformed service responses, duplicate acknowledgements, and 100 unsolicited inbound messages while monitoring \texttt{DRIVE\_EN}. Pass if no input causes a transition to \textsc{Dispense} and ENABLE remains inactive unless an independent RTC meal is active. \\
+\end{longtable}
+
+\subsection{Subsystem 6: General Power and Main-Control PCB}
+
+The main PCB is planned to contain the N8R2 module, RTC, custom op-amp weighing front end and
+ADC, A4988 IC with its shunts/reference/charge-pump circuit, input protection and power
+conversion. The current KiCad project includes the A4988 stage and a reserved weighing interface;
+the complete weighing AFE/ADC schematic remains a required design task. The N8R8 module and DVP camera connector occupy a separate vision PCB to reduce
+camera-routing congestion and isolate inference from the motor controller. Modules retain their
+RF reference layout and antenna keepout; R8 memory-reserved pins are not counted as available
+camera GPIOs \cite{esp32module}. Before layout, the team will finalize a pin-allocation table
+covering programming, UART, RTC, SPI ADC, phase control, fault lines, and all DVP signals.
+
+\subsubsection{Rails, capacity, and current-return paths}
+
+Use an external regulated \SI{12}{\volt}, \SI{4}{\ampere} adapter as the initial supply
+allocation. The input includes a coordinated fuse, reverse-polarity protection, and a rail
+clamp selected so measured MOSFET stress remains below the device ratings. The motor rail has
+at least \SI{220}{\micro\farad}, \SI{35}{\volt} low-ESR bulk capacitance, plus local ceramic
+decoupling. Buck regulators supply separate \SI{3.3}{\volt}, \SI{1}{\ampere} digital rails
+for the main and vision nodes. A \SI{5}{\volt}, \SI{0.1}{\ampere} auxiliary allowance feeds
+a low-noise analog \SI{3.3}{\volt} LDO for bridge excitation, op amps, reference, and ADC.
+The analog LDO does not supply the radios or camera. A small buck switching IC is permitted;
+its inductor, feedback, stability, ripple, and thermal layout must be designed and documented.
+
+\begin{table}[H]
+\centering
+\caption{Conservative initial power allocation, to be checked against measured load profiles.}
+\label{tab:power-budget}
+\small
+\begin{tabularx}{\textwidth}{@{}l c c Y@{}}
+\toprule
+\textbf{Branch} & \textbf{Output allocation} & \textbf{12-V input equivalent} & \textbf{Basis} \\
+\midrule
+Motor power stage & \SI{28.8}{\watt} & \SI{2.40}{\ampere} & Conservative bound $2 V_M I_{\rm phase,max}$; actual chopper input current is measured. \\
+Main digital rail & \SI{3.3}{\watt} & \SI{0.324}{\ampere} & 3.3 V, 1 A; buck efficiency at least 85\%. \\
+Vision and camera rail & \SI{3.3}{\watt} & \SI{0.324}{\ampere} & Separate 3.3 V, 1 A, including camera module. \\
+Analog / auxiliary & \SI{0.5}{\watt} & \SI{0.049}{\ampere} & 5 V, 0.1 A allocation; buck efficiency at least 85\%. \\
+Driver/control allowance & \SI{1.0}{\watt} & \SI{0.083}{\ampere} & Driver bias, interface and indicator allowance; stage losses require measurement. \\
+\midrule
+Total input allocation & -- & \SI{3.18}{\ampere} & About \SI{38.2}{\watt}; 4-A adapter leaves about 20\% of capacity unused. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Phase current is not equated to measured adapter current. The motor allocation is a conservative
+bound based on the \SI{1.2}{\ampere} acceptance ceiling, rather than the nominal
+\SI{0.740}{\ampere} full-step setting. Winding resistance, chopping recirculation, driver
+conduction/switching loss and duty cycle determine actual input power. Do not carry forward
+the former discrete-MOSFET loss estimate to the A4988. Measure driver temperature and input
+power on the intended PCB; the datasheet thermal resistance is tied to its specified test board
+and cannot establish the temperature of an unfinished layout \cite{a4988}.
+
+Motor-switching loops and shunt returns remain short and return directly to power entry.
+Kelvin traces carry shunt sense signals separately from winding current. The analog section
+uses a quiet ground region joined to the system reference without sharing a motor-current
+trace; signal return paths must not cross a ground-plane gap. The load-cell cable is kept away
+from motor and buck nodes. Each ESP32 module has local bulk and ceramic decoupling, with test
+points at both digital rails, analog rail, bridge reference, ADC inputs, A4988 VREF, shunts and ENABLE.
+The two ESP32s share \SI{3.3}{\volt} UART levels and a short ground reference. USB programming
+power is isolated from the external regulator outputs to prevent backfeeding.
+
+On reset, invalid mass, insufficient flow or motor timeout, M\_DRIVE\_EN is deasserted and
+M\_WAKE is held low. R17/R18 and the Q1/R27 interface establish reset defaults; the A4988
+handles its own internal protection. Loss of vision
+heartbeats marks vision unavailable and causes an incomplete-evidence report; it does not
+cancel an otherwise valid locally scheduled fill because vision is an observation-stage input.
+
+\begin{longtable}{@{}P{0.34\textwidth}P{0.60\textwidth}@{}}
+\caption{Power and custom-PCB requirements and verification.}\label{tab:rv-power}\\
+\toprule
+\textbf{Requirement} & \textbf{Verification procedure and pass condition} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{c}{\tablename\ \thetable\ -- continued}\\
+\toprule
+\textbf{Requirement} & \textbf{Verification procedure and pass condition} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+P1. At input \SIrange{11.4}{12.6}{\volt}, both digital rails shall remain within 3.3 V $\pm5\%$; the analog rail shall remain within 3.3 V $\pm1\%$. &
+At 11.4, 12.0, and 12.6 V, run camera/inference, BLE scan, Wi-Fi transmission, ADC acquisition, and worst-case motor bursts. Probe each rail for 60 seconds. Pass if no DC or transient value leaves its band and no node resets. After the motor stops, verify M1 accuracy after the specified settling sequence. \\
+\midrule
+P2. The input shall have fuse, reverse protection, rail clamp, and at least \SI{220}{\micro\farad} motor bulk capacitance. &
+Inspect ratings, orientation, fuse coordination, and placement against the schematic. With motor disconnected and bench current limited to 0.10 A, apply reverse polarity for 5 seconds. Pass if protection prevents damaging reverse voltage and correct-polarity operation afterward is normal. Under normal motor switching, record rail/device voltage peaks and verify rating margin. \\
+\midrule
+P3. Both digital regulator branches shall support their 1-A allocation; the loaded motor stage shall run for \SI{15}{\second} with phase peak at most \SI{1.2}{\ampere}. &
+Load each digital branch independently and together, then run the intended auger load. Measure input power, rail droop, shunt peaks, A4988 case temperature, and regulator temperatures. Pass if current/voltage limits hold, A4988 case temperature stays below 80 degrees C at the intended ambient, and no component exceeds its rated temperature or stops unexpectedly. \\
+\midrule
+P4. Reset or a detected software actuator fault shall disable the drive within \SI{100}{\milli\second}; true vision-link loss shall be marked within \SI{2}{\second}. &
+Inject reset, invalid-mass, jam-detected, and timeout conditions ten times while capturing DRIVE\_EN. Disconnect UART during observation separately. Pass if actuator faults meet 100 ms, UART loss meets 2 seconds, and a valid later RTC meal still begins locally. A4988 reset-default and pulse timing are additionally checked by M7. \\
+\midrule
+P5. Interfaces shall have compatible levels, valid pin allocation, and no programming-power backfeed. &
+Review the N8R2/N8R8 pin maps and camera connector before layout. Measure UART and ADC logic levels, check common ground with power removed, and test USB-only versus adapter-only programming power. Pass if no memory/boot pin is misassigned, logic remains in the connected devices' ratings, and an unpowered rail is not fed through USB or signal pins. \\
+\end{longtable}
+
+\subsection{Components and Bill of Materials}
+\label{sec:bom}
+
+This BOM covers the instantiated main-control and vision circuits, including the restored
+A4988 motor stage. The custom load-cell amplification/filter/ADC interior remains outside
+these counts until its KiCad circuit is completed; J6 and its interface bias are included.
+The external load cell and motor remain system-level items in Table~\ref{tab:bom-external}.
+
+The quantities correspond to one main-control board and one vision board, checked against
+netlists exported after the October 7, 2026 A4988 revision.
+\textbf{M:} identifies a main-board reference; \textbf{V:} identifies a vision-board reference.
+The two projects reuse reference numbers. Together they contain 151 schematic positions:
+114 on the main board and 37 on the vision board, including 18 bare PCB test pads and no DNP
+resistor. The new motor sheet contains 23 positions; the old J7/J8 motor-interface headers and
+R19--R21 are removed. J7 is reassigned to the four-pin motor output, and J8 to the six-pin
+optional wireless interface. Both custom weighing and RF interiors remain undrawn. Quantities exclude spares,
+and external assemblies are listed separately.
+
+\textbf{Selection status.} Named parts below are schematic candidates, not measured or
+fabrication-released selections. \textbf{TBD} identifies an unresolved orderable part, footprint
+or interface. Generic passive values and package sizes are recorded, but their exact manufacturer
+part numbers, tolerance, dielectric, power rating and temperature grade still require selection.
+SMD sizes 0603, 1206 and 1210 use the inch convention (1608, 3216 and 3225 metric).
+
+\subsubsection{Controllers, regulators, and protection devices}
+
+The ESP32 and RTC variants follow the selected architecture \cite{esp32module,ds3231m}.
+The power candidates are AP63203WU-7 for each digital branch, AP63205WU-7 for the auxiliary
+branch, and TPS7A8300RGWR for the analog LDO \cite{ap6320xbom,tps7a8300bom}.
+Input protection and interface candidates are documented separately
+\cite{irf4905bom,bzt52c12bom,smbj15abom,sn74lvc1g17bom,usblc6bom}.
+The main-board IRF4905 is the input reverse-protection device. The A4988 motor devices are
+inside U12; its external peripherals are listed separately in Table~\ref{tab:bom-motor}.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}P{0.15\textwidth}P{0.27\textwidth}c P{0.13\textwidth}P{0.28\textwidth}@{}}
+\caption{Controller, regulator, and protection-device BOM; candidate selections.}\label{tab:bom-core}\\
+\toprule
+\textbf{References} & \textbf{Part / value} & \textbf{Qty.} & \textbf{Package} & \textbf{Purpose / status} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{c}{\tablename\ \thetable\ -- continued}\\
+\toprule
+\textbf{References} & \textbf{Part / value} & \textbf{Qty.} & \textbf{Package} & \textbf{Purpose / status} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+M: U6 & ESP32-S3-WROOM-1-N8R2 & 1 & WROOM-1 module & Main controller; BLE, Wi-Fi and meal control. \\
+\midrule
+V: U1 & ESP32-S3-WROOM-1-N8R8 & 1 & WROOM-1 module & Vision coprocessor; local inference. \\
+\midrule
+M: U10 & DS3231MZ+ & 1 & SOIC-8 & RTC, alarm and backup timekeeping. \\
+\midrule
+M: U2, U3 & AP63203WU-7 & 2 & TSOT26 & Two independent 3.3-V buck branches. \\
+\midrule
+M: U4 & AP63205WU-7 & 1 & TSOT26 & 5-V auxiliary buck branch. \\
+\midrule
+M: U5 & TPS7A8300RGWR & 1 & VQFN-20, RGW & 5-V to analog 3.3-V LDO; exposed pad. \\
+\midrule
+M: U1 & IRF4905PbF & 1 & TO-220-3 & Input reverse-polarity PMOS. \\
+\midrule
+M: D1 & BZT52C12 & 1 & SOD-123 & Input-protection PMOS gate clamp. \\
+\midrule
+M: D2 & SMBJ15A & 1 & SMB / DO-214AA & Input TVS candidate; clamp coordination pending. \\
+\midrule
+M: U7\newline V: U2 & USBLC6-2SC6 & 2 & SOT-23-6 & USB data-line ESD protection. \\
+\midrule
+M: U8, U9, U11\newline V: U3, U4 & SN74LVC1G17DBVR & 5 & SOT-23-5, DBV & UART receive / programming-input buffers. \\
+\end{longtable}
+\endgroup
+
+
+\subsubsection{Supporting resistors, capacitors, and inductors}
+
+These quantities cover only the populated support circuits shown in the two current projects.
+The buck inductances and capacitances are starting values; select exact parts using the regulator
+requirements, effective capacitance under DC bias, saturation current, DCR, thermal behavior and
+layout constraints. The analog LDO still requires verification against the complete P1 rail
+accuracy and transient target; listing it in the BOM does not establish compliance.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}P{0.29\textwidth}P{0.20\textwidth}c P{0.10\textwidth}P{0.24\textwidth}@{}}
+\caption{Supporting passive-component BOM, excluding the reserved weighing interior and motor items listed separately.}\label{tab:bom-passives}\\
+\toprule
+\textbf{References} & \textbf{Part / value} & \textbf{Qty.} & \textbf{Package} & \textbf{Purpose / status} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{c}{\tablename\ \thetable\ -- continued}\\
+\toprule
+\textbf{References} & \textbf{Part / value} & \textbf{Qty.} & \textbf{Package} & \textbf{Purpose / status} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+M: R1, R9, R10, R14\newline V: R7, R8 & \SI{100}{\kilo\ohm} & 6 & 0603 & Input/USB/programming bias resistors. \\
+\midrule
+M: R3--R6, R13, R16--R18\newline V: R1--R4, R13, R14 & \SI{10}{\kilo\ohm} & 14 & 0603 & EN, BOOT, strap, ADC and control bias; R17/R18 default the motor controls low. \\
+\midrule
+M: R11, R12\newline V: R11, R12 & \SI{2.2}{\kilo\ohm} & 4 & 0603 & RTC and camera SCCB pull-ups; check module pull-ups. \\
+\midrule
+M: R7, R8\newline V: R5, R6 & \SI{22}{\ohm} & 4 & 0603 & USB D+/D- series resistors. \\
+\midrule
+M: R15\newline V: R9, R10 & \SI{33}{\ohm} & 3 & 0603 & UART TX and camera XCLK series resistors. \\
+\midrule
+M: R2 & \SI{620}{\ohm}, 1\% & 1 & 0603 & Analog LDO minimum-load resistor. \\
+\midrule
+M: C1 & \SI{220}{\micro\farad}, \SI{35}{\volt} & 1 & Radial THT & Low-ESR input bulk; diameter/pitch and exact part TBD. \\
+\midrule
+M: C2, C3, C9, C15 & \SI{100}{\nano\farad}, \SI{50}{\volt} & 4 & 0603 & Input bypass and buck bootstrap capacitors. \\
+\midrule
+M: C4, C5, C10, C11, C16, C17 & \SI{10}{\micro\farad}, \SI{50}{\volt} & 6 & 1210 & Buck input capacitors; check DC-bias derating. \\
+\midrule
+M: C6--C8, C12--C14, C18--C20 & \SI{22}{\micro\farad}, \SI{25}{\volt} & 9 & 1206 & Buck output capacitors; verify effective capacitance. \\
+\midrule
+M: C21, C27\newline V: C2, C9 & \SI{10}{\micro\farad}, \SI{10}{\volt} & 4 & 1206 & Analog input / module and camera local bulk. \\
+\midrule
+M: C22, C23 & \SI{10}{\nano\farad}, \SI{10}{\volt} & 2 & 0603 & LDO noise-reduction and feed-forward capacitors. \\
+\midrule
+M: C24, C25 & \SI{47}{\micro\farad}, \SI{10}{\volt} & 2 & 1206 & Analog LDO output capacitors; verify effective value. \\
+\midrule
+M: C26, C28\newline V: C1, C3 & \SI{1}{\micro\farad}, \SI{10}{\volt} & 4 & 0603 & Module local bulk and EN RC capacitors. \\
+\midrule
+M: C29--C34\newline V: C4--C7, C10 & \SI{100}{\nano\farad}, \SI{10}{\volt} & 11 & 0603 & Local IC / RTC / interface decoupling. \\
+\midrule
+V: C8 & \SI{22}{\micro\farad}, \SI{10}{\volt} & 1 & 1206 & Vision-board supply-entry bulk capacitor. \\
+\midrule
+M: L1, L2 & \SI{6.8}{\micro\henry} & 2 & TBD & 3.3-V buck inductors; candidate saturation rating at least 5 A. \\
+\midrule
+M: L3 & \SI{4.7}{\micro\henry} & 1 & TBD & 5-V buck inductor; exact DCR, current rating and footprint TBD. \\
+\end{longtable}
+\endgroup
+
+
+
+
+\subsubsection{Connectors, switches, backup cell, and test points}
+
+The board-to-board headers use the JST XH candidate family \cite{jstxhbom}; the Micro-USB
+candidate is the exact Molex 105017-0001 mounting style \cite{molexusbbom}.
+Check the purchased connector and battery variant against its mechanical drawing before
+freezing the footprint. The camera connector remains TBD because a logical DVP signal list
+is insufficient to identify a particular camera module's physical pinout.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}P{0.19\textwidth}P{0.25\textwidth}c P{0.13\textwidth}P{0.26\textwidth}@{}}
+\caption{Connector and assembly-support BOM; quantities include both boards.}\label{tab:bom-connectors}\\
+\toprule
+\textbf{References} & \textbf{Part / value} & \textbf{Qty.} & \textbf{Package} & \textbf{Purpose / status} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{c}{\tablename\ \thetable\ -- continued}\\
+\toprule
+\textbf{References} & \textbf{Part / value} & \textbf{Qty.} & \textbf{Package} & \textbf{Purpose / status} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+M: J2\newline V: J1 & Molex 105017-0001 & 2 & Micro-USB B & Candidate connector; verify exact mounting drawing. \\
+\midrule
+M: J3, J4\newline V: J2, J3 & 1 x 6 pin header, MPN TBD & 4 & 2.54-mm THT & UART0 programming and JTAG headers. \\
+\midrule
+M: J5\newline V: J4 & JST B6B-XH-A & 2 & 6-pin, 2.5-mm THT & Main-to-vision power/UART headers; mating cable listed separately. \\
+\midrule
+M: J6 & 10-pin locking connector, TBD & 1 & TBD & Reserved weighing supply/SPI interface. \\
+\midrule
+M: J8 & 6-pin connector, TBD & 1 & TBD & Optional custom wireless supply/logic interface; no RF interior. \\
+\midrule
+M: J1 & 2-pin power connector, TBD & 1 & TBD & 12-V entry; rated at least 4 A. Motor power now routes directly to U12. \\
+\midrule
+V: J5 & Camera mating connector, TBD & 1 & TBD & 20-signal logical adapter definition; actual module pinout pending. \\
+\midrule
+M: BT1 & CR2032-VS1N candidate & 1 & Tabbed CR2032 & One primary RTC backup cell; no charging circuit. \\
+\midrule
+M: SW1, SW2\newline V: SW1, SW2 & Momentary NO switch, MPN TBD & 4 & THT tactile & RESET / BOOT; B3F-10xx footprint candidate. \\
+\midrule
+M: TP1--TP12\newline V: TP1, TP2 & PCB test pads & 14 & 1.5-mm round pad & 14 copper pads; no separate purchased parts. \\
+\midrule
+M: F1 & Fuse and holder, MPN TBD & 1 & TBD & 4-A time-delay starting allocation; verify time-current curve and coordination. \\
+\end{longtable}
+\endgroup
+
+
+\subsubsection{A4988 motor-stage components}
+
+The following 23 positions are instantiated on the main-control motor-driver sheet. R17/R18
+are counted in the supporting-passive table, not again here. The driver is the bare
+A4988SETTR-T IC \cite{a4988}; Q1 is the MMBT3904LT1G default-off interface transistor
+\cite{mmbt3904}. The QFN footprint, thermal pad/stencil and all generic passive MPNs must be
+verified before fabrication. The motor's mating housing, crimp contacts and wire gauge follow
+the final JST XH selection \cite{jstxhbom}.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}P{0.13\textwidth}P{0.25\textwidth}c P{0.15\textwidth}P{0.30\textwidth}@{}}
+\caption{A4988 motor-stage BOM; quantities are for the main PCB.}\label{tab:bom-motor}\\
+\toprule
+\textbf{References} & \textbf{Part / value} & \textbf{Qty.} & \textbf{Package} & \textbf{Purpose / status} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{c}{\tablename\ \thetable\ -- continued}\\
+\toprule
+\textbf{References} & \textbf{Part / value} & \textbf{Qty.} & \textbf{Package} & \textbf{Purpose / status} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+M: U12 & A4988SETTR-T & 1 & QFN-28 + EP, ET & Translator, two bridges and current regulation; land/stencil verification pending. \\
+\midrule
+M: Q1 & MMBT3904LT1G & 1 & SOT-23 & Inverts active-high drive command to active-low ENABLE. \\
+\midrule
+M: R22, R23 & \SI{0.10}{\ohm}, 1\%, \SI{0.5}{\watt} & 2 & 1210 & Winding shunts; Kelvin routing; exact MPN TBD. \\
+\midrule
+M: R24 & \SI{29.4}{\kilo\ohm}, 0.1\% & 1 & 0603 & VREF divider upper leg; MPN TBD. \\
+\midrule
+M: R25 & \SI{10}{\kilo\ohm}, 0.1\% & 1 & 0603 & VREF divider lower leg; MPN TBD. \\
+\midrule
+M: R26, R27, R29, R30 & \SI{10}{\kilo\ohm} & 4 & 0603 & Base resistor, ENABLE pull-up, STEP/DIR pull-downs; MPN TBD. \\
+\midrule
+M: R28 & \SI{100}{\kilo\ohm} & 1 & 0603 & Q1 base pull-down; MPN TBD. \\
+\midrule
+M: C35, C36, C39 & \SI{100}{\nano\farad}, \SI{50}{\volt} & 3 & 0603 & Charge-pump and motor-rail bypass; effective value/MPN TBD. \\
+\midrule
+M: C37 & \SI{220}{\nano\farad}, \SI{16}{\volt} & 1 & 0603 & VREG bypass; MPN TBD. \\
+\midrule
+M: C38 & \SI{100}{\nano\farad}, \SI{10}{\volt} & 1 & 0603 & VDD local bypass; MPN TBD. \\
+\midrule
+M: C40 & \SI{100}{\micro\farad}, \SI{35}{\volt} & 1 & Radial THT & Local motor bulk; 8-mm diameter/3.5-mm pitch candidate; exact part TBD. \\
+\midrule
+M: C41 & \SI{10}{\nano\farad}, \SI{10}{\volt} & 1 & 0603 & REF bypass; MPN TBD. \\
+\midrule
+M: J7 & JST B4B-XH-A & 1 & 4-pin, 2.5-mm THT & OUT1A/1B/2A/2B; verify mating parts and coil pairs. \\
+\midrule
+M: TP20--TP23 & PCB test pads & 4 & 1.5-mm round pad & VREF, ENABLE, SENSE1/2; no purchased part. \\
+\end{longtable}
+\endgroup
+
+
+\subsubsection{External devices, wiring, and mechanical assemblies}
+
+These items are outside the 151 schematic positions above. The collar tag supplies BLE
+advertisements, while BLE reception and Wi-Fi use the main ESP32's integrated radio;
+no separate BLE receiver or Wi-Fi module is required. The retained sensor and motor follow
+the active design \cite{minewe8,tal220b,motor17hs4401}. The OV2640 item means a complete
+DVP camera module with the required sensor-rail regulation, subject to confirmation of its
+I/O levels and connector \cite{espcamera}.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{@{}P{0.12\textwidth}P{0.24\textwidth}c P{0.15\textwidth}P{0.32\textwidth}@{}}
+\caption{External feeder devices and mechanical assemblies; exact procurement details remain provisional.}\label{tab:bom-external}\\
+\toprule
+\textbf{Item} & \textbf{Device / assembly} & \textbf{Qty.} & \textbf{Form} & \textbf{Specification / status} \\
+\midrule
+\endfirsthead
+\multicolumn{5}{c}{\tablename\ \thetable\ -- continued}\\
+\toprule
+\textbf{Item} & \textbf{Device / assembly} & \textbf{Qty.} & \textbf{Form} & \textbf{Specification / status} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+EXT-1 & Regulated DC adapter & 1 & External supply & \SI{12}{\volt}, \SI{4}{\ampere} allocation; exact model, plug and polarity TBD. \\
+\midrule
+EXT-2 & Minew E8 BLE tag & 1 & Collar-mounted & Beacon; exact variant, battery and collar mounting to be confirmed. \\
+\midrule
+EXT-3 & OV2640 DVP camera module & 1 & Camera module & Exact module, lens, supply regulation, I/O levels and mating connector TBD. \\
+\midrule
+EXT-4 & TAL220B load cell & 1 & 5-kg bar sensor & Retained candidate; capacity/accuracy decision follows assembled-bowl M1 testing. \\
+\midrule
+EXT-5 & 17HS4401 bipolar stepper & 1 & NEMA-17 motor & Retained candidate; verify purchased variant and winding pairs. \\
+\midrule
+EXT-6 & Main-to-vision cable & 1 & 6-wire harness & Mating XH housings/contacts, wire gauge and length TBD. \\
+\midrule
+EXT-7 & Power, motor and sensor wiring & 1 set & Harness kit & Exact terminals, crimp contacts, shielding and lengths follow finalized interfaces. \\
+\midrule
+EXT-8 & Main-control bare PCB & 1 & Custom fabrication & Fabrication stack-up, outline and release files pending. \\
+\midrule
+EXT-9 & Vision bare PCB & 1 & Custom fabrication & Separate camera/controller board in the current architecture. \\
+\midrule
+EXT-10 & Removable food bowl & 1 & Mechanical part & Food-contact material and isolated mounting dimensions TBD. \\
+\midrule
+EXT-11 & Hopper, auger and chute & 1 set & Mechanical assembly & CAD dimensions, materials and motor coupling TBD. \\
+\midrule
+EXT-12 & Enclosure and mounting hardware & 1 set & Mechanical assembly & Camera mount, load-cell supports, standoffs, guards and fasteners TBD. \\
+\end{longtable}
+\endgroup
+
+
+\textbf{Procurement completion.} Resolve every TBD item before ordering its PCB footprint:
+exact MPN and package, connector mating parts, inductor ratings, fuse/holder coordination,
+capacitor effective values and the camera module's electrical interface. The SMBJ15A candidate
+must be coordinated with every protected device and the eventual motor-driver supply limits;
+its nominal name is not a system clamp-voltage guarantee. The CR2032 entry already includes
+the backup cell, so it is not counted again among external devices. Verify supplier availability
+and prices at purchase time; this BOM does not invent stock status or a cost total.
+
+
+\subsection{Event Classification Logic}
+
+The main ESP32 combines three evidence channels: BLE is a workload/context cue, vision
+confirms feeding-zone presence, and settled mass change indicates material leaving the bowl.
+The post-dispense stable value is the removal baseline; cumulative removal is its difference
+from the latest accepted mass, rather than a sum of noisy adjacent differences.
+\begin{itemize}
+  \item \textbf{Consumed:} confirmed vision presence during the event and stable mass decrease
+  of at least \SI{5}{\gram}. The record reports measured removal, rather than claiming all
+  removed food was swallowed.
+  \item \textbf{No approach:} neither BLE-near nor confirmed vision presence during a fully
+  observed \SI{30}{\minute} window. Missing camera evidence is unknown, not a negative detection.
+  \item \textbf{Approach without consumption:} confirmed vision presence for at least
+  \SI{15}{\second}, or at least three confirmed entries within \SI{15}{\minute}, with final
+  stable removal below \SI{5}{\gram}. This is provisional until the window ends; later
+  consumption takes precedence.
+  \item \textbf{Hardware fault:} insufficient-flow bursts, the \SI{15}{\second} motor limit,
+  invalid weighing, or a measured actuator failure. Driver outputs are disabled and the observed fault is reported; the A4988 provides no electrical-fault status pin.
+  \item \textbf{Incomplete evidence:} camera/model/link failure, unstable observation weights,
+  or an approach that does not satisfy a final class. Report the known observations and fault
+  flags without inventing an absence or consumption result.
+\end{itemize}
+The HLR~2 classification trials use functioning sensors and known labels; degraded-operation
+tests separately verify incomplete-evidence reporting. Prepare 30 trials with the stated class
+counts, independent mass ground truth, and camera-visible pet imagery or targets through the
+actual installed camera. Recorded frames can test the detector but cannot replace the camera
+timing and mounted-field-of-view tests. A final result is emitted within \SI{2}{\second} of
+a consumption threshold or the completed observation window as applicable.
+
+\subsection{Tolerance Analysis}
+
+\subsubsection{Weighing resolution, offset, and drift}
+
+For the undrawn candidate weighing circuit, assume external gain 201 and nominal bridge
+sensitivity \SI{0.66}{\micro\volt\per\gram}; this gives
+\(S_o=\SI{132.66}{\micro\volt\per\gram}\). The allocated maximum
+\SI{0.5}{\gram} measurement error corresponds to \SI{66.33}{\micro\volt} at the ADC input.
+For a bipolar 24-bit converter with a \SI{3.3}{\volt} external reference and gain 1, the
+nominal code width is
+\begin{equation}
+ q_{\rm ADC}=\frac{2(\SI{3.3}{\volt})}{2^{24}}
+ =\SI{0.393}{\micro\volt},\qquad
+ \frac{q_{\rm ADC}}{S_o}\approx\SI{0.0030}{\gram}.
+\end{equation}
+This quantization estimate is much smaller than the accuracy target; noise, drift, and the
+sensor dominate. Using the dual amplifier's specified maximum drift of
+\SI{0.015}{\micro\volt\per\kelvin} per amplifier, a conservative sum over a
+\SI{5}{\kelvin} change after tare is
+\begin{equation}
+ e_{\rm amp,drift}\le
+ \frac{2(\SI{0.015}{\micro\volt\per\kelvin})(\SI{5}{\kelvin})}
+      {\SI{0.66}{\micro\volt\per\gram}}
+ \approx\SI{0.23}{\gram}.
+\end{equation}
+The gain resistors' initial error is calibrated out; temperature tracking, ADC/reference
+drift, input-current errors, sensor creep, and mechanical side loading still require M1
+verification. The narrow \SI{0.5}{\gram} peak allocation cannot be established from RMS noise
+alone. Record ambient temperature and repeat tare/calibration after a larger temperature change
+before a meal. Do not re-tare food during an observation window. A lower-capacity bridge or
+better thermal/mechanical isolation is the fallback if the retained 5-kg cell fails.
+
+\subsubsection{A4988 current setting and thermal margin}
+
+For VDD within \SI{3.3}{\volt} $\pm5\%$, 0.1\% divider resistors and a 1\% shunt,
+the component-only upper reference and maximum trip setting are
+\begin{align}
+ V_{\rm REF,hi} &= (\SI{3.3}{\volt})(1.05)
+ \frac{10.0(1.001)}{29.4(0.999)+10.0(1.001)}\approx\SI{0.881}{\volt},\\
+ I_{\rm TripMAX,component} &= \frac{V_{\rm REF,hi}}{8(\SI{0.10}{\ohm})(0.99)}
+ \approx\SI{1.112}{\ampere}.
+\end{align}
+This is tolerance propagation for the external divider and shunt only, not a guaranteed bound
+on winding current. The datasheet's quoted current-trip accuracy conditions include
+$V_{\rm REF}=\SI{2}{\volt}$, so their accuracy percentage is not assumed to be guaranteed at
+the selected \SI{0.838}{\volt} reference \cite{a4988}. Internal trip error, switching
+transients, sense routing and supply disturbance therefore require M6 measurement. Full-step
+current is nominally 70.71\% of the maximum setting; bench data must establish the actual
+current and loaded torque. If measured peaks exceed \SI{1.2}{\ampere}, reduce VREF and
+repeat current, thermal and portion tests. Do not raise VREF solely to recover torque without
+rechecking the full set of limits.
+
+At the \SI{1.2}{\ampere} acceptance ceiling, each nominal \SI{0.10}{\ohm} shunt dissipates
+\((1.2)^2(0.10)=\SI{0.144}{\watt}\), below its \SI{0.5}{\watt} rating before layout and
+temperature derating. The QFN exposed pad, ground copper and thermal vias are part of the
+thermal design. Verify case temperature below the P3 target at the intended ambient and use
+a board-appropriate thermal analysis to check junction temperature; case temperature alone
+is not junction temperature. Internal shutdown is an abnormal protection mechanism, not a
+normal operating target.
+
+\subsubsection{Closed-loop portion error}
+
+The auger and load cell are the most critical HLR~1 interface because an overshoot cannot be
+removed. Let \(T\) be target mass, \(e_L\) the maximum accepted measurement error,
+\(q_f\) the maximum release from one fine burst, and \(m_f\) the maximum food still in flight
+when a stable decision is accepted. The controller stops when \(\hat m_k\ge T\), giving
+\begin{equation}
+ m_{\rm final}-T\le e_L+q_f+m_f.
+ \label{eq:overshoot}
+\end{equation}
+The design allocations are
+\begin{equation}
+ e_L\le\SI{0.5}{\gram},\qquad q_f\le\SI{0.8}{\gram},\qquad
+ m_f\le\SI{0.6}{\gram},
+\end{equation}
+so the positive error is at most \SI{1.9}{\gram}, leaving \SI{0.1}{\gram} against the
+\SI{2.0}{\gram} HLR~1 limit. Under normal completion, the underfill is bounded by
+\(T-m_{\rm final}\le e_L\le\SI{0.5}{\gram}\). These are conditional design bounds,
+not proof that the untested mechanism already achieves them.
+
+\begin{table}[H]
+\centering
+\caption{Closed-loop dispensing tolerance allocations.}
+\label{tab:tolerance-budget}
+\small
+\begin{tabularx}{\textwidth}{@{}l c Y@{}}
+\toprule
+\textbf{Term} & \textbf{Maximum} & \textbf{How verified} \\
+\midrule
+Measurement error $e_L$ & \SI{0.5}{\gram} & M1 maximum absolute error, including drift and settled post-burst measurements. \\
+Fine-burst release $q_f$ & \SI{0.8}{\gram} & At least 30 bursts across low, medium, and high hopper levels; choose burst count with margin below the allocation. \\
+Food in flight $m_f$ & \SI{0.6}{\gram} & Collect material arriving after a candidate stable decision; repeat over the intended pellet and hopper conditions. \\
+Worst-case sum & \SI{1.9}{\gram} & Arithmetic sum; acceptance limit is \SI{2.0}{\gram}. \\
+Remaining margin & \SI{0.1}{\gram} & Reduce fine-burst size first if a term approaches its bound. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Coarse bursts are separately limited to at most \SI{3.0}{\gram} release and begin only when
+the measured deficit exceeds \SI{5}{\gram}; the allocation
+\(3.0+0.6+0.5=\SI{4.1}{\gram}\) leaves a margin before crossing the target in coarse mode.
+After every burst, disable the motor, wait at least \SI{300}{\milli\second}, and require five
+new stable values. If late pellets or analog/mechanical settling exceed the allocation,
+increase the wait or revise the chute. Finite burst trials establish a tested operating envelope,
+not a universal bound for arbitrary pellet sizes. A failed allocation requires redesign or
+recalibration followed by the unchanged HLR~1 acceptance test.
+
+\subsection{Design Release and Integration Checks}
+
+Before PCB fabrication, complete and review the A4988 application circuit, the weighing AFE
+and ADC reference, both ESP32 support circuits and all regulators. The KiCad main project now
+contains the A4988 sheet; the weighing interior is still reserved and must be completed before
+ordering the PCB that carries it. The document figures and current schematic do not establish
+that layout, exact procurement choices or bench validation are complete.
+
+The release includes pin allocation, orderable MPNs and verified footprints, component ratings,
+current/gain calculations, regulator stability, thermal layout and test points. Verify the
+A4988 ET package land pattern and exposed-pad soldering plan, capacitor effective values,
+shunt routing, input-clamp coordination and motor connector. Simulate the weighing transfer
+and step response, then compare with an analog bench prototype. Bring up the A4988 stage on
+a current-limited supply and test the intended winding/auger load before committing the PCB
+layout. Stock availability is checked at procurement; the BOM does not establish stock or cost.
+
+Integration proceeds through weighing calibration, A4988 default-off/current/timing tests,
+unloaded and loaded motion, camera latency/accuracy measurement, concurrent radio/power tests,
+and finally the HLR trials. The primary custom analog work is the external weighing chain;
+the A4988's internal bridges and regulation are an IC capability, not a team-designed discrete
+motor circuit. Power conversion, driver peripherals, PCB integration and verified closed-loop
+meal control remain team responsibilities.
+
+\begin{thebibliography}{99}
+\bibitem{aaha2021}
+American Animal Hospital Association, ``2021 AAHA nutrition and weight management guidelines
+for dogs and cats,'' \emph{J. American Animal Hospital Association}, vol. 57, no. 4,
+pp. 153--178, 2021, doi: 10.5326/JAAHA-MS-7232.
+\url{https://www.aaha.org/resources/2021-aaha-nutrition-and-weight-management-guidelines/home/}
+
+\bibitem{ece445design}
+University of Illinois Urbana-Champaign, ``ECE 445: Design document,'' accessed Oct. 6, 2026.
+\url{https://courses.grainger.illinois.edu/ece445/guidelines/design-document.asp}
+
+\bibitem{esp32module}
+Espressif Systems, ``ESP32-S3-WROOM-1 / WROOM-1U datasheet,'' accessed Oct. 6, 2026.
+\url{https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf}
+
+\bibitem{ds3231m}
+Analog Devices, ``DS3231M: $\pm$5 ppm, I$^2$C real-time clock,'' datasheet.
+\url{https://www.analog.com/media/en/technical-documentation/data-sheets/DS3231M.pdf}
+
+\bibitem{minewe8}
+Minew, ``E8 asset tracking tag,'' product specification.
+\url{https://www.minew.com/product/e8-asset-tracking-tag/}
+
+\bibitem{espcamera}
+Espressif Systems, ``ESP32 camera driver,'' supported sensors and PSRAM guidance,
+accessed Oct. 6, 2026. \url{https://github.com/espressif/esp32-camera}
+
+\bibitem{espdet}
+Espressif Systems, ``ESP-Detection: ESPDet-Pico,'' model and deployment documentation,
+accessed Oct. 6, 2026. \url{https://github.com/espressif/esp-detection}
+
+\bibitem{espcoexist}
+Espressif Systems, ``ESP-IDF: RF coexistence, ESP32-S3,'' accessed Oct. 6, 2026.
+\url{https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-guides/coexist.html}
+
+\bibitem{tal220b}
+SparkFun Electronics, ``Load cell -- 5 kg, straight bar (TAL220B),'' SEN-14729.
+\url{https://www.sparkfun.com/load-cell-5kg-straight-bar-tal220b.html}
+
+\bibitem{motor17hs4401}
+OMC Corporation, ``17HS4401 bipolar stepper motor specification.''
+\url{https://www.omc-stepperonline.com/download/17HS4401.pdf}
+
+\bibitem{ada4528}
+Analog Devices, ``ADA4528-1 / ADA4528-2: Precision, ultralow noise, RRIO, zero-drift op amp,''
+datasheet. \url{https://www.analog.com/media/en/technical-documentation/data-sheets/ADA4528-1_4528-2.pdf}
+
+\bibitem{cn0216}
+Analog Devices, ``CN-0216: Precision weigh scale design using a high gain two-op-amp
+instrumentation amplifier,'' reference design.
+\url{https://www.analog.com/en/resources/reference-designs/circuits-from-the-lab/cn0216.html}
+
+\bibitem{ads1220}
+Texas Instruments, ``ADS1220: 4-channel, 2-kSPS, low-power, 24-bit ADC,'' datasheet.
+\url{https://www.ti.com/lit/ds/symlink/ads1220.pdf}
+
+\bibitem{a4988}
+Allegro MicroSystems, \emph{A4988: DMOS microstepping driver with translator and overcurrent
+protection}, 4988-DS, rev. 8, Apr. 5, 2022, pp. 1, 4--6, 9--12, 18--19.
+\url{https://www.allegromicro.com/-/media/files/datasheets/a4988-datasheet.pdf}
+
+\bibitem{mmbt3904}
+onsemi, \emph{MMBT3904LT1: General purpose transistor, NPN silicon}, datasheet.
+\url{https://www.onsemi.com/download/data-sheet/pdf/mmbt3904lt1-d.pdf}
+
+\bibitem{ap6320xbom}
+Diodes Incorporated, ``AP63200/AP63201/AP63203/AP63205: 3.8 V to 32 V input,
+2 A synchronous buck,'' DS41326, rev. 3-2, Nov. 2024.
+\url{https://www.diodes.com/datasheet/download/AP63200-AP63201-AP63203-AP63205.pdf}
+
+\bibitem{tps7a8300bom}
+Texas Instruments, ``TPS7A8300: 2-A, low-noise LDO voltage regulator,'' SBVS197F, rev. F.
+\url{https://www.ti.com/lit/ds/symlink/tps7a8300.pdf}
+
+\bibitem{irf4905bom}
+Infineon Technologies, ``IRF4905PbF: P-channel power MOSFET,'' datasheet, rev. 2.1.
+\url{https://www.infineon.com/assets/row/public/documents/24/49/infineon-irf4905-datasheet-en.pdf}
+
+\bibitem{bzt52c12bom}
+Diodes Incorporated, ``BZT52C2V0--BZT52C51: Surface mount Zener diode,'' DS18004.
+\url{https://www.diodes.com/_files/datasheets/ds18004.pdf}
+
+\bibitem{smbj15abom}
+Littelfuse, ``SMBJ series: Surface mount TVS diodes,'' datasheet.
+\url{https://www.littelfuse.com/~/media/electronics/datasheets/tvs_diodes/littelfuse_tvs_diode_smbj_datasheet.pdf.pdf}
+
+\bibitem{sn74lvc1g17bom}
+Texas Instruments, ``SN74LVC1G17: Single Schmitt-trigger buffer,'' datasheet, rev. Y.
+\url{https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf}
+
+\bibitem{usblc6bom}
+STMicroelectronics, ``USBLC6-2: Very low capacitance ESD protection,'' DS4260, rev. 7.
+\url{https://www.st.com/resource/en/datasheet/usblc6-2.pdf}
+
+\bibitem{jstxhbom}
+J.S.T. Mfg. Co., Ltd., ``XH connector: 2.5 mm pitch,'' series catalog.
+\url{https://www.jst-mfg.com/product/pdf/eng/eXH.pdf}
+
+\bibitem{molexusbbom}
+Molex, ``105017-0001 Micro-USB B receptacle,'' product information.
+\url{https://www.molex.com/en-us/products/part-detail/1050170001}
+
+
+\end{thebibliography}
+
+\end{document}

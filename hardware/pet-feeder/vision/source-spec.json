@@ -1,0 +1,1089 @@
+{
+  "name": "pet_feeder_vision",
+  "title": "Pet Feeder - Vision PCB",
+  "paper": "A3",
+  "date": "2026-10-06",
+  "revision": "DRAFT-1",
+  "sheets": [
+    {
+      "file": "mcu.kicad_sch",
+      "title": "ESP32-S3 N8R8 Vision and reset",
+      "symbols": [
+        {
+          "ref": "U1",
+          "id": "RF_Module:ESP32-S3-WROOM-1",
+          "at": [
+            150,
+            130
+          ],
+          "nets": {
+            "1": "GND",
+            "2": "3V3_V",
+            "3": "V_EN",
+            "40": "GND",
+            "41": "GND",
+            "4": "CAM_D0",
+            "5": "CAM_D1",
+            "6": "CAM_D2",
+            "7": "CAM_D3",
+            "8": "CAM_XCLK_SRC",
+            "9": "CAM_PWDN",
+            "10": "V_TX_SRC",
+            "11": "V_RX",
+            "12": "CAM_D4",
+            "13": "V_USB_DM",
+            "14": "V_USB_DP",
+            "16": "V_STRAP46",
+            "17": "CAM_D5",
+            "18": "CAM_D6",
+            "19": "CAM_D7",
+            "20": "CAM_PCLK",
+            "21": "CAM_VSYNC",
+            "22": "CAM_HREF",
+            "23": "CAM_RESET_N",
+            "26": "V_STRAP45",
+            "27": "V_BOOT_N",
+            "32": "V_JTAG_TCK",
+            "33": "V_JTAG_TDO",
+            "34": "V_JTAG_TDI",
+            "35": "V_JTAG_TMS",
+            "36": "V_RXD0",
+            "37": "V_TXD0",
+            "38": "CAM_SCL",
+            "39": "CAM_SDA"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              -10,
+              -55
+            ],
+            "Value": [
+              -10,
+              -51
+            ]
+          },
+          "properties": {
+            "MPN": "ESP32-S3-WROOM-1-N8R8",
+            "Manufacturer": "Espressif"
+          },
+          "value": "ESP32-S3-WROOM-1-N8R8",
+          "footprint": "RF_Module:ESP32-S3-WROOM-1",
+          "datasheet": "https://documentation.espressif.com/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf",
+          "no_connect": {
+            "15": "Unused GPIO; not required by present peripheral allocation; GPIO3 retains strap default",
+            "24": "Intentionally unused GPIO / reserve for later design",
+            "25": "Intentionally unused GPIO / reserve for later design",
+            "28": "Unavailable: internal octal PSRAM",
+            "29": "Unavailable: internal octal PSRAM",
+            "30": "Unavailable: internal octal PSRAM",
+            "31": "Intentionally unused GPIO / reserve for later design"
+          }
+        },
+        {
+          "ref": "R1",
+          "id": "Device:R",
+          "at": [
+            280,
+            75
+          ],
+          "nets": {
+            "1": "3V3_V",
+            "2": "V_EN"
+          },
+          "rotation": 0,
+          "value": "10k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "C1",
+          "id": "Device:C",
+          "at": [
+            320,
+            75
+          ],
+          "nets": {
+            "1": "V_EN",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "1uF 10V",
+          "footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        {
+          "ref": "SW1",
+          "id": "Switch:SW_Push",
+          "at": [
+            365,
+            75
+          ],
+          "nets": {
+            "1": "V_EN",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              -8,
+              -7
+            ],
+            "Value": [
+              -8,
+              -4
+            ]
+          },
+          "value": "RESET",
+          "footprint": "Button_Switch_THT:SW_TH_Tactile_Omron_B3F-10xx"
+        },
+        {
+          "ref": "R2",
+          "id": "Device:R",
+          "at": [
+            280,
+            120
+          ],
+          "nets": {
+            "1": "3V3_V",
+            "2": "V_BOOT_N"
+          },
+          "rotation": 0,
+          "value": "10k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "SW2",
+          "id": "Switch:SW_Push",
+          "at": [
+            340,
+            120
+          ],
+          "nets": {
+            "1": "V_BOOT_N",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              -8,
+              -7
+            ],
+            "Value": [
+              -8,
+              -4
+            ]
+          },
+          "value": "BOOT",
+          "footprint": "Button_Switch_THT:SW_TH_Tactile_Omron_B3F-10xx"
+        },
+        {
+          "ref": "R3",
+          "id": "Device:R",
+          "at": [
+            280,
+            165
+          ],
+          "nets": {
+            "1": "V_STRAP45",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "10k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "R4",
+          "id": "Device:R",
+          "at": [
+            335,
+            165
+          ],
+          "nets": {
+            "1": "V_STRAP46",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "10k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "C2",
+          "id": "Device:C",
+          "at": [
+            55,
+            220
+          ],
+          "nets": {
+            "1": "3V3_V",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "10uF 10V",
+          "footprint": "Capacitor_SMD:C_1206_3216Metric"
+        },
+        {
+          "ref": "C3",
+          "id": "Device:C",
+          "at": [
+            120,
+            220
+          ],
+          "nets": {
+            "1": "3V3_V",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "1uF 10V",
+          "footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        {
+          "ref": "C4",
+          "id": "Device:C",
+          "at": [
+            185,
+            220
+          ],
+          "nets": {
+            "1": "3V3_V",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "100nF 10V",
+          "footprint": "Capacitor_SMD:C_0603_1608Metric"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Module pins follow Espressif WROOM-1 v1.8 Table 3-1. No added flash, PSRAM, crystal or RF chip.",
+          "at": [
+            30,
+            22
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "GPIO0: BOOT; GPIO45/46: 10k low. GPIO3 intentionally unused (strap default). EN: 10k / 1uF.",
+          "at": [
+            30,
+            32
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "N8R8: GPIO35/36/37 unavailable (octal PSRAM). Neither board uses these for signals.",
+          "at": [
+            30,
+            42
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "NC marks denote intentionally unused pins, not omitted required connections; see pin-ledger.json.",
+          "at": [
+            30,
+            250
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Place C10uF / C1uF / C100nF adjacent to module VDD. Connect exposed pad 41 to GND.",
+          "at": [
+            30,
+            265
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "EN RC must be checked for slow supply ramps; add a supervisor only if reset timing fails.",
+          "at": [
+            225,
+            225
+          ],
+          "size": 1.27
+        }
+      ]
+    },
+    {
+      "file": "programming.kicad_sch",
+      "title": "Native USB, UART0 and JTAG",
+      "symbols": [
+        {
+          "ref": "J1",
+          "id": "Connector:USB_B_Micro",
+          "at": [
+            60,
+            95
+          ],
+          "nets": {
+            "1": "V_USB_VBUS",
+            "2": "V_CON_DM",
+            "3": "V_CON_DP",
+            "5": "GND",
+            "6": "GND"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              -12,
+              -15
+            ],
+            "Value": [
+              -12,
+              -11
+            ]
+          },
+          "properties": {
+            "MPN": "105017-0001 (candidate; verify purchased part)",
+            "Status": "Footprint candidate"
+          },
+          "value": "USB Micro-B (self-powered)",
+          "footprint": "Connector_USB:USB_Micro-B_Molex-105017-0001",
+          "no_connect": {
+            "4": "Micro-B peripheral ID not used"
+          }
+        },
+        {
+          "ref": "U2",
+          "id": "Power_Protection:USBLC6-2SC6",
+          "at": [
+            145,
+            100
+          ],
+          "nets": {
+            "1": "V_CON_DP",
+            "6": "V_CON_DP",
+            "3": "V_CON_DM",
+            "4": "V_CON_DM",
+            "5": "V_USB_VBUS",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              -10,
+              -13
+            ],
+            "Value": [
+              -10,
+              -10
+            ]
+          },
+          "properties": {
+            "MPN": "USBLC6-2SC6",
+            "Manufacturer": "STMicroelectronics"
+          },
+          "value": "USBLC6-2SC6",
+          "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+          "datasheet": "https://www.st.com/resource/en/datasheet/usblc6-2.pdf"
+        },
+        {
+          "ref": "R5",
+          "id": "Device:R",
+          "at": [
+            225,
+            85
+          ],
+          "nets": {
+            "1": "V_CON_DM",
+            "2": "V_USB_DM"
+          },
+          "rotation": 0,
+          "value": "22R",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "R6",
+          "id": "Device:R",
+          "at": [
+            290,
+            85
+          ],
+          "nets": {
+            "1": "V_CON_DP",
+            "2": "V_USB_DP"
+          },
+          "rotation": 0,
+          "value": "22R",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "C5",
+          "id": "Device:C",
+          "at": [
+            350,
+            85
+          ],
+          "nets": {
+            "1": "V_USB_VBUS",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "100nF 10V",
+          "footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        {
+          "ref": "J2",
+          "id": "Connector_Generic:Conn_01x06",
+          "at": [
+            65,
+            190
+          ],
+          "nets": {
+            "1": "GND",
+            "2": "V_PROG_TX",
+            "3": "V_TXD0",
+            "4": "V_EN",
+            "5": "V_BOOT_N",
+            "6": "3V3_V"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              3,
+              -8
+            ],
+            "Value": [
+              3,
+              -5
+            ]
+          },
+          "properties": {
+            "Status": "Pin6 sense ONLY; external programmer must not drive target VDD"
+          },
+          "value": "UART0 3.3V / EN / BOOT",
+          "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
+        },
+        {
+          "ref": "U3",
+          "id": "74xGxx:74LVC1G17",
+          "at": [
+            175,
+            185
+          ],
+          "nets": {
+            "2": "V_PROG_TX",
+            "3": "GND",
+            "4": "V_RXD0",
+            "5": "3V3_V"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              -10,
+              -15
+            ],
+            "Value": [
+              -10,
+              -12
+            ]
+          },
+          "properties": {
+            "MPN": "SN74LVC1G17DBVR"
+          },
+          "value": "SN74LVC1G17DBVR",
+          "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+          "datasheet": "https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf",
+          "no_connect": {
+            "1": "Manufacturer NC pin"
+          }
+        },
+        {
+          "ref": "R7",
+          "id": "Device:R",
+          "at": [
+            235,
+            185
+          ],
+          "nets": {
+            "1": "3V3_V",
+            "2": "V_PROG_TX"
+          },
+          "rotation": 0,
+          "value": "100k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "C6",
+          "id": "Device:C",
+          "at": [
+            290,
+            185
+          ],
+          "nets": {
+            "1": "3V3_V",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "100nF 10V",
+          "footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        {
+          "ref": "J3",
+          "id": "Connector_Generic:Conn_01x06",
+          "at": [
+            355,
+            190
+          ],
+          "nets": {
+            "1": "GND",
+            "2": "3V3_V",
+            "3": "V_JTAG_TCK",
+            "4": "V_JTAG_TDO",
+            "5": "V_JTAG_TDI",
+            "6": "V_JTAG_TMS"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              3,
+              -8
+            ],
+            "Value": [
+              3,
+              -5
+            ]
+          },
+          "value": "JTAG 3.3V sense",
+          "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical"
+        }
+      ],
+      "notes": [
+        {
+          "text": "Self-powered USB: VBUS does NOT power either 3.3V rail. Board supply required for programming.",
+          "at": [
+            30,
+            22
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Micro-B footprint candidate must be confirmed against purchased connector. ID intentionally unused.",
+          "at": [
+            30,
+            32
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "USB D-/D+ = GPIO19/20. 22R series resistors close to ESP32; ESD close to connector.",
+          "at": [
+            30,
+            42
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "UART0 programmer EN/BOOT must be open-drain or manual; pin6 is voltage sense, never a power input.",
+          "at": [
+            30,
+            245
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "EN/BOOT external driving while target is off is prohibited. Verify USB-only / adapter-only backfeed.",
+          "at": [
+            30,
+            255
+          ],
+          "size": 1.27
+        }
+      ]
+    },
+    {
+      "file": "interboard.kicad_sch",
+      "title": "Power input and UART from Main",
+      "symbols": [
+        {
+          "ref": "U4",
+          "id": "74xGxx:74LVC1G17",
+          "at": [
+            180,
+            100
+          ],
+          "nets": {
+            "2": "M_TO_V",
+            "3": "GND",
+            "4": "V_RX",
+            "5": "3V3_V"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              -10,
+              -15
+            ],
+            "Value": [
+              -10,
+              -12
+            ]
+          },
+          "properties": {
+            "MPN": "SN74LVC1G17DBVR"
+          },
+          "value": "SN74LVC1G17DBVR",
+          "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+          "datasheet": "https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf",
+          "no_connect": {
+            "1": "Manufacturer NC pin"
+          }
+        },
+        {
+          "ref": "R8",
+          "id": "Device:R",
+          "at": [
+            260,
+            100
+          ],
+          "nets": {
+            "1": "3V3_V",
+            "2": "M_TO_V"
+          },
+          "rotation": 0,
+          "value": "100k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "C7",
+          "id": "Device:C",
+          "at": [
+            325,
+            100
+          ],
+          "nets": {
+            "1": "3V3_V",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "100nF 10V",
+          "footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        {
+          "ref": "R9",
+          "id": "Device:R",
+          "at": [
+            180,
+            165
+          ],
+          "nets": {
+            "1": "V_TX_SRC",
+            "2": "V_TO_M"
+          },
+          "rotation": 0,
+          "value": "33R",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "J4",
+          "id": "Connector_Generic:Conn_01x06",
+          "at": [
+            65,
+            110
+          ],
+          "nets": {
+            "1": "3V3_V",
+            "2": "GND",
+            "3": "M_TO_V",
+            "4": "GND",
+            "5": "V_TO_M",
+            "6": "GND"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              3,
+              -8
+            ],
+            "Value": [
+              3,
+              -5
+            ]
+          },
+          "properties": {
+            "MPN": "B6B-XH-A",
+            "Manufacturer": "JST",
+            "Status": "Match same pin numbers at both cable ends; no mirrored cable"
+          },
+          "value": "MAIN <-> VISION / 115200 8N1",
+          "footprint": "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical"
+        },
+        {
+          "ref": "#FLG1",
+          "id": "power:PWR_FLAG",
+          "at": [
+            260,
+            165
+          ],
+          "nets": {
+            "1": "3V3_V"
+          },
+          "rotation": 0,
+          "hide_fields": [
+            "Reference",
+            "Value"
+          ],
+          "in_bom": false,
+          "on_board": false
+        },
+        {
+          "ref": "C8",
+          "id": "Device:C",
+          "at": [
+            325,
+            165
+          ],
+          "nets": {
+            "1": "3V3_V",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "22uF 10V",
+          "footprint": "Capacitor_SMD:C_1206_3216Metric"
+        }
+      ],
+      "notes": [
+        {
+          "text": "3V3_V is supplied by the separate Vision buck on Main PCB. This board does not join 3V3_M.",
+          "at": [
+            30,
+            22
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Main GPIO17 TX -> Vision GPIO18 RX; Vision GPIO17 TX -> Main GPIO18 RX through receiver buffers.",
+          "at": [
+            30,
+            32
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Cable pinout 1=3V3_V, 2=GND, 3=Main TX to Vision, 4=GND, 5=Vision TX to Main, 6=GND.",
+          "at": [
+            30,
+            220
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Receiver buffer is powered by receiving board rail; Ioff reduces power-off injection (not zero leakage).",
+          "at": [
+            30,
+            230
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Short internal cable, common GND, no hot plugging assumption. CRC/heartbeat implemented in firmware.",
+          "at": [
+            30,
+            240
+          ],
+          "size": 1.27
+        }
+      ]
+    },
+    {
+      "file": "camera.kicad_sch",
+      "title": "OV2640 regulated module - provisional DVP header",
+      "symbols": [
+        {
+          "ref": "J5",
+          "id": "Connector_Generic:Conn_01x20",
+          "at": [
+            90,
+            125
+          ],
+          "nets": {
+            "1": "3V3_V",
+            "2": "GND",
+            "3": "CAM_D0",
+            "4": "CAM_D1",
+            "5": "CAM_D2",
+            "6": "CAM_D3",
+            "7": "CAM_D4",
+            "8": "CAM_D5",
+            "9": "CAM_D6",
+            "10": "CAM_D7",
+            "11": "CAM_PCLK",
+            "12": "CAM_VSYNC",
+            "13": "CAM_HREF",
+            "14": "CAM_XCLK",
+            "15": "CAM_SDA",
+            "16": "CAM_SCL",
+            "17": "CAM_PWDN",
+            "18": "CAM_RESET_N",
+            "19": "GND",
+            "20": "GND"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              3,
+              -8
+            ],
+            "Value": [
+              3,
+              -5
+            ]
+          },
+          "properties": {
+            "MPN": "TBD actual camera module and mating connector",
+            "Status": "Logical pin contract only; no physical drop-in compatibility claimed"
+          },
+          "value": "OV2640 ADAPTER HEADER / TBD",
+          "footprint": ""
+        },
+        {
+          "ref": "R10",
+          "id": "Device:R",
+          "at": [
+            200,
+            90
+          ],
+          "nets": {
+            "1": "CAM_XCLK_SRC",
+            "2": "CAM_XCLK"
+          },
+          "rotation": 0,
+          "value": "33R",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "R11",
+          "id": "Device:R",
+          "at": [
+            265,
+            90
+          ],
+          "nets": {
+            "1": "3V3_V",
+            "2": "CAM_SDA"
+          },
+          "rotation": 0,
+          "value": "2.2k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "R12",
+          "id": "Device:R",
+          "at": [
+            330,
+            90
+          ],
+          "nets": {
+            "1": "3V3_V",
+            "2": "CAM_SCL"
+          },
+          "rotation": 0,
+          "value": "2.2k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "R13",
+          "id": "Device:R",
+          "at": [
+            200,
+            155
+          ],
+          "nets": {
+            "1": "3V3_V",
+            "2": "CAM_PWDN"
+          },
+          "rotation": 0,
+          "value": "10k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "R14",
+          "id": "Device:R",
+          "at": [
+            265,
+            155
+          ],
+          "nets": {
+            "1": "CAM_RESET_N",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "10k",
+          "footprint": "Resistor_SMD:R_0603_1608Metric"
+        },
+        {
+          "ref": "C9",
+          "id": "Device:C",
+          "at": [
+            330,
+            155
+          ],
+          "nets": {
+            "1": "3V3_V",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "10uF 10V",
+          "footprint": "Capacitor_SMD:C_1206_3216Metric"
+        },
+        {
+          "ref": "C10",
+          "id": "Device:C",
+          "at": [
+            375,
+            155
+          ],
+          "nets": {
+            "1": "3V3_V",
+            "2": "GND"
+          },
+          "rotation": 0,
+          "value": "100nF 10V",
+          "footprint": "Capacitor_SMD:C_0603_1608Metric"
+        },
+        {
+          "ref": "TP1",
+          "id": "Connector:TestPoint",
+          "at": [
+            200,
+            220
+          ],
+          "nets": {
+            "1": "CAM_XCLK"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              4,
+              -3
+            ],
+            "Value": [
+              4,
+              0
+            ]
+          },
+          "value": "CAM_XCLK",
+          "footprint": "TestPoint:TestPoint_Pad_D1.5mm"
+        },
+        {
+          "ref": "TP2",
+          "id": "Connector:TestPoint",
+          "at": [
+            265,
+            220
+          ],
+          "nets": {
+            "1": "CAM_PCLK"
+          },
+          "rotation": 0,
+          "fields": {
+            "Reference": [
+              4,
+              -3
+            ],
+            "Value": [
+              4,
+              0
+            ]
+          },
+          "value": "CAM_PCLK",
+          "footprint": "TestPoint:TestPoint_Pad_D1.5mm"
+        }
+      ],
+      "notes": [
+        {
+          "text": "CAMERA PHYSICAL CONNECTOR / MODULE MPN TBD. This is a proposed adapter header, NOT a sensor FPC pinout.",
+          "at": [
+            30,
+            22
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Only a module with onboard sensor-rail regulation and verified 3.3V-compatible I/O may connect directly.",
+          "at": [
+            30,
+            32
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Bare OV2640 needs separate rails/level review. Do not assume raw sensor supports 3.3V on all pins.",
+          "at": [
+            30,
+            42
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "GPIO35/36/37 are NOT used. Camera assignments are firmware-selectable GPIO-matrix signals.",
+          "at": [
+            30,
+            52
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "PWDN defaults high, RESET_N defaults low. Firmware releases reset / PWDN only during observation.",
+          "at": [
+            30,
+            245
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "Module-specific RESET/PWDN polarity, XCLK range, internal SCCB pulls and voltage thresholds require datasheet.",
+          "at": [
+            30,
+            255
+          ],
+          "size": 1.27
+        },
+        {
+          "text": "No extra BLE/Wi-Fi chip; Vision radio disabled in firmware. Actual camera frame-rate acceptance is system-level.",
+          "at": [
+            30,
+            265
+          ],
+          "size": 1.27
+        }
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "at": [
+        30,
+        205
+      ],
+      "size": 1.5,
+      "text": "SCHEMATIC ONLY - NO PCB LAYOUT / NOT RELEASED FOR FABRICATION"
+    },
+    {
+      "at": [
+        30,
+        218
+      ],
+      "text": "Source: ECE_445_Design_Document.pdf (requested (1) filename absent; continued on user instruction)."
+    },
+    {
+      "at": [
+        30,
+        228
+      ],
+      "text": "Global labels explicitly connect sheets inside THIS project. Main and Vision are separate PCBs."
+    },
+    {
+      "at": [
+        30,
+        238
+      ],
+      "text": "Excluded: custom weighing AFE/ADC and H-bridge/current-loop interiors. No HX711 or A4988 modules."
+    },
+    {
+      "at": [
+        30,
+        248
+      ],
+      "text": "See README, interface tables, pin allocation, BOM, test plan and source evidence before integration."
+    }
+  ]
+}
