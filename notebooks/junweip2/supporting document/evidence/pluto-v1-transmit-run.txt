@@ -1,0 +1,9 @@
+Source: terminal output supplied by the user, 2026-11-03.
+Scope: program startup, IIO/DMA calls and scheduled-event count.
+This log does not measure RF timing, spectrum or ESP reception.
+
+Bundle OK: channel=37 rate=8000000 burst_samples=1504 packet_bytes=23 sigma/Tb=0.2650103635193969 BT=0.5
+TX LO readback: requested=2402000000 Hz actual=2401999998 Hz tolerance=+/- 10 Hz
+TX started: uri=local: channel=37 center=2402000000 Hz rate=8000000 gain_setting=-40.00 dB
+Scheduled events=287; actual RF timing and ESP reception not measured here
+Connection to 192.168.20.1 closed.

@@ -1,0 +1,14 @@
+{
+  "compile_passed": true,
+  "fqbn": "esp32:esp32:esp32s3:CDCOnBoot=default,USBMode=hwcdc,FlashSize=8M",
+  "board_package": "3.3.12",
+  "upload_performed": false,
+  "telegram_live_tested": false,
+  "configuration": "placeholders only",
+  "checked_at_utc": "2026-12-01T04:48:34.875513+00:00",
+  "source_sha256": {
+    "TelegramConfig.example.h": "0b7ba7d91067a6337dcc7f85749b171cd767eb2ba68ebc4439709909fcfbaa6f",
+    "TelegramConfig.h": "aaca0148bf08518a0b94495f4fc7b6992fc3ae472bdca99b2c5bc2b1ef432529",
+    "TelegramWifiTest.ino": "97f4e3bcabc2abd649ae631c72fdcf338435213194cefb9b97d0e7333fa9f385"
+  }
+}

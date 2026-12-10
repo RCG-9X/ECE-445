@@ -1,0 +1,98 @@
+{
+  "source_file": "Serial Port Log.txt",
+  "source_sha256": "857779928073c6799a26896a3c31e7a03c79083a60b51a8197835c2a848798e5",
+  "source_lines": 2710,
+  "timestamp_segments": 27,
+  "total_target_reports": 334,
+  "runs": [
+    {
+      "run": "A",
+      "segment": 8,
+      "samples": 10,
+      "first_line": 733,
+      "last_line": 746,
+      "duration_s": 8.42,
+      "minimum_dbm": -97,
+      "median_dbm": -89.5,
+      "maximum_dbm": -87,
+      "mean_dbm": -90.1,
+      "median_gap_s": 0.637,
+      "maximum_gap_s": 1.577
+    },
+    {
+      "run": "B",
+      "segment": 9,
+      "samples": 39,
+      "first_line": 790,
+      "last_line": 917,
+      "duration_s": 178.46,
+      "minimum_dbm": -96,
+      "median_dbm": -75,
+      "maximum_dbm": -72,
+      "mean_dbm": -77.82051282051282,
+      "median_gap_s": 0.5285,
+      "maximum_gap_s": 145.276
+    },
+    {
+      "run": "C",
+      "segment": 10,
+      "samples": 26,
+      "first_line": 942,
+      "last_line": 979,
+      "duration_s": 23.681,
+      "minimum_dbm": -93,
+      "median_dbm": -81.0,
+      "maximum_dbm": -75,
+      "mean_dbm": -81.76923076923077,
+      "median_gap_s": 0.63,
+      "maximum_gap_s": 3.86
+    },
+    {
+      "run": "D",
+      "segment": 11,
+      "samples": 200,
+      "first_line": 1102,
+      "last_line": 1361,
+      "duration_s": 119.468,
+      "minimum_dbm": -91,
+      "median_dbm": -61.0,
+      "maximum_dbm": -54,
+      "mean_dbm": -63.24,
+      "median_gap_s": 0.324,
+      "maximum_gap_s": 3.575
+    },
+    {
+      "run": "E",
+      "segment": 12,
+      "samples": 59,
+      "first_line": 1464,
+      "last_line": 1536,
+      "duration_s": 29.198,
+      "minimum_dbm": -81,
+      "median_dbm": -58,
+      "maximum_dbm": -37,
+      "mean_dbm": -55.220338983050844,
+      "median_gap_s": 0.318,
+      "maximum_gap_s": 2.429
+    }
+  ],
+  "run_d_offline_transitions": [
+    {
+      "time_s": 8.723,
+      "state": "NEAR",
+      "source_line": 1125
+    },
+    {
+      "time_s": 60.731,
+      "state": "FAR",
+      "source_line": 1233
+    },
+    {
+      "time_s": 67.109,
+      "state": "NEAR",
+      "source_line": 1246
+    }
+  ],
+  "test_conditions": "Operator reports moving around a roughly 0.5 m radius; no per-run distance, orientation or gain record.",
+  "replay_limitation": "Replay of recorded samples, not a live transition trace; missing target sequence information cannot be reconstructed."
+}

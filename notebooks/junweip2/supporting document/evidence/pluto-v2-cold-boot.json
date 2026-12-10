@@ -1,0 +1,14 @@
+{
+  "user_reported_live_v2_success": true,
+  "evidence": "User supplied V2_INSTALLED, Saved default mode=reply and Reply running output, then confirmed standalone cold-boot test works. No quantified delivery-rate, range or power measurement.",
+  "persistent_upgrade_performed_by_agent": false,
+  "cold_boot_verified": true,
+  "installer_sha256": "b9600156852608071456b18d1ab4e2bf7d7536e3f8b0d64e61b21661b15d914e",
+  "backup_on_target": "/mnt/jffs2/pet01-reply/backups/reply-v1/",
+  "date": "2026-11-10",
+  "user_reported_persistent_upgrade_success": true,
+  "verification_method": "User-reported success after instructed power-off/re-power with standalone 5 V and no Pluto data USB; agent did not access device.",
+  "saved_default_mode": "reply",
+  "installed_reply_version": "2026-11-10-reply-v2",
+  "gain_setting_db": -20
+}

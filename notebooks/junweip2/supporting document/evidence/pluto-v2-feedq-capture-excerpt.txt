@@ -1,0 +1,8 @@
+Excerpt from project file real-capture-v2.log. Prefixes are source line numbers.
+The quoted lines contain the four project query matches and the capture-wide decoder summary.
+
+15: PACKET sample=377221 query=1 pdu=220DBD8D52B3B66806094645454451
+35: PACKET sample=804719 query=1 pdu=220DBD8D52B3B66806094645454451
+364: PACKET sample=7954720 query=1 pdu=220DBD8D52B3B66806094645454451
+393: PACKET sample=8799720 query=1 pdu=220DBD8D52B3B66806094645454451
+429: SUMMARY aa=8259 crc_bad=1025 valid=428
