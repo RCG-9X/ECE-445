@@ -1,0 +1,46 @@
+{
+  "rendered_frames": 72,
+  "browser_errors": [],
+  "canvas_and_css_wh": [
+    320,
+    240,
+    896,
+    672
+  ],
+  "score_stage": "firmware threshold and NMS",
+  "timing_source": "browser canvas drawImage",
+  "fps": 3.650685917607898,
+  "elapsed_seconds": 19.44839999999851,
+  "jpeg_sizes": [
+    [
+      320,
+      240
+    ]
+  ],
+  "header_mismatches": 0,
+  "frames_with_invalid_boxes": 0,
+  "frames_with_cat": 0,
+  "frame_id_decreases": 0,
+  "duplicate_frame_ids": 0,
+  "unrequested_or_skipped_ids": 19,
+  "jpeg_bytes": {
+    "min": 8450,
+    "median": 8548.0,
+    "max": 8674
+  },
+  "inference_ms": {
+    "min": 148.526,
+    "median": 148.548,
+    "max": 148.564
+  },
+  "decode_ms": {
+    "min": 15.483,
+    "median": 15.548,
+    "max": 15.624
+  },
+  "free_psram_bytes": {
+    "min": 7432080,
+    "median": 7432080.0,
+    "max": 7432080
+  }
+}

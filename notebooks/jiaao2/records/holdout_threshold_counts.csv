@@ -1,0 +1,6 @@
+threshold,false_face_images,face_images,detected_cat_images,cat_images,cat_images_lost_vs_0.25
+0.25,4,32,17,23,0
+0.3,2,32,16,23,1
+0.35,2,32,16,23,1
+0.4,2,32,15,23,2
+0.45,2,32,15,23,2

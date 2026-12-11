@@ -1,0 +1,4 @@
+PASS: boot idle, forward/reverse at 50/100/200 steps/s, 200 edges, >=5-us high pulses, software timeout, serial stop, disabled outputs, and invalid requests.
+PASS: timed motion (1/3/5/15 seconds), both directions/all speeds, timer rollover, serial framing, invalid durations/overflow, partial-line cancellation, and timed-motion stop.
+Simulated timeout duration: 15002010 us
+Host simulation only; see timed-target-build.log for target build. Updated firmware upload and motor bench tests pending.
