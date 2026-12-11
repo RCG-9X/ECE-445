@@ -1,0 +1,7 @@
+Case,Burst 1 (g),Burst 2 (g),Combined gain (g),Disable delay (s),Accumulated motor-on (s),Fault recorded,Expected decision,Evidence category
+B1,0.24,0.25,0.49,2.00,15.00,Yes,"Trigger, meets all limits",Constructed Verification Data
+B2,0.23,0.26,0.49,2.01,14.99,Yes,"Trigger, exceeds disable limit",Constructed Verification Data
+B3,0.22,0.27,0.49,1.99,15.01,Yes,"Trigger, exceeds motor-on cap",Constructed Verification Data
+B4,0.21,0.28,0.49,1.99,14.99,No,"Trigger, missing fault record",Constructed Verification Data
+B5,0.24,0.26,0.50,,,,No trigger from this rule,Constructed Verification Data
+B6,0.24,0.27,0.51,,,,No trigger from this rule,Constructed Verification Data

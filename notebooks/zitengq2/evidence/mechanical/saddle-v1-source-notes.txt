@@ -1,0 +1,46 @@
+ECE 445 TEAM 18 — HOPPER TO CURVED HOUSING, SADDLE ADAPTER V1
+2026-11-03 | Preliminary mechanical fit prototype; not validated on physical parts.
+
+WHY THE ORIGINAL DID NOT FIT
+Housing diameter: OD 52 mm, ID 44 mm; top inlet cut Ø32 mm on CURVED surface.
+Hopper exit outer diameter 36 mm, inner diameter ~29 mm, with outward taper.
+The hopper is therefore larger than the housing inlet; it should sit OUTSIDE
+on a curved saddle adapter rather than get pushed into the opening.
+
+V1 DESIGN — millimeters
+Curved underside concave radius: 26.35 (fits housing nominal radius 26)
+Cylindrical curved outer shell radius: 30.20
+Upper female conical seat: inner radius 18.45 at base (z31), opening radius
+approx 23.35 at z44 (13 mm above seat), matches real hopper tapered underside.
+Food passage: Ø29.4 mm. Adapter spans approx 55 x 55 x 33 mm.
+Saddle aligned over original inlet at housing x=28 mm from motor-side tube end.
+The adapter sits on the OUTER SURFACE of the tube. It does not insert into
+or wedge itself into the original Ø32mm feed opening.
+
+FILES
+ECE445_Hopper_to_Curved_Housing_Saddle_V1.stl — assembly orientation.
+ECE445_Hopper_to_Curved_Housing_Saddle_V1.step — editable solid in original tube axes.
+ECE445_Hopper_Saddle_V1_PRINT_RIM_DOWN.stl — same part, upper socket rim down for slicing.
+ECE445_Saddle_Curvature_FIT_COUPON.stl — small tube-radius test print.
+ECE445_Hopper_Taper_FIT_COUPON.stl — small hopper-taper fit test print.
+ECE445_Saddle_Adapter_V1_parametric.py — full CAD regeneration source.
+
+FITTING STEPS
+1. Print the two FIT COUPONS first, comparing directly with physical tube/hopper.
+2. Check real tube OD and the hopper exit profile with calipers. A 0.35-0.45mm
+   radial nominal clearance is used; real FDM dimensions can vary.
+3. If both coupon fits are acceptable, import PRINT_RIM_DOWN STL in Bambu Studio.
+   Select X1 Carbon, actual PLA loaded, 0.4mm nozzle, 0.20mm layers.
+4. Inspect all layers, check overhangs near the saddle rim. If support is needed,
+   restrict it to outside the food passage and ensure removal is accessible.
+5. After printing, place saddle on curved top over inlet (center 28mm from end).
+   Insert hopper end into matching conical SOCKET from above.
+6. This one-piece saddle DOES NOT mechanically lock to the existing housing.
+   For stationary proof-of-fit, retain with removable tape/strap outside
+   the food path, and test that it cannot rock. For working feeder, design
+   a proper two-piece wrap collar/hinge, gasket and retention method.
+
+CAUTIONS
+Not suited for unattended feeding; food path requires cleanable, verified
+materials. Do not force-fit, glue permanently or drill the existing tube until
+fit and auger clearance are checked. Keep any tape out of the food passage.

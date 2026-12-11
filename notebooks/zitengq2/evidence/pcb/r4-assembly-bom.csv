@@ -1,0 +1,106 @@
+﻿Reference,Value,Footprint,Quantity,Default fitted,MPN or procurement specification,Notes
+U1,ESP32-S3-WROOM-1-N8R8,Feeder:RF_Module__ESP32-S3-WROOM-1,1,YES,ESP32-S3-WROOM-1-N8R8,Original DD main N8R8; GPIO35/36/37 reserved for octal PSRAM and unused. Independent vision uses XIAO ESP32S3 Sense. R3 native USB Serial/JTAG on GPIO19/20; reserve these pins. USB does NOT power board.
+R1,10k,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,AA0805FR-0710KL,"Passives: 1% resistors, >=0.125W 0805 (shunts >=0.5W 2512); capacitor dielectric/rating per Value. Supplier substitutions require package review."
+C1,1uF 25V X7R,Feeder:Capacitor_SMD__C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1,YES,CL21B105KAFNNNE,Same 0805 footprint and capacitance; increased voltage rating.
+R2,10k,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,AA0805FR-0710KL,"Passives: 1% resistors, >=0.125W 0805 (shunts >=0.5W 2512); capacitor dielectric/rating per Value. Supplier substitutions require package review."
+SW1,RESET,Feeder:Button_Switch_THT__SW_PUSH_6mm,1,YES,Select standard part matching value/rating/footprint,Match native footprint dimensions/pin numbering; assembler must confirm the selected orderable part.
+SW2,BOOT,Feeder:Button_Switch_THT__SW_PUSH_6mm,1,YES,Select standard part matching value/rating/footprint,Match native footprint dimensions/pin numbering; assembler must confirm the selected orderable part.
+C2,100nF 50V X7R,Feeder:Capacitor_SMD__C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1,YES,CC0805KRX7R9BB104,E-shop 100nF 50V X7R 0805; NOT Y5V.
+C3,10uF 50V X5R,Feeder:Capacitor_SMD__C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1,YES,GRM21BR61H106ME43L,Same 0805 footprint. Confirm effective capacitance at operating voltage and physical height.
+R3,1k 5%,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,RMCF0805JT1K00,LED current-limiting resistor; 5% tolerance accepted.
+D1,GREEN,Feeder:LED_SMD__LED_0805_2012Metric,1,YES,LTST-C171GKT,Match native footprint dimensions/pin numbering; assembler must confirm the selected orderable part.
+U2,A4988SETTR-T,Feeder:A4988_ET_QFN28,1,YES,A4988SETTR-T,Custom symbol from Allegro Rev8 p18; ET footprint from p19. QFN reflow and thermal review required.
+C10,100nF 50V X7R,Feeder:Capacitor_SMD__C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1,YES,CC0805KRX7R9BB104,E-shop 100nF 50V X7R 0805; NOT Y5V.
+C11,100nF 50V X7R,Feeder:Capacitor_SMD__C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1,YES,CC0805KRX7R9BB104,E-shop 100nF 50V X7R 0805; NOT Y5V.
+C12,220nF 16V,Feeder:Capacitor_SMD__C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1,YES,Select standard part matching value/rating/footprint,"Passives: 1% resistors, >=0.125W 0805 (shunts >=0.5W 2512); capacitor dielectric/rating per Value. Supplier substitutions require package review."
+C13,100nF 50V X7R,Feeder:Capacitor_SMD__C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1,YES,CC0805KRX7R9BB104,E-shop 100nF 50V X7R 0805; NOT Y5V.
+C14,100nF 50V X7R,Feeder:Capacitor_SMD__C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1,YES,CC0805KRX7R9BB104,E-shop 100nF 50V X7R 0805; NOT Y5V.
+C15,220uF 35V low ESR,Feeder:Capacitor_THT__CP_Radial_D8.0mm_P3.50mm,1,YES,EEU-FR1V221,"Panasonic EEU-FR1V221; D8, 3.5mm lead pitch."
+R10,24.812k eq,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,"33k 1% + 100k 5%, 0805; MANUAL PARALLEL STACK","Fit 33k 1% on R10 pads, then stack 100k 5% directly in parallel (both ends common). Equivalent nominal 24.812k, tOFF approx 30.075us; approximate worst resistor tolerance 2%. Two physical parts, one PCB footprint. Do NOT add or reroute a footprint."
+R11,0.10R 1% >=0.5W,Feeder:Resistor_SMD__R_2512_6332Metric,1,YES,Select standard part matching value/rating/footprint,"0.10 ohm, 1%, 2512, >=0.5W; Kelvin sense. Initial 0.8A Itrip; thermal validation pending. Passives: 1% resistors, >=0.125W 0805 (shunts >=0.5W 2512); capacitor dielectric/rating per Value. Supplier substitutions require package review."
+R12,0.10R 1% >=0.5W,Feeder:Resistor_SMD__R_2512_6332Metric,1,YES,Select standard part matching value/rating/footprint,"Passives: 1% resistors, >=0.125W 0805 (shunts >=0.5W 2512); capacitor dielectric/rating per Value. Supplier substitutions require package review."
+R13,33k 1%,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,RC0805FR-0733KL,"Passives: 1% resistors, >=0.125W 0805 (shunts >=0.5W 2512); capacitor dielectric/rating per Value. Supplier substitutions require package review."
+RV1,10k,Feeder:Potentiometer_THT__Potentiometer_Bourns_3296W_Vertical,1,YES,3296W-1-103LF,"Adjust with motor disconnected. Target VREF=0.64V -> Itrip=0.8A. Including 100k wiper pulldown, nominal maximum 0.713V -> 0.89A; torque to validate."
+R14,100k 5%,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,RMCF0805JT100K,E-shop 100k 5% 0805. VREF wiper load; set motor current from measured VREF.
+C16,100nF 50V X7R,Feeder:Capacitor_SMD__C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1,YES,CC0805KRX7R9BB104,E-shop 100nF 50V X7R 0805; NOT Y5V.
+R15,10k,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,AA0805FR-0710KL,"Passives: 1% resistors, >=0.125W 0805 (shunts >=0.5W 2512); capacitor dielectric/rating per Value. Supplier substitutions require package review."
+R16,10k,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,AA0805FR-0710KL,"Passives: 1% resistors, >=0.125W 0805 (shunts >=0.5W 2512); capacitor dielectric/rating per Value. Supplier substitutions require package review."
+R17,100k 5%,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,RMCF0805JT100K,E-shop 100k 5% 0805. Logic pulldown; 5% tolerance accepted.
+R18,100k 5%,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,RMCF0805JT100K,E-shop 100k 5% 0805. Logic pulldown; 5% tolerance accepted.
+R19,100k 5%,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,RMCF0805JT100K,E-shop 100k 5% 0805. Logic pulldown; 5% tolerance accepted.
+R20,100k 5%,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,RMCF0805JT100K,E-shop 100k 5% 0805. Logic pulldown; 5% tolerance accepted.
+R21,100k 5%,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,RMCF0805JT100K,E-shop 100k 5% 0805. Logic pulldown; 5% tolerance accepted.
+R22,100k 5%,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,RMCF0805JT100K,E-shop 100k 5% 0805. Logic pulldown; 5% tolerance accepted.
+Q1,2N7002,Feeder:Package_TO_SOT_SMD__SOT-23,1,YES,2N7002 (SOT-23),Hardware RUN gate. R58 fitted makes external lid loop optional; RUN LOW/reset still disables motor. Optional lid protection only after removing R58.
+R23,10k,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,AA0805FR-0710KL,"Passives: 1% resistors, >=0.125W 0805 (shunts >=0.5W 2512); capacitor dielectric/rating per Value. Supplier substitutions require package review."
+U3,HX711,Feeder:Package_SO__SOP-16_3.9x9.9mm_P1.27mm,1,YES,HX711 (SOP-16),"Channel A gain128, internal clock, RATE=0 => 10SPS; pin13 XO NC."
+Q2,MMBT3906,Feeder:Package_TO_SOT_SMD__SOT-23,1,YES,MMBT3906 (SOT-23),"PNP pin1 B, pin2 E, pin3 C. Verify supplier pinout."
+R30,33k 1%,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,RC0805FR-0733KL,Changed as a pair with R31=82k. Analog excitation nominal 4.356V with VBG=1.25V. Measure AVDD and calibrate weighing.
+R31,82k 1%,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,RC0805FR-0782KL,Must fit together with R30=33k. Remains below 5V VSUP with regulator headroom.
+C30,100nF 50V X7R,Feeder:Capacitor_SMD__C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1,YES,CC0805KRX7R9BB104,E-shop 100nF 50V X7R 0805; NOT Y5V.
+C31,100nF 50V X7R,Feeder:Capacitor_SMD__C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1,YES,CC0805KRX7R9BB104,E-shop 100nF 50V X7R 0805; NOT Y5V.
+C32,10uF 50V X5R,Feeder:Capacitor_SMD__C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1,YES,GRM21BR61H106ME43L,Same 0805 footprint. Confirm effective capacitance at operating voltage and physical height.
+C33,100nF 50V X7R,Feeder:Capacitor_SMD__C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1,YES,CC0805KRX7R9BB104,E-shop 100nF 50V X7R 0805; NOT Y5V.
+C34,100nF 50V X7R,Feeder:Capacitor_SMD__C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1,YES,CC0805KRX7R9BB104,E-shop 100nF 50V X7R 0805; NOT Y5V.
+R32,100R 1%,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,Select standard part matching value/rating/footprint,"Passives: 1% resistors, >=0.125W 0805 (shunts >=0.5W 2512); capacitor dielectric/rating per Value. Supplier substitutions require package review."
+R33,100R 1%,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,Select standard part matching value/rating/footprint,"Passives: 1% resistors, >=0.125W 0805 (shunts >=0.5W 2512); capacitor dielectric/rating per Value. Supplier substitutions require package review."
+C35,10nF 50V C0G,Feeder:Capacitor_SMD__C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1,YES,Select standard part matching value/rating/footprint,"Passives: 1% resistors, >=0.125W 0805 (shunts >=0.5W 2512); capacitor dielectric/rating per Value. Supplier substitutions require package review."
+R34,100k 5%,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,RMCF0805JT100K,E-shop 100k 5% 0805. Logic pulldown; 5% tolerance accepted.
+U4,DS3231MZ+,Feeder:Package_SO__SOIC-8_3.9x4.9mm_P1.27mm,1,YES,DS3231MZ+,
+R40,5.11k 1%,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,AC0805FR-075K11L,E-shop 5.11k 1% 0805. I2C pull-up: begin at 100kHz with short wiring; check rise time.
+R41,5.11k 1%,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,AC0805FR-075K11L,E-shop 5.11k 1% 0805. I2C pull-up: begin at 100kHz with short wiring; check rise time.
+R42,10k,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,AA0805FR-0710KL,"Passives: 1% resistors, >=0.125W 0805 (shunts >=0.5W 2512); capacitor dielectric/rating per Value. Supplier substitutions require package review."
+C40,100nF 50V X7R,Feeder:Capacitor_SMD__C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1,YES,CC0805KRX7R9BB104,E-shop 100nF 50V X7R 0805; NOT Y5V.
+J8,RTC BATTERY 3V,Feeder:Connector_JST__JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,1,YES,B2B-XH-A,External primary CR2032 holder. No charging path. Verify polarity.
+J1,12V INPUT,"Feeder:TerminalBlock_Phoenix__TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal",1,YES,1715721,"Phoenix Contact 1715721; regulated 12V +/-5%, current-limited 4A adapter."
+F1,0451004.MRL 4A,Feeder:Fuse__Fuse_Littelfuse-NANO2-451_453,1,YES,0451004.MRL,Littelfuse 451 fast fuse 4A 125V; nominal melting I2t 3.152 A2s. Verify startup/inrush and coordination with selected 12V current-limited adapter.
+D2,SSC54-E3/57T,Feeder:Diode_SMD__D_SMC,1,YES,SSC54-E3/57T,Vishay 5A 40V SMC series reverse protection. Provide large copper pads; verify diode temperature under loaded motor.
+D5,SMBJ15A,Feeder:Diode_SMD__D_SMB,1,YES,SMBJ15A (unidirectional),Littelfuse unidirectional 15V standoff; transient protection after fuse. Not a protection against sustained wrong adapter voltage.
+C65,220uF 35V low ESR,Feeder:Capacitor_THT__CP_Radial_D8.0mm_P3.50mm,1,YES,EEU-FR1V221,"Panasonic EEU-FR1V221; D8, 3.5mm lead pitch."
+U5,AP63205WU-7,Feeder:Package_TO_SOT_SMD__TSOT-23-6,1,YES,AP63205WU-7,"Diodes TSOT23-6 fixed output: 1 FB, 2 EN, 3 VIN, 4 GND, 5 SW, 6 BST. 2A silicon rating; prototype budget <=1A per branch pending thermal test."
+L1,4.7uH,Feeder:Inductor_SMD__L_Coilcraft_XAL6060-XXX,1,YES,XAL6060-472MEC,"Coilcraft XAL6060-472MEC; >=9A typical Isat, DCR <=21mOhm. 6.8uH on 3.3V follows Diodes EVB."
+C50,10uF 50V X7R,Feeder:Capacitor_SMD__C_1210_3225Metric,1,YES,GRM32ER71H106KA12L,Murata GRM32ER71H106KA12L; 2 parallel input MLCCs per buck.
+C63,10uF 50V X7R,Feeder:Capacitor_SMD__C_1210_3225Metric,1,YES,GRM32ER71H106KA12L,Murata GRM32ER71H106KA12L; 2 parallel input MLCCs per buck.
+C51,22uF 25V X7R,Feeder:Capacitor_SMD__C_1210_3225Metric,1,YES,GRM32ER71E226KE15L,"Murata GRM32ER71E226KE15L; 3 parallel output MLCCs per buck. Check supplier variant, DC-bias and ripple on bench."
+C59,22uF 25V X7R,Feeder:Capacitor_SMD__C_1210_3225Metric,1,YES,GRM32ER71E226KE15L,"Murata GRM32ER71E226KE15L; 3 parallel output MLCCs per buck. Check supplier variant, DC-bias and ripple on bench."
+C60,22uF 25V X7R,Feeder:Capacitor_SMD__C_1210_3225Metric,1,YES,GRM32ER71E226KE15L,"Murata GRM32ER71E226KE15L; 3 parallel output MLCCs per buck. Check supplier variant, DC-bias and ripple on bench."
+C58,100nF 50V X7R,Feeder:Capacitor_SMD__C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1,YES,CC0805KRX7R9BB104,E-shop 100nF 50V X7R 0805; NOT Y5V.
+U6,AP63203WU-7,Feeder:Package_TO_SOT_SMD__TSOT-23-6,1,YES,AP63203WU-7,"Diodes TSOT23-6 fixed output: 1 FB, 2 EN, 3 VIN, 4 GND, 5 SW, 6 BST. 2A silicon rating; prototype budget <=1A per branch pending thermal test."
+L2,6.8uH,Feeder:Inductor_SMD__L_Coilcraft_XAL6060-XXX,1,YES,XAL6060-682MEC,"Coilcraft XAL6060-682MEC; >=9A typical Isat, DCR <=21mOhm. 6.8uH on 3.3V follows Diodes EVB."
+C52,10uF 50V X7R,Feeder:Capacitor_SMD__C_1210_3225Metric,1,YES,GRM32ER71H106KA12L,Murata GRM32ER71H106KA12L; 2 parallel input MLCCs per buck.
+C66,10uF 50V X7R,Feeder:Capacitor_SMD__C_1210_3225Metric,1,YES,GRM32ER71H106KA12L,Murata GRM32ER71H106KA12L; 2 parallel input MLCCs per buck.
+C53,22uF 25V X7R,Feeder:Capacitor_SMD__C_1210_3225Metric,1,YES,GRM32ER71E226KE15L,"Murata GRM32ER71E226KE15L; 3 parallel output MLCCs per buck. Check supplier variant, DC-bias and ripple on bench."
+C62,22uF 25V X7R,Feeder:Capacitor_SMD__C_1210_3225Metric,1,YES,GRM32ER71E226KE15L,"Murata GRM32ER71E226KE15L; 3 parallel output MLCCs per buck. Check supplier variant, DC-bias and ripple on bench."
+C64,22uF 25V X7R,Feeder:Capacitor_SMD__C_1210_3225Metric,1,YES,GRM32ER71E226KE15L,"Murata GRM32ER71E226KE15L; 3 parallel output MLCCs per buck. Check supplier variant, DC-bias and ripple on bench."
+C61,100nF 50V X7R,Feeder:Capacitor_SMD__C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1,YES,CC0805KRX7R9BB104,E-shop 100nF 50V X7R 0805; NOT Y5V.
+C54,100nF 50V X7R,Feeder:Capacitor_SMD__C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1,YES,CC0805KRX7R9BB104,E-shop 100nF 50V X7R 0805; NOT Y5V.
+C55,100nF 50V X7R,Feeder:Capacitor_SMD__C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1,YES,CC0805KRX7R9BB104,E-shop 100nF 50V X7R 0805; NOT Y5V.
+C56,100nF 50V X7R,Feeder:Capacitor_SMD__C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1,YES,CC0805KRX7R9BB104,E-shop 100nF 50V X7R 0805; NOT Y5V.
+J2,STEPPER,"Feeder:TerminalBlock_Phoenix__TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal",1,YES,1715747,Phoenix Contact 1715747 MKDS 1.5/4-5.08. Identify motor coil pairs with a meter; do not assume wire colors.
+J3,LOAD CELL,Feeder:Connector_JST__JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,1,YES,B4B-XH-A,"E+, E-, A+, A-. Verify TAL220B wiring; no wire-color assumptions."
+J4,VISION UART,Feeder:Connector_JST__JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,1,YES,B4B-XH-A,"Pin2 -> vision RX, pin3 <- vision TX. 3.3V TTL only; no RS232. Pin4 unpowered unless R52 fitted."
+R50,26.1R 1%,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,RK73H2ATTD26R1F,"UART series damping: same 0805 footprint, check communication over actual cable."
+R51,26.1R 1%,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,RK73H2ATTD26R1F,"UART series damping: same 0805 footprint, check communication over actual cable."
+U7,SN74LVC1G17DBVR,Feeder:Package_TO_SOT_SMD__SOT-23-5,1,YES,SN74LVC1G17DBVR,"Receiver powered by local main 3.3V. Ioff supports powered-down input; 1=NC, 2=A, 3=GND, 4=Y, 5=VCC. TI RevY p3. Vision-side receiver requires equivalent buffer."
+R53,100k 5%,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,RMCF0805JT100K,E-shop 100k 5% 0805. Logic pulldown; 5% tolerance accepted.
+C57,100nF 50V X7R,Feeder:Capacitor_SMD__C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1,YES,CC0805KRX7R9BB104,E-shop 100nF 50V X7R 0805; NOT Y5V.
+R52,0R DNP,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,NO - DNP,Select standard part matching value/rating/footprint,"Default not fitted: vision board separately powered. Never fit while its USB power is present unless backfeed protection verified. Passives: 1% resistors, >=0.125W 0805 (shunts >=0.5W 2512); capacitor dielectric/rating per Value. Supplier substitutions require package review."
+J5,PROGRAM 3.3V TTL,Feeder:Connector_PinHeader_2.54mm__PinHeader_1x06_P2.54mm_Vertical,1,YES,Select standard part matching value/rating/footprint,"Optional 3.3V TTL UART0 service header; NOT needed for normal USB flashing/logging. Pin2 is local voltage reference, not power input. Match native footprint dimensions/pin numbering; assembler must confirm the selected orderable part."
+J6,LID CLOSED LOOP,Feeder:Connector_JST__JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,1,YES,B2B-XH-A,"OPTIONAL lid dry-contact connector. Default R58 fitted: no external switch needed, J6 leave empty. Remove R58 before fitting switch; closed-to-GND means permission, open wire disables."
+J7,I2C EXPANSION,Feeder:Connector_JST__JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,1,YES,B4B-XH-A,
+TP1,GND,Feeder:TestPoint__TestPoint_Pad_D2.0mm,1,PCB PAD - NO PURCHASE,,
+TP2,+12V_PROT,Feeder:TestPoint__TestPoint_Pad_D2.0mm,1,PCB PAD - NO PURCHASE,,
+TP3,+5V,Feeder:TestPoint__TestPoint_Pad_D2.0mm,1,PCB PAD - NO PURCHASE,,
+TP4,+3V3,Feeder:TestPoint__TestPoint_Pad_D2.0mm,1,PCB PAD - NO PURCHASE,,
+TP5,VREF,Feeder:TestPoint__TestPoint_Pad_D2.0mm,1,PCB PAD - NO PURCHASE,,
+TP6,MOTOR_nEN,Feeder:TestPoint__TestPoint_Pad_D2.0mm,1,PCB PAD - NO PURCHASE,,
+TP7,HX_DOUT,Feeder:TestPoint__TestPoint_Pad_D2.0mm,1,PCB PAD - NO PURCHASE,,
+TP8,RTC_IRQ,Feeder:TestPoint__TestPoint_Pad_D2.0mm,1,PCB PAD - NO PURCHASE,,
+J9,USB4105-GF-A,Feeder:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal,1,YES,USB4105-GF-A,"GCT USB4105-GF-A 16-contact USB2 receptacle, no PD. Native data/debug only; USB_VBUS isolated from +5V/+3V3 and powers only ESD clamp decoupling. SBU1/2 NC. Shell GND. Check actual connector revision and stake length with assembler."
+U8,USBLC6-2SC6,Feeder:SOT-23-6,1,YES,USBLC6-2SC6,"ST USBLC6-2SC6 SOT23-6L, <=3.5pF, 1/6 D+, 3/4 D-, 2 GND, 5 USB_VBUS. Connector-side flow-through protection. Device ratings do not constitute system ESD certification."
+R54,22R 1%,Feeder:R_0603_1608Metric,1,YES,RC0603FR-0722RL,"22 ohm, 1%, >=0.10W, 0603; source termination near GPIO19."
+R55,22R 1%,Feeder:R_0603_1608Metric,1,YES,RC0603FR-0722RL,"22 ohm, 1%, >=0.10W, 0603; source termination near GPIO20."
+R56,5.11k 1%,Feeder:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,AC0805FR-075K11L,E-shop 5.11k 1% 0805. Independent USB-C CC Rd; do not short CC1 and CC2.
+R57,5.11k 1%,Feeder:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,AC0805FR-075K11L,E-shop 5.11k 1% 0805. Independent USB-C CC Rd; do not short CC1 and CC2.
+C67,100nF 50V X7R,Feeder:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder,1,YES,CC0805KRX7R9BB104,E-shop 100nF 50V X7R 0805; NOT Y5V.
+R58,0R BYPASS - FIT,Feeder:Resistor_SMD__R_0805_2012Metric_Pad1.20x1.40mm_HandSolder,1,YES,RMCF0805ZT0R00,DEFAULT FITTED 0 ohm >=0.125W 0805 bypass. No external lid switch required. To enable lid interlock REMOVE R58 and connect a closed-when-safe dry contact at J6. Firmware LID_LOOP must remain INPUT ONLY; never claim open-lid sensing with R58 fitted.

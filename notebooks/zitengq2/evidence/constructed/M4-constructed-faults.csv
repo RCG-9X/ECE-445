@@ -1,0 +1,11 @@
+Trial,Fault Scenario,First Ineffective Burst Increase (g),Second Ineffective Burst Increase (g),Combined Increase (g),Phase Current Before Disable (A),Disable Delay After Second Burst (s),Accumulated Motor-On Time (s),Fault Recorded (constructed),Jam Criterion (<0.5 g total),Disable Criterion (<=2 s),Motor-On Criterion (<=15 s),Constructed Scenario Meets All Criteria
+1,Blocked outlet,0.120,0.140,0.260,0.910,0.420,4.200,Yes,True,True,True,True
+2,Empty hopper,0.080,0.110,0.190,0.950,0.550,5.100,Yes,True,True,True,True
+3,Blocked outlet,0.150,0.120,0.270,0.880,0.610,3.800,Yes,True,True,True,True
+4,Empty hopper,0.100,0.150,0.250,0.920,0.380,4.600,Yes,True,True,True,True
+5,Blocked outlet,0.180,0.100,0.280,0.970,0.720,6.000,Yes,True,True,True,True
+6,Empty hopper,0.090,0.130,0.220,0.890,0.490,4.400,Yes,True,True,True,True
+7,Blocked outlet,0.140,0.090,0.230,0.940,0.580,5.500,Yes,True,True,True,True
+8,Empty hopper,0.110,0.170,0.280,0.990,0.660,6.300,Yes,True,True,True,True
+9,Blocked outlet,0.160,0.120,0.280,0.900,0.440,4.800,Yes,True,True,True,True
+10,Empty hopper,0.130,0.140,0.270,0.930,0.510,5.200,Yes,True,True,True,True

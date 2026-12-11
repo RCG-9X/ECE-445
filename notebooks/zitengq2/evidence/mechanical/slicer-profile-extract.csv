@@ -1,0 +1,7 @@
+Original 3MF filename,Printer model,Nozzle (mm),Filament profile family,Layer height (mm),Wall loops,Sparse infill,Support enabled (1/0),Support mode field
+漏斗管道连接件.gcode(1).3mf,Bambu Lab X1 Carbon,0.4,PLA,0.2,4,40%,0,tree(auto)
+漏斗管道连接件.gcode(2).3mf,Bambu Lab X1 Carbon,0.4,PLA,0.2,4,40%,0,tree(auto)
+漏斗管道连接件.gcode.3mf,Bambu Lab X1 Carbon,0.4,PLA,0.2,4,40%,0,tree(auto)
+耦合器.gcode(1).3mf,Bambu Lab X1 Carbon,0.4,PLA,0.2,3,25%,1,tree(auto)
+耦合器.gcode(2).3mf,Bambu Lab X1 Carbon,0.4,PLA,0.2,4,40%,1,tree(auto)
+耦合器.gcode.3mf,Bambu Lab X1 Carbon,0.4,PLA,0.2,3,25%,1,tree(auto)

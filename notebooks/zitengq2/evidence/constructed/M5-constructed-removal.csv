@@ -1,0 +1,21 @@
+Trial,Actual Removal (>=5 g),Reference Removed Mass (g),Pre-Action Stable Mass (g),Post-Action Stable Mass (g),Measured Stable Mass Decrease (g),Detection Threshold (g),Predicted Removal,Correct Classification,Outcome
+1,No,0.000,50.590,50.390,0.200,5.000,No,True,TN
+2,Yes,5.000,53.180,47.980,5.200,5.000,Yes,True,TP
+3,No,0.000,48.740,48.240,0.500,5.000,No,True,TN
+4,Yes,5.000,51.330,46.230,5.100,5.000,Yes,True,TP
+5,No,0.000,53.920,53.620,0.300,5.000,No,True,TN
+6,Yes,5.500,49.480,44.080,5.400,5.000,Yes,True,TP
+7,No,0.000,52.070,51.370,0.700,5.000,No,True,TN
+8,Yes,5.000,54.660,49.860,4.800,5.000,No,False,FN
+9,No,0.000,50.220,49.820,0.400,5.000,No,True,TN
+10,Yes,6.000,52.810,46.710,6.100,5.000,Yes,True,TP
+11,No,0.000,48.370,47.770,0.600,5.000,No,True,TN
+12,Yes,5.500,50.960,45.660,5.300,5.000,Yes,True,TP
+13,No,0.000,53.550,53.450,0.100,5.000,No,True,TN
+14,Yes,5.000,49.110,43.910,5.200,5.000,Yes,True,TP
+15,No,0.000,51.700,50.900,0.800,5.000,No,True,TN
+16,Yes,6.000,54.290,48.390,5.900,5.000,Yes,True,TP
+17,No,0.000,49.850,49.350,0.500,5.000,No,True,TN
+18,Yes,5.500,52.440,47.040,5.400,5.000,Yes,True,TP
+19,No,0.000,48.000,42.900,5.100,5.000,Yes,False,FP
+20,Yes,5.000,50.590,45.490,5.100,5.000,Yes,True,TP

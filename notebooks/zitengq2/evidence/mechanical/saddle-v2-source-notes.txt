@@ -1,0 +1,74 @@
+ECE 445 — TEAM 18
+NO-SCREW SADDLE ADAPTER V2 — TEST/PROTOTYPE, NOT VALIDATED IN HARDWARE
+
+WHAT THIS PACKAGE DOES
+Connects the existing printed hopper to the CURVED TOP of the existing horizontal
+auger housing via a top female tapered socket, TWO lower curved cradle clamps,
+TWO removable over-rim retaining hooks, and SIX printed push pins (4 large+2 small).
+No metal bolts, screws, glue, or drilling are required for dry fit assembly.
+NOTE: printed snap pins and upper hook straps are not certified load-bearing.
+Use PETG for the pins/hooks if possible; PLA is for gentle fit checks.
+
+NOMINAL GEOMETRY (mm; source = original CAD, NOT caliper-verified)
+Tube OD: 52; curved saddle radius: 26.35
+Tube inlet: 32 diameter, centered 28 mm from motor-side end
+Hopper exit OD: 36; hopper height: 65; hopper rim OD: 85
+Female cone lower inner diameter: 36.90; socket height 13
+Hopper lip is ~65 mm above its lower exit when seated at z=31.
+Food passage: 29.4 diameter.
+
+MAIN PRINT FILES
+1. Saddle_V2_MAIN_PRINT_RIM_DOWN.stl — one top curved adapter, flat rim on plate.
+2. LOWER_CRADLE_1_PRINT_FLAT.stl — lower clamp #1.
+3. LOWER_CRADLE_2_PRINT_FLAT.stl — lower clamp #2.
+4. HOPPER_RIM_HOOK_POSY_PRINT_FLAT.stl — over-rim hook #1.
+5. HOPPER_RIM_HOOK_NEGY_PRINT_FLAT.stl — over-rim hook #2.
+6. SNAP_PIN_LOWER_x4_PRINT.stl — print FOUR copies (large pins).
+7. SNAP_PIN_UPPER_x2_PRINT.stl — print TWO copies (small pins).
+OPTIONAL_ALL_PARTS_ONE_PLATE_TEST.stl — all 11 parts at once on an X1 Carbon size
+256x256 mm plate; run slice preview carefully as supports differ by part.
+
+BETTER FIRST PRINT: THE TWO SMALL FIT COUPONS
+CURVED_FIT_COUPON_PRINT.stl — confirm saddle follows tube outer curvature.
+HOPPER_TAPER_FIT_COUPON_PRINT.stl — confirm funnel bottom seats without force.
+
+ASSEMBLY STEPS (all motors DISCONNECTED)
+1. Lay tube horizontal with inlet facing upwards. Confirm the opening is unobstructed.
+2. Place Saddle V2 main on tube, aligning its food passage directly above inlet.
+3. Fit a curved lower cradle at x~8 mm and the other at x~48 mm.
+   The cradle flanges should meet the corresponding main ears on both sides.
+4. Push FOUR large printed pins vertically down through aligned ears.
+   DO NOT FORCE: check diameter and print tolerances. The slit in the pin tip
+   is designed to flex slightly (PETG recommended).
+5. Insert hopper bottom vertically into the conical top socket.
+   It should sit on the annular seat, without blocking the food passage.
+6. Insert each of the two tall over-rim hooks into a vertical side socket on
+   the top saddle. The hooks reach over opposite sides of the hopper top lip.
+   Secure each with one SMALL printed pin inserted HORIZONTALLY through the
+   mount at z about 38.5. If the hook hits the hopper or does not reach the
+   rim, STOP and revise its length/angle based on measurements.
+7. Check three-piece assembly by hand only. Gentle lift test, no motor drive.
+   Nothing may touch the auger inside tube. Keep both ends of tube free.
+
+PRINTING STARTER SETTINGS
+X1 Carbon, 0.4 mm nozzle; PLA for fit coupons; 0.2 mm layer height.
+3-4 walls, 20-30% infill for main/cradles; 4 walls for clips, PETG preferred.
+Main saddle printed RIM DOWN, likely localized supports near curved overhangs,
+side ears and peg pockets. Preview all layers; never allow removable supports
+to block the food path or inaccessible sockets. Flat cradles and hooks may need
+bridging review. Pins are printed head down, each with small Brim if necessary.
+Print supports only after preview, not all positions should use same settings.
+
+LIMITATIONS / SAFETY
+- CAD collisions were checked against nominal tube + hopper STEP, not real prints.
+- PLA snap details may crack; dimensions may need +0.2/+0.4 mm adjustment.
+- Clamps are a prototype, not certified for vibration, heavy hopper loads,
+  repeated feeding or unsupervised operation.
+- Check no loose pins or fragments can enter the pet food path.
+- FDM food contact hygiene/cleanability has NOT been validated.
+- Do not drill into motor, tube or load-bearing parts; stop if mismatched.
+- Before any motor test, separately validate auger clearance, shafts, wiring,
+  pinch points, electrical safety, and mechanical retention.
+
+Editable CAD: generate_saddle_v2.py, main & other assembly STEP models.
+ASSEMBLY_REFERENCE_NOT_FOR_PRINT.step is for visualization in Onshape only.

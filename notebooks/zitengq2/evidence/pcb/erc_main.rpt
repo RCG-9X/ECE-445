@@ -1,0 +1,18 @@
+ERC report (2026-10-08T11:29:50-0600, Encoding UTF8)
+Report includes: Errors, Warnings
+
+***** Sheet /
+
+***** Sheet /ESP32-S3 main controller/
+
+***** Sheet /12V protection and fixed synchronous converters/
+
+***** Sheet /A4988 discrete IC and default-disable circuit/
+
+***** Sheet /HX711 bridge measurement/
+
+***** Sheet /DS3231MZ clock and backup/
+
+***** Sheet /External connectors and test points/
+
+ ** ERC messages: 0  Errors 0  Warnings 0

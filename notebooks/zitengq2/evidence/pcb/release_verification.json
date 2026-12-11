@@ -1,0 +1,27 @@
+{
+  "main_outline_mm": [
+    99.9,
+    99.9
+  ],
+  "original_outline_mm": [
+    120,
+    100
+  ],
+  "area_reduction_percent": 16.83325,
+  "electrical_footprint_and_pad_net_signature_unchanged": true,
+  "bom_unchanged": true,
+  "usb_pair_tracks_preserved": 33,
+  "usb_pair_max_endpoint_rounding_mm": 0,
+  "physical_tests_completed": false,
+  "adapter_outline_mm": [
+    40,
+    30
+  ],
+  "cad_checks": {
+    "ERC_MAIN": "PASS, no excluded violations",
+    "ERC_ADAPTER": "PASS, no excluded violations",
+    "DRC_MAIN_WITH_SCHEMATIC_PARITY": "PASS, no excluded violations",
+    "DRC_ADAPTER_WITH_SCHEMATIC_PARITY": "PASS, no excluded violations"
+  },
+  "native_netlist_pin_maps_identical_to_R3": true
+}

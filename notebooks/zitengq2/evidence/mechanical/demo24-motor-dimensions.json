@@ -1,0 +1,12 @@
+{
+  "shaft_diameter_mm": 5.0,
+  "shaft_length_mm": 24.0,
+  "shaft_flat_to_round_mm": null,
+  "mount_pitch_horizontal_mm": 31.0,
+  "mount_pitch_vertical_mm": 31.0,
+  "mount_screw_diameter_mm": 3.0,
+  "pilot_diameter_mm": 22.0,
+  "pilot_height_mm": 2.0,
+  "body_length_mm": 40.0,
+  "clamp_bore_diameter_mm": 5.0
+}
